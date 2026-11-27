@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Home-screen widget metadata: 4x2 cells, resizable to 4x1…4x4.
-     targetCellWidth/Height (API 31+) + legacy minWidth/minHeight cover all
-     launcher versions; the provider picks the 4x1 layout for narrow sizes. -->
+<!-- Home-screen widget metadata: 4x2 cells, resizable to 4x1.
+     Data is pushed from Dart via the widget MethodChannel, so no periodic
+     updatePeriodMs is needed (and some AGP/aapt2 stacks reject the attr). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:minWidth="250dp"
     android:minHeight="110dp"
@@ -13,7 +13,4 @@
     android:maxResizeHeight="220dp"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen"
-    android:initialLayout="@layout/widget_4x2"
-    android:updatePeriodMs="1800000"
-    android:description="@string/widget_description"
-    android:previewLayout="@layout/widget_4x2" />
+    android:initialLayout="@layout/widget_4x2" />
