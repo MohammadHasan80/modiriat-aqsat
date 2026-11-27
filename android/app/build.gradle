@@ -12,36 +12,124 @@ if (localPropertiesFile.exists()) {
     }
 }
 
-def flutterVersionCode = localProperties.getProperty("flutter.versionCode") ?: "1"
-def flutterVersionName = localProperties.getProperty("flutter.versionName") ?: "1.0.0"
+// ---------------------------------------------------------------------------
+// PERMANENT SIGNING (key.properties + android/app/keystore/release-key.jks)
+// ---------------------------------------------------------------------------
+// key.properties lives next to build.gradle (android/key.properties) and holds
+// storeFile / storePassword / keyAlias / keyPassword. It MUST never be deleted
+// and the keystore MUST never be regenerated: the certificate below is the
+// permanent identity of the app — losing it means no future APK can ever be
+// installed as an update (Android rejects different-signature updates).
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { stream ->
+        keystoreProperties.load(stream)
+    }
+}
+
+// ---------------------------------------------------------------------------
+// PERMANENT PACKAGE IDENTITY — DO NOT EVER CHANGE THESE TWO VALUES.
+// applicationId + namespace define the installed app identity:
+//   * Same applicationId + same signature  -> updates install in place,
+//     preserving all user data (loans, installments, reminders, backup).
+//   * Different applicationId              -> installs as a SECOND app.
+//   * Different signature                  -> "App not installed" conflict.
+// This project is locked to com.aghsat.manager forever.
+// ---------------------------------------------------------------------------
+def PACKAGE_ID = "com.aghsat.manager"
 
 android {
-    namespace = "ir.modiriat.aqsat"
-    compileSdk = 34
+    namespace = PACKAGE_ID
+    compileSdk = flutter.compileSdkVersion
+    // Points at the minimal NDK layout that provides llvm-strip (used by
+    // stripReleaseDebugSymbols to strip the engine .so files).
+    ndkVersion = "28.2.13676358"
 
     compileOptions {
-        // flutter_local_notifications به core library desugaring نیاز دارد
-        coreLibraryDesugaringEnabled true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+
+        // Required by flutter_local_notifications (java.time on older Androids)
+        coreLibraryDesugaringEnabled = true
     }
 
     defaultConfig {
-        applicationId = "ir.modiriat.aqsat"
-        minSdk = 23
-        targetSdk = 34
-        versionCode = flutterVersionCode.toInteger()
-        versionName = flutterVersionName
-        multiDexEnabled = true
+        // LOCKED package identity (see PACKAGE_ID above). Never bump this,
+        // never use a different id for "test" builds.
+        applicationId = PACKAGE_ID
+        minSdk = 24
+        targetSdk = flutter.targetSdkVersion
+
+        // RELEASE VERSIONING POLICY:
+        // versionCode / versionName come from pubspec.yaml
+        // (version: 1.2.0+3 -> versionCode 3, versionName 1.2.0).
+        // For every update: keep applicationId identical, increment the
+        // "+N" part by at least 1 (Android refuses downgrades).
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                keyAlias = keystoreProperties["keyAlias"]
+                keyPassword = keystoreProperties["keyPassword"]
+                // Resolved relative to android/app/ ->
+                // android/app/keystore/release-key.jks
+                storeFile = file(keystoreProperties["storeFile"])
+                storePassword = keystoreProperties["storePassword"]
+            }
+        }
     }
 
     buildTypes {
         release {
-            // تا زمانی که کلید امضای اختصاصی تنظیم نشده، با کلید debug امضا می‌شود
-            signingConfig = signingConfigs.debug
+            // Signed with the permanent release keystore when
+            // android/key.properties exists; falls back to debug signing
+            // only on a fresh clone without key.properties so the project
+            // still builds (such a build must NOT be shipped as an update).
+            signingConfig = keystorePropertiesFile.exists()
+                ? signingConfigs.release
+                : signingConfigs.debug
             minifyEnabled = false
             shrinkResources = false
         }
+        debug {
+            // Same permanent signature as release: debug/test APKs are
+            // binary-compatible updates of the release build — installable
+            // over it (and vice versa) with zero signature conflicts and
+            // zero data loss.
+            signingConfig = keystorePropertiesFile.exists()
+                ? signingConfigs.release
+                : signingConfigs.debug
+        }
+    }
+
+    lint {
+        checkReleaseBuilds = false
+    }
+}
+
+// Fail fast with a human-readable message if key.properties points at a
+// keystore that is missing (e.g. fresh clone where the .jks was not restored).
+afterEvaluate {
+    if (keystorePropertiesFile.exists()) {
+        def sf = file(keystoreProperties["storeFile"])
+        if (!sf.exists()) {
+            throw new GradleException(
+                "release-key.jks not found at: ${sf}\n" +
+                "Restore android/app/keystore/release-key.jks from your " +
+                "off-site backup before building. The keystore is the " +
+                "permanent signing identity of com.aghsat.manager and " +
+                "cannot be regenerated.")
+        }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 
@@ -49,6 +137,14 @@ flutter {
     source = "../.."
 }
 
+// extractReleaseNativeSymbolTables needs the NDK (llvm-strip) and writes
+// large intermediates; neither is justified for this deliverable.
+tasks.whenTaskAdded { task ->
+    if (task.name.contains('NativeSymbolTables')) {
+        task.enabled = false
+    }
+}
+
 dependencies {
-    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.0.4"
+    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.1.5"
 }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget metadata: 4x2 cells, resizable to 4x1…4x4.
+     targetCellWidth/Height (API 31+) + legacy minWidth/minHeight cover all
+     launcher versions; the provider picks the 4x1 layout for narrow sizes. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:minResizeWidth="250dp"
+    android:minResizeHeight="57dp"
+    android:maxResizeWidth="320dp"
+    android:maxResizeHeight="220dp"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:initialLayout="@layout/widget_4x2"
+    android:updatePeriodMs="1800000"
+    android:description="@string/widget_description"
+    android:previewLayout="@layout/widget_4x2" />

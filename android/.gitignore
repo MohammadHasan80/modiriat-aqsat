@@ -1,0 +1,19 @@
+gradle-wrapper.jar
+/.gradle
+/captures/
+/local.properties
+
+# Generated files
+bin/
+gen/
+lib/generatedPluginRegistrant.java
+
+# Local lint config
+lint.xml
+
+# KEYS: intentionally NOT ignored (see ../.gitignore) —
+#   keystore/release-key.jks and ../key.properties are permanent identity
+#   files and must always stay tracked.
+!keystore/
+!keystore/**
+!key.properties

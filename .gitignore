@@ -27,6 +27,8 @@ migrate_working_dir/
 .flutter-plugins-dependencies
 .pub-cache/
 .pub/
+# pubspec.lock is intentionally tracked: this is an application, not a package,
+# and locked dependency versions keep release builds reproducible.
 /build/
 
 # Android related
@@ -39,11 +41,15 @@ app.*.symbols
 # Obfuscation related
 app.*.map.json
 
-# Android Studio build cache
-.android/
-
-# Java
-*.class
-
-# Test coverage
-coverage/
+# ----------------------------------------------------------------------
+# PERMANENT SIGNING — these two are INTENTIONALLY tracked by git and must
+# never be ignored, deleted or regenerated:
+#   android/app/keystore/release-key.jks   (the permanent signing key)
+#   android/key.properties                 (its credentials)
+# Without them no update of com.aghsat.manager can ever be signed.
+# Explicit negation rules guarantee they stay tracked even if a future
+# pattern above ever starts matching them.
+# ----------------------------------------------------------------------
+!**/android/app/keystore/
+!**/android/app/keystore/**
+!**/android/key.properties

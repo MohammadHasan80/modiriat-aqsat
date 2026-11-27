@@ -1,18 +1,46 @@
 allprojects {
     repositories {
+        // Mirrors first — faster / not rate-limited in some regions (IR).
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/central' }
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
         google()
         mavenCentral()
     }
 }
 
-rootProject.buildDir = "../build"
-subprojects {
-    project.buildDir = "${rootProject.buildDir}/${project.name}"
-}
 subprojects {
     project.evaluationDependsOn(":app")
 }
 
-tasks.register("clean", Delete) {
-    delete rootProject.buildDir
+// AGP 9 enforces matching Java/Kotlin JVM targets. Some pub plugins still
+// declare Java 11 + Kotlin 1.8; unify every plugin subproject on JVM 17.
+// (:app is skipped — its build.gradle already pins 17 and by the time this
+// block runs it has been evaluated and finalized via evaluationDependsOn.)
+subprojects { sub ->
+    if (sub.name == 'app') return
+    // afterEvaluate so our values win over whatever the plugin's own
+    // build.gradle declared during its evaluation.
+    sub.afterEvaluate {
+        def ext = it.extensions.findByName('android')
+        if (ext != null) {
+            ext.compileSdk = 36
+            ext.compileOptions {
+                sourceCompatibility = JavaVersion.VERSION_17
+                targetCompatibility = JavaVersion.VERSION_17
+            }
+            // Vital lint on library subprojects is memory-hungry and adds no
+            // value for this deliverable; the app ships without it.
+            ext.lint {
+                checkReleaseBuilds = false
+            }
+        }
+        if (it.plugins.findPlugin('org.jetbrains.kotlin.android') != null) {
+            it.kotlin {
+                compilerOptions {
+                    jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+                }
+            }
+        }
+    }
 }

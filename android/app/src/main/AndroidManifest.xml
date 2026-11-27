@@ -1,19 +1,32 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- نمایش یادآوری‌ها (اندروید ۱۳+) -->
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- هشدار دقیق: اندروید ۱۲ با اجازه کاربر، اندروید ۱۳+ خودکار برای اپ‌های یادآوری -->
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"
-        android:maxSdkVersion="32" />
+
+    <!-- Exact-schedule installment reminders (Android 12+). Both permissions
+         together guarantee exact alarms on Android 12/13 (SCHEDULE_EXACT_ALARM,
+         granted by default there) and 14+ (USE_EXACT_ALARM, auto-granted).
+         NOTE for Play Store publishing: Play restricts USE_EXACT_ALARM to
+         alarm/calendar apps; remove the USE_EXACT_ALARM line and keep
+         SCHEDULE_EXACT_ALARM + the in-app request flow if you ever publish. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
-    <!-- بازسازی یادآوری‌ها پس از ری‌استارت -->
+
+    <!-- Show reminder notifications on Android 13+ -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Re-arm all scheduled reminders after phone reboot (handled by the
+         flutter_local_notifications boot receiver) -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- App security lock: fingerprint / face via BiometricPrompt (local_auth) -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
 
     <application
         android:label="مدیریت اقساط"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -35,11 +48,36 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+
+        <!-- flutter_local_notifications: required receivers for scheduled
+             notifications, reboot re-arming and notification action buttons -->
+        <receiver android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <receiver android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver" />
+
+        <!-- Home-screen widget (ویجت صفحه اصلی): 4x2 dark frosted card in
+             Persian RTL showing the next due installment. Data is pushed from
+             Dart via MainActivity's MethodChannel and persisted, so the
+             widget renders without the Flutter engine running. -->
+        <receiver
+            android:name="com.aghsat.manager.AghsatWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/aghsat_widget_info" />
+        </receiver>
     </application>
-    <queries>
-        <intent>
-            <action android:name="android.intent.action.PROCESS_TEXT"/>
-            <data android:mimeType="text/plain"/>
-        </intent>
-    </queries>
 </manifest>

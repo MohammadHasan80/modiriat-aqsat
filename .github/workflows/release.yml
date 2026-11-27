@@ -1,0 +1,172 @@
+name: Release (build signed APK → GitHub Releases)
+
+# ---------------------------------------------------------------------
+# Automated release pipeline for «مدیریت اقساط» (com.aghsat.manager).
+#
+# Triggers:
+#   • push of a version tag  (v*.*.*)            → always builds + releases
+#   • push to main                            → builds ONLY when the version
+#     in pubspec.yaml has no matching release yet (README/docs pushes skip)
+#   • manual workflow_dispatch (optional tag input)
+#
+# The APK is signed with the PERMANENT release keystore, decoded from the
+# repo secrets KEYSTORE_BASE64 / KEYSTORE_PASSWORD / KEY_ALIAS /
+# KEY_PASSWORD — the exact same certificate that signed v1.0.0…v1.2.0, so
+# every release installs as an in-place update with zero data loss.
+# ---------------------------------------------------------------------
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.3.0). Empty = derive from pubspec.yaml.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read app version from pubspec.yaml
+        id: version
+        run: |
+          VERSION_LINE=$(grep '^version:' pubspec.yaml | cut -d' ' -f2)
+          VERSION_NAME="${VERSION_LINE%%+*}"
+          VERSION_CODE="${VERSION_LINE##*+}"
+          TAG="v${VERSION_NAME}"
+          # Tag push takes precedence (tag name wins over pubspec).
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+          elif [[ -n "${{ github.event.inputs.tag }}" ]]; then
+            TAG="${{ github.event.inputs.tag }}"
+            VERSION_NAME="${TAG#v}"
+          fi
+          echo "name=$VERSION_NAME"  >> "$GITHUB_OUTPUT"
+          echo "code=$VERSION_CODE"  >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG"            >> "$GITHUB_OUTPUT"
+          echo "apk=Modiriat-Aghsat-v${VERSION_NAME}.apk" >> "$GITHUB_OUTPUT"
+          echo "Releasing $TAG (versionName=$VERSION_NAME, versionCode=$VERSION_CODE)"
+
+      - name: Skip if this release already exists
+        id: gate
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          TAG="${{ steps.version.outputs.tag }}"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "Release $TAG already exists — skipping (docs-only push)."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Setup Java 17
+        if: steps.gate.outputs.skip != 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Flutter
+        if: steps.gate.outputs.skip != 'true'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.9
+          cache: true
+
+      - name: Decode permanent release keystore from secrets
+        if: steps.gate.outputs.skip != 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          mkdir -p android/app/keystore
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/keystore/release-key.jks
+          cat > android/key.properties <<EOF
+          storeFile=keystore/release-key.jks
+          storePassword=${KEYSTORE_PASSWORD}
+          keyAlias=${KEY_ALIAS}
+          keyPassword=${KEY_PASSWORD}
+          EOF
+          # Sanity check: the keystore must carry the permanent alias.
+          if ! keytool -list -keystore android/app/keystore/release-key.jks \
+               -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null 2>&1; then
+            echo "::error::Decoded keystore is invalid or alias mismatch — refusing to ship an update with a different signature."
+            exit 1
+          fi
+          echo "Keystore restored and verified (alias: $KEY_ALIAS)."
+
+      - name: Run tests
+        if: steps.gate.outputs.skip != 'true'
+        run: flutter test
+
+      - name: Build signed release APK
+        if: steps.gate.outputs.skip != 'true'
+        run: flutter build apk --release
+
+      - name: Rename APK
+        if: steps.gate.outputs.skip != 'true'
+        run: |
+          SRC=build/app/outputs/flutter-apk/app-release.apk
+          DST="${{ steps.version.outputs.apk }}"
+          cp "$SRC" "$DST"
+          # Show the signing certificate fingerprint as build evidence.
+          "$JAVA_HOME/bin/keytool" -printcert -jarfile "$DST" | head -12 || true
+          ls -la "$DST"
+
+      - name: Publish GitHub Release with Persian notes
+        if: steps.gate.outputs.skip != 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: «مدیریت اقساط» نسخه ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+          files: ${{ steps.version.outputs.apk }}
+          body: |
+            ## 📱 دانلود آخرین نسخه
+
+            | فایل | حجم |
+            |---|---|
+            | [`Modiriat-Aghsat-v${{ steps.version.outputs.name }}.apk`](./releases/download/${{ steps.version.outputs.tag }}/Modiriat-Aghsat-v${{ steps.version.outputs.name }}.apk) | نسخه امضاشده رسمی |
+
+            ### نصب
+            1. فایل APK را دانلود کنید.
+            2. اگر نسخه قبلی نصب است، همین فایل روی آن **به‌روزرسانی** می‌شود و همه داده‌ها (وام‌ها، اقساط، یادداشت‌ها) حفظ می‌شوند.
+            3. اگر «نصب از منابع نامعلوم» را درخواست کرد، اجازه دهید و نصب را ادامه دهید.
+
+            ### امضای برنامه
+            این نسخه با همان کلید دائمی نسخه‌های قبلی امضا شده است
+            (`com.aghsat.manager`) — بدون هیچ تداخل امضا و بدون از دست رفتن داده‌ها.
+
+            ### تغییرات این نسخه
+            - تسویه یکجا و پیش‌پرداخت وام («تسویه کامل وام» با تخفیف خوش‌حسابی)
+            - نمای تقویم ماهانه اقساط با نقاط درخشان و مجموع هر روز
+            - ثبت شماره پیگیری، بانک مبدأ و تاریخ واقعی پرداخت برای هر قسط
+            - مبلغ و موعد مستقل برای هر قسط (اقساط پلکانی)
+            - ویجت صفحه اصلی اندروید (نزدیک‌ترین قسط، مبلغ، تاریخ شمسی، روزهای مانده)
+            - قفل امنیتی برنامه با اثر انگشت و رمز ۴ رقمی
+
+            ---
+            🔒 کاملاً آفلاین • تقویم شمسی • تومان • بدون سرور

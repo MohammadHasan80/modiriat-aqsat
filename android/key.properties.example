@@ -1,0 +1,8 @@
+# Copy this file to android/key.properties and fill in your keystore details.
+# The REAL key.properties is already committed in this project — this example
+# only documents the format so a fresh clone can be re-attached to a backup.
+
+storePassword=YOUR_KEYSTORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=aghsat
+storeFile=keystore/release-key.jks
