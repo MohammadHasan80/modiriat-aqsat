@@ -58,7 +58,7 @@ class MainActivity : FlutterFragmentActivity() {
             val json = org.json.JSONObject()
             for ((k, v) in payload) {
                 when (v) {
-                    null -> json.put(k.toString(), JSONObject.NULL)
+                    null -> json.put(k.toString(), org.json.JSONObject.NULL)
                     is Boolean -> json.put(k.toString(), v)
                     is Int -> json.put(k.toString(), v)
                     is Long -> json.put(k.toString(), v)
