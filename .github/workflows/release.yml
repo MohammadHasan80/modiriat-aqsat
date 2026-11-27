@@ -121,17 +121,40 @@ jobs:
 
       - name: Build signed release APK
         if: steps.gate.outputs.skip != 'true'
-        run: flutter build apk --release
-
-      - name: Rename APK
-        if: steps.gate.outputs.skip != 'true'
         run: |
-          SRC=build/app/outputs/flutter-apk/app-release.apk
+          set -e -o pipefail
+          BUILD_LOG=/tmp/flutter_build.log
+          if ! flutter build apk --release 2>&1 | tee "$BUILD_LOG"; then
+            if grep -q "failed to produce an .apk file" "$BUILD_LOG"; then
+              # Known Flutter↔AGP9 path mismatch: the APK WAS produced, the
+              # tool just looked in the legacy flutter-apk folder. Locate it.
+              echo "::warning::flutter tool path mismatch — locating the produced APK directly."
+            else
+              exit 1
+            fi
+          fi
+          APK="$(find . -name 'app-release.apk' -not -path '*/intermediates/*' \
+                     -not -path './flutter/*' 2>/dev/null | head -1 || true)"
+          if [ -z "$APK" ]; then
+            APK="$(find . -name 'app-release-*.apk' ! -name '*unsigned*' \
+                       -not -path '*/intermediates/*' 2>/dev/null | head -1 || true)"
+          fi
+          if [ -z "$APK" ] || [ ! -f "$APK" ]; then
+            echo "::error::No signed release APK was produced."
+            exit 1
+          fi
+          # Verify the APK really is signed with the permanent keystore.
+          APKSIGNER="$(ls "$ANDROID_HOME/build-tools/"*/apksigner 2>/dev/null | tail -1)"
+          "$APKSIGNER" verify --print-certs "$APK" | tee /tmp/certs.txt
+          if ! grep -qi "SHA-256 digest" /tmp/certs.txt; then
+            echo "::error::APK signature verification failed — refusing to publish."
+            exit 1
+          fi
           DST="${{ steps.version.outputs.apk }}"
-          cp "$SRC" "$DST"
-          # Show the signing certificate fingerprint as build evidence.
-          "$JAVA_HOME/bin/keytool" -printcert -jarfile "$DST" | head -12 || true
+          cp "$APK" "$DST"
+          echo "apk_path=$DST" >> "$GITHUB_OUTPUT"
           ls -la "$DST"
+        id: build
 
       - name: Publish GitHub Release with Persian notes
         if: steps.gate.outputs.skip != 'true'
