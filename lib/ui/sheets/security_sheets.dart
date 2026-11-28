@@ -174,27 +174,32 @@ class _PinEntrySheetState extends State<_PinEntrySheet> {
             ],
           ),
           const SizedBox(height: 18),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              for (var i = 0; i < 4; i++)
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 150),
-                  width: 15,
-                  height: 15,
-                  margin: const EdgeInsets.symmetric(horizontal: 9),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: i < _pin.length ? AppColors.gold : AppColors.glassFill,
-                    border: Border.all(
-                      color: i < _pin.length
-                          ? AppColors.gold
-                          : AppColors.glassBorder,
-                      width: 1.4,
+          // LTR: the first entered digit always fills the LEFTMOST dot,
+          // like a standard numeric PIN field (the app shell itself is RTL).
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 0; i < 4; i++)
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 150),
+                    width: 15,
+                    height: 15,
+                    margin: const EdgeInsets.symmetric(horizontal: 9),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: i < _pin.length ? AppColors.gold : AppColors.glassFill,
+                      border: Border.all(
+                        color: i < _pin.length
+                            ? AppColors.gold
+                            : AppColors.glassBorder,
+                        width: 1.4,
+                      ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
           const SizedBox(height: 8),
           SizedBox(

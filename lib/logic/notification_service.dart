@@ -161,7 +161,7 @@ class NotificationService {
       priority: Priority.max,
       category: AndroidNotificationCategory.reminder,
       color: const Color(0xFFF97316),
-      ledColor: const Color(0xFFEAB308),
+      ledColor: const Color(0xFF4ADE80),
       ledOnMs: 400,
       ledOffMs: 600,
       enableLights: true,

@@ -1,23 +1,25 @@
 import 'package:flutter/material.dart';
 
-/// Palette: Luxury Champagne Gold & Copper Dark UI (Design #3).
-/// Deep matte obsidian black with warm golden ambient glow, charcoal-bronze
-/// glass cards framed by 1px champagne-gold metallic borders, champagne-gold
+/// Palette: Luxury Emerald Green & Copper Dark UI (Design #3, green edition).
+/// Deep matte obsidian black with a soft emerald ambient glow, charcoal-green
+/// glass cards framed by 1px emerald metallic borders, emerald-green
 /// primary accent and warm-copper due-date accent.
 class AppColors {
   AppColors._();
 
   // Background gradient — deep matte obsidian black
   static const Color bgTop = Color(0xFF0A0A0C);
-  static const Color bgBottom = Color(0xFF12110E);
+  static const Color bgBottom = Color(0xFF0F130F); // green-tinted obsidian
 
-  // Primary accent — Champagne Gold
-  static const Color gold = Color(0xFFEAB308);
-  static const Color goldBright = Color(0xFFFACC15);
-  static const Color goldDim = Color(0xFFCA8A04);
-  static const Color goldSoft = Color(0xFFFDE047);
+  // Primary accent — Emerald Green (#4ADE80, the app's toggle green).
+  // NOTE: the legacy `gold*` names are intentionally kept to minimize churn;
+  // every value below is green now.
+  static const Color gold = Color(0xFF4ADE80);
+  static const Color goldBright = Color(0xFF86EFAC);
+  static const Color goldDim = Color(0xFF15803D);
+  static const Color goldSoft = Color(0xFFBBF7D0);
 
-  /// Soft warm gold gradient for primary buttons, progress bars and rings.
+  /// Soft emerald gradient for primary buttons, progress bars and rings.
   static const List<Color> goldGradient = [goldSoft, goldDim];
 
   // Secondary accent — Warm Copper (due dates, badges)
@@ -28,20 +30,20 @@ class AppColors {
   static const Color copperPill = Color(0x29EA580C);
   static const Color copperPillBorder = Color(0x59EA580C);
 
-  // Glass surfaces: rgba(255,255,255,0.04) fill + 1px champagne-gold border
-  // rgba(234,179,8,0.22). GPU-friendly — no backdrop blur.
+  // Glass surfaces: rgba(255,255,255,0.04) fill + 1px emerald border
+  // rgba(74,222,128,0.22). GPU-friendly — no backdrop blur.
   static const Color glassFill = Color(0x0AFFFFFF);
   static const Color glassFillStrong = Color(0x14FFFFFF);
-  static const Color glassBorder = Color(0x38EAB308);
+  static const Color glassBorder = Color(0x384ADE80);
 
   /// Top-edge specular highlight for cards (subtle luminous lip).
   static const Color specular = Color(0x1FFFFFFF);
 
-  /// Soft ivory for thin-stroke icons (alternative to gold).
+  /// Soft ivory for thin-stroke icons (alternative to the green accent).
   static const Color ivory = Color(0xFFE5E5E0);
 
-  // Solid surfaces (menus/dialogs — warm charcoal-bronze, no blur needed)
-  static const Color solidPanel = Color(0xFF1A1712);
+  // Solid surfaces (menus/dialogs — green-tinted charcoal, no blur needed)
+  static const Color solidPanel = Color(0xFF121A13);
 
   // Text — crisp ivory white headings, warm muted gray labels
   static const Color textPrimary = Color(0xFFF8FAFC);
@@ -109,7 +111,7 @@ ThemeData buildAppTheme() {
     fontFamily: 'Vazirmatn',
     colorScheme: const ColorScheme.dark(
       primary: AppColors.gold,
-      onPrimary: Color(0xFF1C1503),
+      onPrimary: Color(0xFF06180D),
       secondary: AppColors.copper,
       onSecondary: Color(0xFF2A1203),
       surface: AppColors.bgBottom,

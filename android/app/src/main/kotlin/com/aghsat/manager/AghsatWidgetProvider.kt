@@ -112,7 +112,7 @@ class AghsatWidgetProvider : AppWidgetProvider() {
             val layout = if (minWidth in 1..249) R.layout.widget_4x1 else R.layout.widget_4x2
             val views = RemoteViews(context.packageName, layout)
 
-            // Badge: red = overdue, orange = today/very soon, cyan = normal.
+            // Badge: red = overdue, orange = today/very soon, green = normal.
             val badgeRes = when {
                 overdue -> R.drawable.widget_badge_red
                 today || urgent -> R.drawable.widget_badge_orange

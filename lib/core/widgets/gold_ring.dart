@@ -6,7 +6,7 @@ import '../theme/app_theme.dart';
 import '../utils/format.dart';
 
 /// Luminous circular progress ring for the hero debt-summary card.
-/// Champagne-gold sweep gradient (#FDE047 → #EAB308 → #CA8A04) with a soft
+/// Emerald sweep gradient (#BBF7D0 → #4ADE80 → #15803D) with a soft
 /// glow, over a faint frosted track. Wrapped in [RepaintBoundary]; the
 /// painter is cheap (two arcs) and repaints only when [value] changes.
 class GoldProgressRing extends StatelessWidget {
@@ -75,13 +75,13 @@ class _RingPainter extends CustomPainter {
         ..shader = const SweepGradient(
           startAngle: -math.pi / 2,
           endAngle: 2 * math.pi,
-          colors: [Color(0x55FDE047), Color(0x44EAB308), Color(0x33CA8A04)],
+          colors: [Color(0x55BBF7D0), Color(0x444ADE80), Color(0x3315803D)],
           tileMode: TileMode.repeated,
         ).createShader(rect);
       canvas.drawArc(rect, -math.pi / 2, 2 * math.pi * value, false, glow);
     }
 
-    // Crisp champagne-gold arc with round caps
+    // Crisp emerald arc with round caps
     final arc = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = stroke
@@ -90,9 +90,9 @@ class _RingPainter extends CustomPainter {
         startAngle: -math.pi / 2,
         endAngle: 2 * math.pi,
         colors: [
-          AppColors.goldSoft, // #FDE047
-          AppColors.gold, // #EAB308
-          AppColors.goldDim, // #CA8A04
+          AppColors.goldSoft, // #BBF7D0
+          AppColors.gold, // #4ADE80
+          AppColors.goldDim, // #15803D
         ],
         tileMode: TileMode.repeated,
       ).createShader(rect);

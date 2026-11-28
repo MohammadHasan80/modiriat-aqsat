@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Glowing progress bar: luminous champagne-gold ramp over a frosted track.
+/// Glowing progress bar: luminous emerald ramp over a frosted track.
 /// Turns warm copper when the loan has an urgent/overdue next installment.
 class GlassProgressBar extends StatelessWidget {
   const GlassProgressBar({
@@ -38,7 +38,7 @@ class GlassProgressBar extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(height),
                     gradient: LinearGradient(
-                      // Soft warm gold ramp: #FDE047 → accent → #CA8A04.
+                      // Soft emerald ramp: #BBF7D0 → accent → #15803D.
                       colors: [
                         Color.lerp(accent, AppColors.goldSoft, 0.55)!,
                         accent,

@@ -102,7 +102,7 @@ class GlowButton extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(18),
-              // Soft warm champagne-gold ramp (#FDE047 → #CA8A04).
+              // Soft emerald ramp (#BBF7D0 → #15803D).
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,

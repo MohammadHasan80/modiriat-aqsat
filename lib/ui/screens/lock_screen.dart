@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import '../../core/theme/app_theme.dart';
 import '../../logic/app_lock_service.dart';
 
-/// Full-screen champagne-gold lock gate (قفل امنیتی برنامه):
+/// Full-screen emerald-green lock gate (قفل امنیتی برنامه):
 /// • Android biometric unlock (fingerprint / face) when enrolled & enabled.
 /// • 4-digit custom PIN with iOS-style frosted numeric keypad.
 /// Shown on cold launch and on return from background while the lock is on.
@@ -195,7 +195,7 @@ class _AppLogo extends StatelessWidget {
       child: const Icon(
         Icons.account_balance_wallet_outlined,
         size: 36,
-        color: Color(0xFF1C1503),
+        color: Color(0xFF06180D),
       ),
     );
   }
@@ -208,38 +208,43 @@ class _PinDots extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        for (var i = 0; i < 4; i++)
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 160),
-            curve: Curves.easeOut,
-            width: 16,
-            height: 16,
-            margin: const EdgeInsets.symmetric(horizontal: 10),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: i < pin.length
-                  ? AppColors.gold
-                  : AppColors.glassFill,
-              border: Border.all(
+    // LTR: the first entered digit always fills the LEFTMOST dot, like a
+    // standard numeric PIN field (the app shell itself is RTL).
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          for (var i = 0; i < 4; i++)
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 160),
+              curve: Curves.easeOut,
+              width: 16,
+              height: 16,
+              margin: const EdgeInsets.symmetric(horizontal: 10),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
                 color: i < pin.length
                     ? AppColors.gold
-                    : AppColors.glassBorder,
-                width: 1.4,
+                    : AppColors.glassFill,
+                border: Border.all(
+                  color: i < pin.length
+                      ? AppColors.gold
+                      : AppColors.glassBorder,
+                  width: 1.4,
+                ),
+                boxShadow: i < pin.length
+                    ? [
+                        BoxShadow(
+                          color: AppColors.gold.withOpacity(0.45),
+                          blurRadius: 10,
+                        ),
+                      ]
+                    : null,
               ),
-              boxShadow: i < pin.length
-                  ? [
-                      BoxShadow(
-                        color: AppColors.gold.withOpacity(0.45),
-                        blurRadius: 10,
-                      ),
-                    ]
-                  : null,
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -252,24 +257,29 @@ class _GlassKeypad extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        _keyRow(['۱', '۲', '۳'], ['1', '2', '3']),
-        const SizedBox(height: 10),
-        _keyRow(['۴', '۵', '۶'], ['4', '5', '6']),
-        const SizedBox(height: 10),
-        _keyRow(['۷', '۸', '۹'], ['7', '8', '9']),
-        const SizedBox(height: 10),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const SizedBox(width: 66, height: 56),
-            _Key(label: '۰', onTap: () => onDigit('0')),
-            const SizedBox(width: 14),
-            _BackspaceKey(onTap: onBackspace),
-          ],
-        ),
-      ],
+    // LTR keypad: ۱ ۲ ۳ starts at the LEFT (standard phone layout) even
+    // though the app shell is RTL; backspace lands bottom-right.
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Column(
+        children: [
+          _keyRow(['۱', '۲', '۳'], ['1', '2', '3']),
+          const SizedBox(height: 10),
+          _keyRow(['۴', '۵', '۶'], ['4', '5', '6']),
+          const SizedBox(height: 10),
+          _keyRow(['۷', '۸', '۹'], ['7', '8', '9']),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const SizedBox(width: 66, height: 56),
+              _Key(label: '۰', onTap: () => onDigit('0')),
+              const SizedBox(width: 14),
+              _BackspaceKey(onTap: onBackspace),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
