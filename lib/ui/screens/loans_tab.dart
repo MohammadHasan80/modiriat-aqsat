@@ -52,9 +52,9 @@ class _LoansTabState extends State<LoansTab> {
                   ),
                 ),
                 GlassIconButton(
-                  icon: Icons.add_rounded,
-                  iconColor: AppColors.cyan,
-                  glowColor: AppColors.cyan,
+                  icon: Icons.add_outlined,
+                  iconColor: AppColors.gold,
+                  glowColor: AppColors.gold,
                   onTap: () => showAddLoanSheet(context),
                   tooltip: 'افزودن وام',
                 ),
@@ -91,7 +91,7 @@ class _LoansTabState extends State<LoansTab> {
             child: provider.loading
                 ? const Center(
                     child: CircularProgressIndicator(
-                      color: AppColors.cyan,
+                      color: AppColors.gold,
                       strokeWidth: 2.5,
                     ),
                   )
@@ -99,7 +99,7 @@ class _LoansTabState extends State<LoansTab> {
                     ? SingleChildScrollView(
                         padding: const EdgeInsets.all(20),
                         child: EmptyState(
-                          icon: Icons.wallet_rounded,
+                          icon: Icons.wallet_outlined,
                           title: _filter == LoanFilter.completed
                               ? 'وام تکمیل‌شده‌ای ندارید'
                               : 'وامی در این فهرست نیست',

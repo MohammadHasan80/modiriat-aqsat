@@ -10,7 +10,7 @@ class GlassKeypad extends StatelessWidget {
     super.key,
     this.onDigit,
     this.onBackspace,
-    this.accent = AppColors.cyan,
+    this.accent = AppColors.gold,
   });
 
   final ValueChanged<String>? onDigit;

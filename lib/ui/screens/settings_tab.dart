@@ -90,7 +90,7 @@ class _NotificationSection extends StatelessWidget {
         children: [
           Row(
             children: [
-              const _SectionIcon(icon: Icons.notifications_rounded, accent: AppColors.orange),
+              const _SectionIcon(icon: Icons.notifications_outlined, accent: AppColors.copper),
               const SizedBox(width: 10),
               const Text(
                 'یادآوری‌ها',
@@ -117,7 +117,7 @@ class _NotificationSection extends StatelessWidget {
             builder: (context, snapshot) {
               final exact = snapshot.data ?? true;
               return _StatusRow(
-                icon: Icons.alarm_rounded,
+                icon: Icons.alarm_outlined,
                 title: 'زنگ دقیق (Exact Alarm)',
                 subtitle: exact
                     ? 'اعلان‌ها سر ساعت دقیق ارسال می‌شوند.'
@@ -137,7 +137,7 @@ class _NotificationSection extends StatelessWidget {
             builder: (context, snapshot) {
               final enabled = snapshot.data ?? true;
               return _StatusRow(
-                icon: Icons.perm_device_information_rounded,
+                icon: Icons.perm_device_information_outlined,
                 title: 'اجازه اعلان (POST_NOTIFICATIONS)',
                 subtitle: enabled
                     ? 'اعلان‌ها روی این دستگاه مجاز هستند.'
@@ -183,7 +183,7 @@ class _StatusRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = ok ? AppColors.green : AppColors.orange;
+    final accent = ok ? AppColors.green : AppColors.copper;
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -229,7 +229,7 @@ class _StatusRow extends StatelessWidget {
               onTap: onAction,
             )
           else
-            Icon(Icons.check_circle_rounded, size: 20, color: accent),
+            Icon(Icons.check_circle_outlined, size: 20, color: accent),
         ],
       ),
     );
@@ -326,7 +326,7 @@ class _SecuritySectionState extends State<_SecuritySection> {
         children: [
           const Row(
             children: [
-              _SectionIcon(icon: Icons.lock_rounded, accent: AppColors.green),
+              _SectionIcon(icon: Icons.lock_outlined, accent: AppColors.green),
               SizedBox(width: 10),
               Text(
                 'قفل امنیتی برنامه',
@@ -349,7 +349,7 @@ class _SecuritySectionState extends State<_SecuritySection> {
           ),
           const SizedBox(height: 12),
           _LockToggleRow(
-            icon: Icons.password_rounded,
+            icon: Icons.password_outlined,
             title: 'قفل با رمز ۴ رقمی',
             subtitle: enabled
                 ? 'فعال — در هر اجرای برنامه درخواست می‌شود.'
@@ -360,7 +360,7 @@ class _SecuritySectionState extends State<_SecuritySection> {
           if (enabled) ...[
             const SizedBox(height: 10),
             _LockToggleRow(
-              icon: Icons.fingerprint_rounded,
+              icon: Icons.fingerprint_outlined,
               title: 'ورود با اثر انگشت (Biometric)',
               subtitle: (_canBiometric ?? false)
                   ? (biometric
@@ -383,7 +383,7 @@ class _SecuritySectionState extends State<_SecuritySection> {
                 ),
                 child: const Row(
                   children: [
-                    Icon(Icons.pin_rounded, size: 20, color: AppColors.cyan),
+                    Icon(Icons.pin_outlined, size: 20, color: AppColors.gold),
                     SizedBox(width: 10),
                     Expanded(
                       child: Text(
@@ -396,7 +396,7 @@ class _SecuritySectionState extends State<_SecuritySection> {
                       ),
                     ),
                     Icon(
-                      Icons.chevron_left_rounded,
+                      Icons.chevron_left_outlined,
                       size: 18,
                       color: AppColors.textSecondary,
                     ),
@@ -492,7 +492,7 @@ class _BackupSection extends StatelessWidget {
           const Row(
             children: [
               _SectionIcon(
-                  icon: Icons.cloud_sync_rounded, accent: AppColors.cyan),
+                  icon: Icons.cloud_sync_outlined, accent: AppColors.gold),
               SizedBox(width: 10),
               Text(
                 'پشتیبان‌گیری',
@@ -519,7 +519,7 @@ class _BackupSection extends StatelessWidget {
               Expanded(
                 child: GlowButton(
                   label: 'خروجی JSON',
-                  icon: Icons.ios_share_rounded,
+                  icon: Icons.ios_share_outlined,
                   height: 46,
                   onTap: busy ? null : () => _export(context, provider),
                 ),
@@ -528,8 +528,8 @@ class _BackupSection extends StatelessWidget {
               Expanded(
                 child: GhostButton(
                   label: 'بازیابی JSON',
-                  icon: Icons.restore_rounded,
-                  accent: AppColors.orange,
+                  icon: Icons.restore_outlined,
+                  accent: AppColors.copper,
                   height: 46,
                   onTap: busy ? null : () => _import(context, provider),
                 ),
@@ -616,7 +616,7 @@ class _AboutSection extends StatelessWidget {
         children: [
           const Row(
             children: [
-              _SectionIcon(icon: Icons.info_rounded, accent: AppColors.cyan),
+              _SectionIcon(icon: Icons.info_outlined, accent: AppColors.gold),
               SizedBox(width: 10),
               Text(
                 'درباره برنامه',
@@ -645,7 +645,7 @@ class _AboutSection extends StatelessWidget {
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: AppColors.cyan,
+              color: AppColors.gold,
             ),
           ),
         ],

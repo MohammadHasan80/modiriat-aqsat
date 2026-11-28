@@ -38,7 +38,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="مدیریت اقساط"
-            android:textColor="#8A93A3"
+            android:textColor="#A1A1AA"
             android:textSize="10sp"
             android:gravity="end" />
     </LinearLayout>
@@ -50,7 +50,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
         android:text="وام مسکن"
-        android:textColor="#F3F6FB"
+        android:textColor="#F8FAFC"
         android:textSize="14sp"
         android:textStyle="bold"
         android:maxLines="1"
@@ -63,7 +63,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
         android:text="5,000,000 تومان"
-        android:textColor="#22D3EE"
+        android:textColor="#FACC15"
         android:textSize="19sp"
         android:textStyle="bold"
         android:maxLines="1"
@@ -82,7 +82,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="۵ آذر ۱۴۰۵"
-            android:textColor="#9CA3AF"
+            android:textColor="#A1A1AA"
             android:textSize="12sp"
             android:maxLines="1"
             android:ellipsize="end" />
@@ -92,7 +92,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="۱۲ قسط باقی‌مانده"
-            android:textColor="#6B7280"
+            android:textColor="#71717A"
             android:textSize="10sp"
             android:maxLines="1"
             android:ellipsize="end" />

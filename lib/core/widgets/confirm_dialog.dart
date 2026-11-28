@@ -7,7 +7,7 @@ Future<bool> showConfirmDialog(
   required String title,
   required String message,
   String confirmLabel = 'حذف',
-  Color confirmColor = AppColors.orange,
+  Color confirmColor = AppColors.copper,
   bool danger = false,
 }) async {
   final result = await showDialog<bool>(

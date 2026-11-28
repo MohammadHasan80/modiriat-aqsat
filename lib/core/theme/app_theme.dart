@@ -1,40 +1,62 @@
 import 'package:flutter/material.dart';
 
-/// Palette: iOS-inspired dark mode + glassmorphism.
-/// Deep midnight navy → charcoal gradient with cyan/orange neon accents.
+/// Palette: Luxury Champagne Gold & Copper Dark UI (Design #3).
+/// Deep matte obsidian black with warm golden ambient glow, charcoal-bronze
+/// glass cards framed by 1px champagne-gold metallic borders, champagne-gold
+/// primary accent and warm-copper due-date accent.
 class AppColors {
   AppColors._();
 
-  // Background gradient
-  static const Color bgTop = Color(0xFF080C17);
-  static const Color bgBottom = Color(0xFF111827);
+  // Background gradient — deep matte obsidian black
+  static const Color bgTop = Color(0xFF0A0A0C);
+  static const Color bgBottom = Color(0xFF12110E);
 
-  // Accents
-  static const Color cyan = Color(0xFF06B6D4);
-  static const Color cyanDim = Color(0xFF0891B2);
-  static const Color orange = Color(0xFFF97316);
-  static const Color orangeDim = Color(0xFFEA580C);
+  // Primary accent — Champagne Gold
+  static const Color gold = Color(0xFFEAB308);
+  static const Color goldBright = Color(0xFFFACC15);
+  static const Color goldDim = Color(0xFFCA8A04);
+  static const Color goldSoft = Color(0xFFFDE047);
 
-  // Glass surfaces: rgba(255,255,255,0.06) fill + 1px rgba(255,255,255,0.12) border
-  static const Color glassFill = Color(0x0FFFFFFF);
-  static const Color glassBorder = Color(0x1FFFFFFF);
-  static const Color glassFillStrong = Color(0x1AFFFFFF);
+  /// Soft warm gold gradient for primary buttons, progress bars and rings.
+  static const List<Color> goldGradient = [goldSoft, goldDim];
 
-  // Solid surfaces (menus/dialogs — no blur needed)
-  static const Color solidPanel = Color(0xFF172033);
+  // Secondary accent — Warm Copper (due dates, badges)
+  static const Color copper = Color(0xFFF97316);
+  static const Color copperDeep = Color(0xFFEA580C);
 
-  // Text
-  static const Color textPrimary = Color(0xFFF3F6FB);
-  static const Color textSecondary = Color(0xFF9CA3AF);
-  static const Color textFaint = Color(0xFF6B7280);
+  /// Dark copper-tinted pill fill for due-date badges (rgba(234,88,12,0.16)).
+  static const Color copperPill = Color(0x29EA580C);
+  static const Color copperPillBorder = Color(0x59EA580C);
+
+  // Glass surfaces: rgba(255,255,255,0.04) fill + 1px champagne-gold border
+  // rgba(234,179,8,0.22). GPU-friendly — no backdrop blur.
+  static const Color glassFill = Color(0x0AFFFFFF);
+  static const Color glassFillStrong = Color(0x14FFFFFF);
+  static const Color glassBorder = Color(0x38EAB308);
+
+  /// Top-edge specular highlight for cards (subtle luminous lip).
+  static const Color specular = Color(0x1FFFFFFF);
+
+  /// Soft ivory for thin-stroke icons (alternative to gold).
+  static const Color ivory = Color(0xFFE5E5E0);
+
+  // Solid surfaces (menus/dialogs — warm charcoal-bronze, no blur needed)
+  static const Color solidPanel = Color(0xFF1A1712);
+
+  // Text — crisp ivory white headings, warm muted gray labels
+  static const Color textPrimary = Color(0xFFF8FAFC);
+  static const Color textSecondary = Color(0xFFA1A1AA);
+  static const Color textFaint = Color(0xFF71717A);
 
   // Status
-  static const Color green = Color(0xFF22C55E);
+  static const Color green = Color(0xFF4ADE80);
   static const Color red = Color(0xFFEF4444);
 }
 
-const double kGlassBlur = 20; // blur radius 20, iOS style
-const double kGlassRadius = 24; // large iOS-style rounded corners
+/// Blur is reserved strictly for modal bottom sheets; scrollable surfaces use
+/// the lightweight gradient glass above.
+const double kGlassBlur = 20;
+const double kGlassRadius = 22; // 20–24px rounded corners
 
 ThemeData buildAppTheme() {
   final baseText = ThemeData(brightness: Brightness.dark, useMaterial3: true)
@@ -68,10 +90,12 @@ ThemeData buildAppTheme() {
     bodyMedium: baseText.bodyMedium?.copyWith(
       fontSize: 14,
       color: AppColors.textSecondary,
+      decoration: TextDecoration.none,
     ),
     bodySmall: baseText.bodySmall?.copyWith(
       fontSize: 12,
       color: AppColors.textSecondary,
+      decoration: TextDecoration.none,
     ),
     labelLarge: baseText.labelLarge?.copyWith(
       fontSize: 14,
@@ -84,10 +108,10 @@ ThemeData buildAppTheme() {
     brightness: Brightness.dark,
     fontFamily: 'Vazirmatn',
     colorScheme: const ColorScheme.dark(
-      primary: AppColors.cyan,
-      onPrimary: Color(0xFF04202A),
-      secondary: AppColors.orange,
-      onSecondary: Color(0xFF2A1503),
+      primary: AppColors.gold,
+      onPrimary: Color(0xFF1C1503),
+      secondary: AppColors.copper,
+      onSecondary: Color(0xFF2A1203),
       surface: AppColors.bgBottom,
       onSurface: AppColors.textPrimary,
       error: AppColors.red,
@@ -105,15 +129,18 @@ ThemeData buildAppTheme() {
         color: AppColors.textFaint,
         fontSize: 14,
         fontWeight: FontWeight.w400,
+        decoration: TextDecoration.none,
       ),
       labelStyle: const TextStyle(
         color: AppColors.textSecondary,
         fontSize: 13,
+        decoration: TextDecoration.none,
       ),
       suffixStyle: const TextStyle(
-        color: AppColors.cyan,
+        color: AppColors.gold,
         fontSize: 13,
         fontWeight: FontWeight.w600,
+        decoration: TextDecoration.none,
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
@@ -125,7 +152,7 @@ ThemeData buildAppTheme() {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: AppColors.cyan, width: 1.4),
+        borderSide: const BorderSide(color: AppColors.gold, width: 1.4),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
@@ -144,6 +171,7 @@ ThemeData buildAppTheme() {
         color: AppColors.textPrimary,
         fontSize: 14,
         fontWeight: FontWeight.w500,
+        decoration: TextDecoration.none,
       ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
@@ -162,6 +190,7 @@ ThemeData buildAppTheme() {
         fontFamily: 'Vazirmatn',
         color: AppColors.textPrimary,
         fontSize: 14,
+        decoration: TextDecoration.none,
       ),
     ),
     dialogTheme: DialogThemeData(
@@ -176,12 +205,14 @@ ThemeData buildAppTheme() {
         fontSize: 17,
         fontWeight: FontWeight.w700,
         color: AppColors.textPrimary,
+        decoration: TextDecoration.none,
       ),
       contentTextStyle: const TextStyle(
         fontFamily: 'Vazirmatn',
         fontSize: 14,
         height: 1.8,
         color: AppColors.textSecondary,
+        decoration: TextDecoration.none,
       ),
     ),
     dividerColor: AppColors.glassBorder,

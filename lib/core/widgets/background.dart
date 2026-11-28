@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Deep midnight navy → charcoal gradient with subtle ambient glowing orbs
-/// behind the glass UI (cyan top, warm orange bottom).
+/// Deep matte obsidian black gradient with a subtle warm golden ambient
+/// radial glow behind the top summary cards and a faint copper orb at the
+/// bottom — luxury champagne-gold ambience, painted once (no blur).
 class AppBackground extends StatelessWidget {
   const AppBackground({super.key, required this.child});
 
@@ -21,23 +22,31 @@ class AppBackground extends StatelessWidget {
       ),
       child: Stack(
         children: [
+          // Warm golden ambient glow behind the top summary cards.
           const _Orb(
-            color: AppColors.cyan,
+            color: AppColors.gold,
+            size: 420,
+            alignment: Alignment(0.0, -1.05),
+            opacity: 0.13,
+          ),
+          const _Orb(
+            color: AppColors.goldBright,
+            size: 280,
+            alignment: Alignment(-1.2, -0.85),
+            opacity: 0.08,
+          ),
+          // Faint copper warmth near the bottom action area.
+          const _Orb(
+            color: AppColors.copper,
             size: 340,
-            alignment: Alignment(-1.15, -1.2),
-            opacity: 0.17,
-          ),
-          const _Orb(
-            color: AppColors.orange,
-            size: 320,
             alignment: Alignment(1.25, 1.15),
-            opacity: 0.14,
+            opacity: 0.10,
           ),
           const _Orb(
-            color: AppColors.cyanDim,
+            color: AppColors.goldDim,
             size: 260,
             alignment: Alignment(1.3, -0.4),
-            opacity: 0.10,
+            opacity: 0.07,
           ),
           Positioned.fill(child: child),
         ],

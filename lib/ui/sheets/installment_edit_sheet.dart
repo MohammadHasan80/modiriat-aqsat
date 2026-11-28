@@ -108,13 +108,13 @@ class _InstallmentEditSheetState extends State<InstallmentEditSheet> {
                 height: 38,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(13),
-                  color: AppColors.orange.withOpacity(0.14),
-                  border: Border.all(color: AppColors.orange.withOpacity(0.40)),
+                  color: AppColors.copper.withOpacity(0.14),
+                  border: Border.all(color: AppColors.copper.withOpacity(0.40)),
                 ),
                 child: const Icon(
-                  Icons.tune_rounded,
+                  Icons.tune_outlined,
                   size: 20,
-                  color: AppColors.orange,
+                  color: AppColors.copper,
                 ),
               ),
               const SizedBox(width: 12),
@@ -142,7 +142,7 @@ class _InstallmentEditSheetState extends State<InstallmentEditSheet> {
                 ),
               ),
               GlassIconButton(
-                icon: Icons.close_rounded,
+                icon: Icons.close_outlined,
                 onTap: () => Navigator.of(context).pop(),
               ),
             ],
@@ -183,7 +183,7 @@ class _InstallmentEditSheetState extends State<InstallmentEditSheet> {
                       style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.orange,
+                        color: AppColors.copper,
                       ),
                     ),
                   ),
@@ -195,15 +195,15 @@ class _InstallmentEditSheetState extends State<InstallmentEditSheet> {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(14),
-              color: AppColors.orange.withOpacity(0.08),
-              border: Border.all(color: AppColors.orange.withOpacity(0.35)),
+              color: AppColors.copper.withOpacity(0.08),
+              border: Border.all(color: AppColors.copper.withOpacity(0.35)),
             ),
             child: Row(
               children: [
                 const Icon(
-                  Icons.event_rounded,
+                  Icons.event_outlined,
                   size: 18,
-                  color: AppColors.orange,
+                  color: AppColors.copper,
                 ),
                 const SizedBox(width: 8),
                 Text(
@@ -211,7 +211,7 @@ class _InstallmentEditSheetState extends State<InstallmentEditSheet> {
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.orange,
+                    color: AppColors.copper,
                     fontFeatures: [FontFeature.tabularFigures()],
                   ),
                 ),
@@ -225,16 +225,16 @@ class _InstallmentEditSheetState extends State<InstallmentEditSheet> {
                     ),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
-                      color: AppColors.orange.withOpacity(0.12),
+                      color: AppColors.copper.withOpacity(0.12),
                       border:
-                          Border.all(color: AppColors.orange.withOpacity(0.40)),
+                          Border.all(color: AppColors.copper.withOpacity(0.40)),
                     ),
                     child: Text(
                       _showCalendar ? 'بستن تقویم' : 'انتخاب از تقویم',
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.orange,
+                        color: AppColors.copper,
                       ),
                     ),
                   ),
@@ -257,15 +257,15 @@ class _InstallmentEditSheetState extends State<InstallmentEditSheet> {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(14),
-              color: AppColors.cyan.withOpacity(0.07),
-              border: Border.all(color: AppColors.cyan.withOpacity(0.30)),
+              color: AppColors.gold.withOpacity(0.07),
+              border: Border.all(color: AppColors.gold.withOpacity(0.30)),
             ),
             child: Row(
               children: [
                 const Icon(
-                  Icons.info_outline_rounded,
+                  Icons.info_outline,
                   size: 17,
-                  color: AppColors.cyan,
+                  color: AppColors.gold,
                 ),
                 const SizedBox(width: 8),
                 Expanded(
@@ -289,7 +289,7 @@ class _InstallmentEditSheetState extends State<InstallmentEditSheet> {
               Expanded(
                 child: GlowButton(
                   label: _saving ? 'در حال ذخیره…' : 'ذخیره قسط',
-                  icon: Icons.check_rounded,
+                  icon: Icons.check_outlined,
                   onTap: _saving ? null : _save,
                 ),
               ),

@@ -5,6 +5,7 @@ import '../../core/navigation.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/glass_container.dart';
+import '../../core/widgets/gold_ring.dart';
 import '../../core/widgets/progress_bar.dart';
 import '../../state/loan_provider.dart';
 
@@ -30,7 +31,7 @@ class SummaryCards extends StatelessWidget {
       children: [
         // Hero: total remaining debt
         GlassContainer(
-          glowColor: AppColors.cyan,
+          glowColor: AppColors.gold,
           glowOpacity: 0.14,
           padding: const EdgeInsets.all(20),
           child: Column(
@@ -43,15 +44,15 @@ class SummaryCards extends StatelessWidget {
                     height: 38,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(12),
-                      color: AppColors.cyan.withOpacity(0.14),
+                      color: AppColors.gold.withOpacity(0.14),
                       border: Border.all(
-                        color: AppColors.cyan.withOpacity(0.35),
+                        color: AppColors.gold.withOpacity(0.35),
                       ),
                     ),
                     child: const Icon(
-                      Icons.account_balance_wallet_rounded,
+                      Icons.account_balance_wallet_outlined,
                       size: 20,
-                      color: AppColors.cyan,
+                      color: AppColors.gold,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -66,14 +67,28 @@ class SummaryCards extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 16),
-              Text(
-                '${formatToman(provider.totalRemaining)} تومان',
-                style: const TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.textPrimary,
-                  fontFeatures: [FontFeature.tabularFigures()],
-                ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        '${formatToman(provider.totalRemaining)} تومان',
+                        style: const TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.textPrimary,
+                          fontFeatures: [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  // Luminous champagne-gold progress ring beside the debt.
+                  GoldProgressRing(value: overall, size: 66),
+                ],
               ),
               const SizedBox(height: 16),
               GlassProgressBar(value: overall),
@@ -85,7 +100,7 @@ class SummaryCards extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.cyan,
+                      color: AppColors.gold,
                     ),
                   ),
                   const Spacer(),
@@ -106,8 +121,8 @@ class SummaryCards extends StatelessWidget {
           children: [
             Expanded(
               child: _SmallCard(
-                icon: Icons.payments_rounded,
-                accent: AppColors.cyan,
+                icon: Icons.payments_outlined,
+                accent: AppColors.gold,
                 label: 'پرداختی این ماه',
                 value: formatToman(provider.paidThisMonth),
                 unit: 'تومان',
@@ -207,7 +222,7 @@ class _NextDueCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = (info == null || !info!.overdue)
-        ? AppColors.orange
+        ? AppColors.copper
         : AppColors.red;
     return GlassContainer(
       padding: const EdgeInsets.all(16),
@@ -227,7 +242,7 @@ class _NextDueCard extends StatelessWidget {
               color: accent.withOpacity(0.14),
               border: Border.all(color: accent.withOpacity(0.35)),
             ),
-            child: Icon(Icons.event_rounded, size: 17, color: accent),
+            child: Icon(Icons.event_outlined, size: 17, color: accent),
           ),
           const SizedBox(height: 12),
           const Text(

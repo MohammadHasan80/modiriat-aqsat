@@ -78,7 +78,7 @@ class AmountField extends StatelessWidget {
           decoration: InputDecoration(
             hintText: hint,
             suffixText: suffix ?? 'تومان',
-            suffixIconColor: AppColors.cyan,
+            suffixIconColor: AppColors.gold,
           ),
           style: const TextStyle(
             fontSize: 15,

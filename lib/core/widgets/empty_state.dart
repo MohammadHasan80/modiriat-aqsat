@@ -31,7 +31,7 @@ class EmptyState extends StatelessWidget {
             height: 72,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.cyan.withOpacity(0.10),
+              color: AppColors.gold.withOpacity(0.10),
               border: Border.all(color: AppColors.glassBorder),
             ),
             child: Icon(icon, size: 32, color: AppColors.textFaint),
@@ -62,7 +62,7 @@ class EmptyState extends StatelessWidget {
                 borderRadius: BorderRadius.circular(14),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.cyan.withOpacity(0.30),
+                    color: AppColors.gold.withOpacity(0.30),
                     blurRadius: 18,
                     offset: const Offset(0, 6),
                   ),
@@ -71,15 +71,15 @@ class EmptyState extends StatelessWidget {
               child: TextButton(
                 onPressed: onAction,
                 style: TextButton.styleFrom(
-                  backgroundColor: AppColors.cyan.withOpacity(0.16),
-                  foregroundColor: AppColors.cyan,
+                  backgroundColor: AppColors.gold.withOpacity(0.16),
+                  foregroundColor: AppColors.gold,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 22,
                     vertical: 12,
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
-                    side: BorderSide(color: AppColors.cyan.withOpacity(0.5)),
+                    side: BorderSide(color: AppColors.gold.withOpacity(0.5)),
                   ),
                 ),
                 child: Text(

@@ -116,7 +116,7 @@ class AghsatWidgetProvider : AppWidgetProvider() {
             val badgeRes = when {
                 overdue -> R.drawable.widget_badge_red
                 today || urgent -> R.drawable.widget_badge_orange
-                else -> R.drawable.widget_badge_cyan
+                else -> R.drawable.widget_badge_gold
             }
             val badgeText = stringOr(json, "badge", "مدیریت اقساط")
 

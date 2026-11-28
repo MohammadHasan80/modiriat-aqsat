@@ -10,7 +10,7 @@ import '../../state/loan_provider.dart';
 import '../sheets/payment_receipt_sheet.dart';
 
 /// نمای تقویم ماهانه اقساط — full Jalali month grid on the dashboard route.
-/// Days carrying due installments glow with orange (unpaid) / cyan (paid)
+/// Days carrying due installments glow with orange (unpaid) / gold (paid)
 /// dots; tapping a day lists the installments of that exact date plus the
 /// total Toman amount needed for it (helps align payments with payday).
 const List<String> _weekLetters = ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'];
@@ -107,7 +107,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               Row(
                 children: [
                   GlassIconButton(
-                    icon: Icons.arrow_forward_rounded,
+                    icon: Icons.arrow_forward_outlined,
                     onTap: () => Navigator.of(context).maybePop(),
                     tooltip: 'بازگشت',
                   ),
@@ -143,9 +143,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
               // Legend
               Row(
                 children: [
-                  _LegendDot(color: AppColors.orange, label: 'سررسید پرداخت‌نشده'),
+                  _LegendDot(color: AppColors.copper, label: 'سررسید پرداخت‌نشده'),
                   const SizedBox(width: 16),
-                  _LegendDot(color: AppColors.cyan, label: 'پرداخت‌شده'),
+                  _LegendDot(color: AppColors.gold, label: 'پرداخت‌شده'),
                 ],
               ),
               const SizedBox(height: 18),
@@ -224,7 +224,7 @@ class _MonthCard extends StatelessWidget {
     }
 
     return GlassContainer(
-      glowColor: AppColors.orange,
+      glowColor: AppColors.copper,
       glowOpacity: 0.08,
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -232,11 +232,11 @@ class _MonthCard extends StatelessWidget {
           Row(
             children: [
               _NavIcon(
-                icon: Icons.keyboard_double_arrow_right_rounded,
+                icon: Icons.keyboard_double_arrow_right_outlined,
                 onTap: () => onShift(-12),
               ),
               _NavIcon(
-                icon: Icons.chevron_right_rounded,
+                icon: Icons.chevron_right_outlined,
                 onTap: () => onShift(-1),
               ),
               Expanded(
@@ -251,11 +251,11 @@ class _MonthCard extends StatelessWidget {
                 ),
               ),
               _NavIcon(
-                icon: Icons.chevron_left_rounded,
+                icon: Icons.chevron_left_outlined,
                 onTap: () => onShift(1),
               ),
               _NavIcon(
-                icon: Icons.keyboard_double_arrow_left_rounded,
+                icon: Icons.keyboard_double_arrow_left_outlined,
                 onTap: () => onShift(12),
               ),
             ],
@@ -272,7 +272,7 @@ class _MonthCard extends StatelessWidget {
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                         color: letter == 'ج'
-                            ? AppColors.orange.withOpacity(0.8)
+                            ? AppColors.copper.withOpacity(0.8)
                             : AppColors.textFaint,
                       ),
                     ),
@@ -290,15 +290,15 @@ class _MonthCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
-                color: AppColors.cyan.withOpacity(0.10),
-                border: Border.all(color: AppColors.cyan.withOpacity(0.35)),
+                color: AppColors.gold.withOpacity(0.10),
+                border: Border.all(color: AppColors.gold.withOpacity(0.35)),
               ),
               child: Text(
                 'برو به امروز: ${faDateLong(today)}',
                 style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.cyan,
+                  color: AppColors.gold,
                 ),
               ),
             ),
@@ -370,37 +370,37 @@ class _EventDayCell extends StatelessWidget {
                     ? const LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [AppColors.cyan, AppColors.cyanDim],
+                        colors: [AppColors.gold, AppColors.goldDim],
                       )
                     : null,
                 color: isSelected
                     ? null
                     : (isToday
-                        ? AppColors.cyan.withOpacity(0.08)
+                        ? AppColors.gold.withOpacity(0.08)
                         : hasEvent
-                            ? AppColors.orange.withOpacity(0.10)
+                            ? AppColors.copper.withOpacity(0.10)
                             : Colors.white.withOpacity(0.03)),
                 border: Border.all(
                   color: isSelected
                       ? Colors.white.withOpacity(0.35)
                       : isToday
-                          ? AppColors.cyan.withOpacity(0.60)
+                          ? AppColors.gold.withOpacity(0.60)
                           : hasUnpaid
-                              ? AppColors.orange.withOpacity(0.40)
+                              ? AppColors.copper.withOpacity(0.40)
                               : Colors.transparent,
                   width: isSelected || isToday || hasUnpaid ? 1.2 : 1,
                 ),
                 boxShadow: isSelected
                     ? [
                         BoxShadow(
-                          color: AppColors.cyan.withOpacity(0.45),
+                          color: AppColors.gold.withOpacity(0.45),
                           blurRadius: 12,
                         ),
                       ]
                     : (hasUnpaid
                         ? [
                             BoxShadow(
-                              color: AppColors.orange.withOpacity(0.25),
+                              color: AppColors.copper.withOpacity(0.25),
                               blurRadius: 8,
                             ),
                           ]
@@ -417,7 +417,7 @@ class _EventDayCell extends StatelessWidget {
                   color: isSelected
                       ? Colors.white
                       : (isFriday && !isToday
-                          ? AppColors.orange.withOpacity(0.75)
+                          ? AppColors.copper.withOpacity(0.75)
                           : AppColors.textPrimary),
                 ),
               ),
@@ -435,10 +435,10 @@ class _EventDayCell extends StatelessWidget {
                       margin: const EdgeInsets.symmetric(horizontal: 1),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: AppColors.orange,
+                        color: AppColors.copper,
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.orange.withOpacity(0.8),
+                            color: AppColors.copper.withOpacity(0.8),
                             blurRadius: 5,
                           ),
                         ],
@@ -451,10 +451,10 @@ class _EventDayCell extends StatelessWidget {
                       margin: const EdgeInsets.symmetric(horizontal: 1),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: AppColors.cyan,
+                        color: AppColors.gold,
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.cyan.withOpacity(0.8),
+                            color: AppColors.gold.withOpacity(0.8),
                             blurRadius: 5,
                           ),
                         ],
@@ -515,7 +515,7 @@ class _DayHint extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       child: Row(
         children: [
-          const Icon(Icons.touch_app_rounded, size: 20, color: AppColors.cyan),
+          const Icon(Icons.touch_app_outlined, size: 20, color: AppColors.gold),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -547,7 +547,7 @@ class _DayDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dayTotal = events.unpaidTotal;
-    final accent = events.unpaid.isEmpty ? AppColors.cyan : AppColors.orange;
+    final accent = events.unpaid.isEmpty ? AppColors.gold : AppColors.copper;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -570,7 +570,7 @@ class _DayDetail extends StatelessWidget {
                       border: Border.all(color: accent.withOpacity(0.40)),
                     ),
                     child: Icon(
-                      Icons.today_rounded,
+                      Icons.today_outlined,
                       size: 19,
                       color: accent,
                     ),
@@ -613,16 +613,16 @@ class _DayDetail extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(14),
-                    color: AppColors.orange.withOpacity(0.10),
+                    color: AppColors.copper.withOpacity(0.10),
                     border:
-                        Border.all(color: AppColors.orange.withOpacity(0.40)),
+                        Border.all(color: AppColors.copper.withOpacity(0.40)),
                   ),
                   child: Row(
                     children: [
                       const Icon(
-                        Icons.payments_rounded,
+                        Icons.payments_outlined,
                         size: 18,
-                        color: AppColors.orange,
+                        color: AppColors.copper,
                       ),
                       const SizedBox(width: 8),
                       const Text(
@@ -639,7 +639,7 @@ class _DayDetail extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.orange,
+                          color: AppColors.copper,
                           fontFeatures: [FontFeature.tabularFigures()],
                         ),
                       ),
@@ -669,7 +669,7 @@ class _DayInstallmentRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final paid = entry.inst.paid;
-    final accent = paid ? AppColors.cyan : AppColors.orange;
+    final accent = paid ? AppColors.gold : AppColors.copper;
 
     return GlassContainer(
       borderRadius: 18,
@@ -687,7 +687,7 @@ class _DayInstallmentRow extends StatelessWidget {
               border: Border.all(color: accent.withOpacity(0.45)),
             ),
             child: Icon(
-              paid ? Icons.check_rounded : Icons.schedule_rounded,
+              paid ? Icons.check_outlined : Icons.schedule_outlined,
               size: 16,
               color: accent,
             ),
@@ -729,7 +729,7 @@ class _DayInstallmentRow extends StatelessWidget {
                 gradient: const LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [AppColors.orange, AppColors.orangeDim],
+                  colors: [AppColors.copper, AppColors.copperDeep],
                 ),
               ),
               child: const Text(

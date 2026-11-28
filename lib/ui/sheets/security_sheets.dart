@@ -143,13 +143,13 @@ class _PinEntrySheetState extends State<_PinEntrySheet> {
                 height: 36,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
-                  color: AppColors.cyan.withOpacity(0.14),
-                  border: Border.all(color: AppColors.cyan.withOpacity(0.40)),
+                  color: AppColors.gold.withOpacity(0.14),
+                  border: Border.all(color: AppColors.gold.withOpacity(0.40)),
                 ),
                 child: const Icon(
-                  Icons.pin_rounded,
+                  Icons.pin_outlined,
                   size: 19,
-                  color: AppColors.cyan,
+                  color: AppColors.gold,
                 ),
               ),
               const SizedBox(width: 10),
@@ -166,7 +166,7 @@ class _PinEntrySheetState extends State<_PinEntrySheet> {
               GestureDetector(
                 onTap: () => Navigator.of(context).pop(null),
                 child: const Icon(
-                  Icons.close_rounded,
+                  Icons.close_outlined,
                   size: 20,
                   color: AppColors.textSecondary,
                 ),
@@ -185,10 +185,10 @@ class _PinEntrySheetState extends State<_PinEntrySheet> {
                   margin: const EdgeInsets.symmetric(horizontal: 9),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: i < _pin.length ? AppColors.cyan : AppColors.glassFill,
+                    color: i < _pin.length ? AppColors.gold : AppColors.glassFill,
                     border: Border.all(
                       color: i < _pin.length
-                          ? AppColors.cyan
+                          ? AppColors.gold
                           : AppColors.glassBorder,
                       width: 1.4,
                     ),

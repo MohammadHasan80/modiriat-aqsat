@@ -227,7 +227,7 @@ class _AddLoanSheetState extends State<AddLoanSheet> {
           style: const TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w700,
-            color: AppColors.cyan,
+            color: AppColors.gold,
           ),
         ),
         const SizedBox(height: 6),
@@ -286,7 +286,7 @@ class _AddLoanSheetState extends State<AddLoanSheet> {
                     ),
                     const Spacer(),
                     GlassIconButton(
-                      icon: Icons.close_rounded,
+                      icon: Icons.close_outlined,
                       onTap: () => Navigator.of(context).pop(),
                     ),
                   ],
@@ -387,7 +387,7 @@ class _AddLoanSheetState extends State<AddLoanSheet> {
                         ),
                         const Spacer(),
                         _RoundStepper(
-                          icon: Icons.remove_rounded,
+                          icon: Icons.remove_outlined,
                           onTap: () => setState(() {
                             if (_cycleDays > 1) _cycleDays--;
                           }),
@@ -405,7 +405,7 @@ class _AddLoanSheetState extends State<AddLoanSheet> {
                           ),
                         ),
                         _RoundStepper(
-                          icon: Icons.add_rounded,
+                          icon: Icons.add_outlined,
                           onTap: () => setState(() {
                             if (_cycleDays < 365) _cycleDays++;
                           }),
@@ -436,21 +436,21 @@ class _AddLoanSheetState extends State<AddLoanSheet> {
                       horizontal: 14, vertical: 10),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(14),
-                    color: AppColors.orange.withOpacity(0.08),
+                    color: AppColors.copper.withOpacity(0.08),
                     border:
-                        Border.all(color: AppColors.orange.withOpacity(0.35)),
+                        Border.all(color: AppColors.copper.withOpacity(0.35)),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.event_rounded,
-                          size: 18, color: AppColors.orange),
+                      const Icon(Icons.event_outlined,
+                          size: 18, color: AppColors.copper),
                       const SizedBox(width: 8),
                       Text(
                         faDateLong(_start),
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.orange,
+                          color: AppColors.copper,
                         ),
                       ),
                       const Spacer(),
@@ -480,7 +480,7 @@ class _AddLoanSheetState extends State<AddLoanSheet> {
                       GlassSelectChip(
                         label: label,
                         selected: _leads.contains(lead),
-                        accent: AppColors.orange,
+                        accent: AppColors.copper,
                         dense: true,
                         onTap: () => setState(() {
                           if (_leads.contains(lead)) {
@@ -514,8 +514,8 @@ class _AddLoanSheetState extends State<AddLoanSheet> {
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(16),
-                    color: AppColors.cyan.withOpacity(0.07),
-                    border: Border.all(color: AppColors.cyan.withOpacity(0.30)),
+                    color: AppColors.gold.withOpacity(0.07),
+                    border: Border.all(color: AppColors.gold.withOpacity(0.30)),
                   ),
                   child: _buildPreview(),
                 ),
@@ -525,7 +525,7 @@ class _AddLoanSheetState extends State<AddLoanSheet> {
                     Expanded(
                       child: GlowButton(
                         label: _isEditing ? 'ذخیره تغییرات' : 'ثبت وام',
-                        icon: Icons.check_rounded,
+                        icon: Icons.check_outlined,
                         onTap: _submit,
                       ),
                     ),
@@ -643,7 +643,7 @@ class _RoundStepper extends StatelessWidget {
           color: AppColors.glassFill,
           border: Border.all(color: AppColors.glassBorder),
         ),
-        child: Icon(icon, size: 18, color: AppColors.cyan),
+        child: Icon(icon, size: 18, color: AppColors.gold),
       ),
     );
   }

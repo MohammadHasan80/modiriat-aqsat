@@ -64,7 +64,7 @@ class LoanDetailsScreen extends StatelessWidget {
                 child: Row(
                   children: [
                     GlassIconButton(
-                      icon: Icons.arrow_forward_rounded,
+                      icon: Icons.arrow_forward_outlined,
                       onTap: () => Navigator.of(context).maybePop(),
                       tooltip: 'بازگشت',
                     ),
@@ -106,7 +106,7 @@ class LoanDetailsScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4),
                         gradient: const LinearGradient(
-                          colors: [AppColors.cyan, AppColors.cyanDim],
+                          colors: [AppColors.gold, AppColors.goldDim],
                         ),
                       ),
                     ),
@@ -173,7 +173,7 @@ class _LoanHeader extends StatelessWidget {
     final last = ScheduleEngine.dueJalali(loan, loan.total);
 
     return GlassContainer(
-      glowColor: loan.isCompleted ? AppColors.green : AppColors.cyan,
+      glowColor: loan.isCompleted ? AppColors.green : AppColors.gold,
       glowOpacity: 0.12,
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -206,7 +206,7 @@ class _LoanHeader extends StatelessWidget {
                 ),
               ),
               PopupMenuButton<String>(
-                icon: const Icon(Icons.more_vert_rounded,
+                icon: const Icon(Icons.more_vert_outlined,
                     color: AppColors.textSecondary, size: 22),
                 onSelected: (value) async {
                   if (value == 'edit') {
@@ -231,7 +231,7 @@ class _LoanHeader extends StatelessWidget {
                     value: 'edit',
                     child: Row(
                       children: [
-                        Icon(Icons.edit_rounded, size: 18, color: AppColors.cyan),
+                        Icon(Icons.edit_outlined, size: 18, color: AppColors.gold),
                         SizedBox(width: 10),
                         Text('ویرایش'),
                       ],
@@ -242,7 +242,7 @@ class _LoanHeader extends StatelessWidget {
                       value: 'settle',
                       child: Row(
                         children: [
-                          Icon(Icons.task_alt_rounded,
+                          Icon(Icons.task_alt_outlined,
                               size: 18, color: AppColors.green),
                           SizedBox(width: 10),
                           Text('تسویه کامل وام'),
@@ -253,7 +253,7 @@ class _LoanHeader extends StatelessWidget {
                     value: 'delete',
                     child: Row(
                       children: [
-                        Icon(Icons.delete_rounded, size: 18, color: AppColors.red),
+                        Icon(Icons.delete_outlined, size: 18, color: AppColors.red),
                         SizedBox(width: 10),
                         Text('حذف', style: TextStyle(color: AppColors.red)),
                       ],
@@ -284,7 +284,7 @@ class _LoanHeader extends StatelessWidget {
           const SizedBox(height: 16),
           GlassProgressBar(
             value: progress,
-            accent: loan.isCompleted ? AppColors.green : AppColors.cyan,
+            accent: loan.isCompleted ? AppColors.green : AppColors.gold,
           ),
           const SizedBox(height: 10),
           Row(
@@ -294,7 +294,7 @@ class _LoanHeader extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.cyan,
+                  color: AppColors.gold,
                 ),
               ),
               const Spacer(),
@@ -303,7 +303,7 @@ class _LoanHeader extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.cyan,
+                  color: AppColors.gold,
                 ),
               ),
             ],
@@ -318,8 +318,8 @@ class _LoanHeader extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.calendar_month_rounded,
-                    size: 16, color: AppColors.orange),
+                const Icon(Icons.calendar_month_outlined,
+                    size: 16, color: AppColors.copper),
                 const SizedBox(width: 8),
                 Text(
                   'اولین قسط: ${faDateLong(start)}',
@@ -329,8 +329,8 @@ class _LoanHeader extends StatelessWidget {
                   ),
                 ),
                 const Spacer(),
-                const Icon(Icons.flag_rounded,
-                    size: 16, color: AppColors.cyan),
+                const Icon(Icons.flag_outlined,
+                    size: 16, color: AppColors.gold),
                 const SizedBox(width: 8),
                 Text(
                   'آخرین قسط: ${faDateLong(last)}',
@@ -371,17 +371,17 @@ class _InstallmentRow extends StatelessWidget {
     final Color statusColor;
     final IconData statusIcon;
     if (installment.paid) {
-      statusColor = AppColors.cyan;
-      statusIcon = Icons.check_rounded;
+      statusColor = AppColors.gold;
+      statusIcon = Icons.check_outlined;
     } else if (diff < 0) {
       statusColor = AppColors.red;
-      statusIcon = Icons.priority_high_rounded;
+      statusIcon = Icons.priority_high_outlined;
     } else if (diff <= 3) {
-      statusColor = AppColors.orange;
-      statusIcon = Icons.alarm_rounded;
+      statusColor = AppColors.copper;
+      statusIcon = Icons.alarm_outlined;
     } else {
       statusColor = AppColors.textFaint;
-      statusIcon = Icons.schedule_rounded;
+      statusIcon = Icons.schedule_outlined;
     }
 
     final Widget row = GlassContainer(
@@ -447,7 +447,7 @@ class _InstallmentRow extends StatelessWidget {
                             ? AppColors.textSecondary
                             : (diff < 0
                                 ? AppColors.red
-                                : (diff <= 3 ? AppColors.orange : AppColors.textSecondary)),
+                                : (diff <= 3 ? AppColors.copper : AppColors.textSecondary)),
                         fontFeatures: const [FontFeature.tabularFigures()],
                       ),
                     ),
@@ -459,7 +459,7 @@ class _InstallmentRow extends StatelessWidget {
                 const Padding(
                   padding: EdgeInsets.only(left: 6),
                   child: Icon(
-                    Icons.tune_rounded,
+                    Icons.tune_outlined,
                     size: 16,
                     color: AppColors.textFaint,
                   ),
@@ -519,20 +519,20 @@ class _ReceiptBlock extends StatelessWidget {
 
     if (tracking != null && tracking.isNotEmpty) {
       details.add(_receiptChip(
-        icon: Icons.tag_rounded,
+        icon: Icons.tag_outlined,
         text: 'پیگیری: $tracking',
       ));
     }
     if (note != null && note.isNotEmpty) {
       details.add(_receiptChip(
-        icon: Icons.account_balance_rounded,
+        icon: Icons.account_balance_outlined,
         text: note,
       ));
     }
     if (paidAt != null) {
       final j = Jalali.fromDateTime(paidAt);
       details.add(_receiptChip(
-        icon: Icons.event_available_rounded,
+        icon: Icons.event_available_outlined,
         text: 'تاریخ پرداخت: ${faDateLong(j)}',
       ));
     }
@@ -542,8 +542,8 @@ class _ReceiptBlock extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
-        color: AppColors.cyan.withOpacity(0.06),
-        border: Border.all(color: AppColors.cyan.withOpacity(0.20)),
+        color: AppColors.gold.withOpacity(0.06),
+        border: Border.all(color: AppColors.gold.withOpacity(0.20)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -561,7 +561,7 @@ class _ReceiptBlock extends StatelessWidget {
   Widget _receiptChip({required IconData icon, required String text}) {
     return Row(
       children: [
-        Icon(icon, size: 13, color: AppColors.cyan.withOpacity(0.8)),
+        Icon(icon, size: 13, color: AppColors.gold.withOpacity(0.8)),
         const SizedBox(width: 6),
         Expanded(
           child: Text(
@@ -607,7 +607,7 @@ class _RowActionButton extends StatelessWidget {
           child: const Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.undo_rounded, size: 15, color: AppColors.textSecondary),
+              Icon(Icons.undo_outlined, size: 15, color: AppColors.textSecondary),
               SizedBox(width: 6),
               Text(
                 'لغو',
@@ -632,14 +632,14 @@ class _RowActionButton extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: overdue
-                ? [AppColors.orange, AppColors.orangeDim]
-                : const [AppColors.cyan, AppColors.cyanDim],
+                ? [AppColors.copper, AppColors.copperDeep]
+                : const [AppColors.gold, AppColors.goldDim],
           ),
           boxShadow: [
             BoxShadow(
               color: overdue
-                  ? AppColors.orange.withOpacity(0.35)
-                  : AppColors.cyan.withOpacity(0.35),
+                  ? AppColors.copper.withOpacity(0.35)
+                  : AppColors.gold.withOpacity(0.35),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
