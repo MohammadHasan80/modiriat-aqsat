@@ -1,12 +1,21 @@
-import 'dart:ui';
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Frosted-glass panel: BackdropFilter blur 20, rgba(255,255,255,0.06) fill,
-/// 1px rgba(255,255,255,0.12) inner border, iOS-style 24px rounded corners,
-/// optional accent glow behind the panel.
+/// Luxury champagne-gold glass panel — GPU-friendly.
+///
+/// Performance note: the old implementation wrapped EVERY card in a
+/// BackdropFilter; stacked blurs on scrollable list items caused severe GPU
+/// frame drops on Android. The frosted dark-glass look is now simulated with
+/// lightweight BoxDecoration gradients (semi-transparent charcoal-bronze
+/// fill + subtle top-edge specular highlight) framed by a crisp 1px
+/// champagne-gold metallic border, and each panel is wrapped in a
+/// [RepaintBoundary] so scrolling and animations stay locked at 60/120fps.
+///
+/// The real [BackdropFilter] is now reserved strictly for modal bottom
+/// sheets — opt in per-instance with [blur] (never use inside lists).
 class GlassContainer extends StatelessWidget {
   const GlassContainer({
     super.key,
@@ -23,6 +32,7 @@ class GlassContainer extends StatelessWidget {
     this.width,
     this.height,
     this.alignment,
+    this.blur = false,
   });
 
   final Widget child;
@@ -41,6 +51,10 @@ class GlassContainer extends StatelessWidget {
   final double? height;
   final AlignmentGeometry? alignment;
 
+  /// Real backdrop blur — ONLY for modal bottom sheets shown outside
+  /// scrollables. Leave false (default) everywhere else.
+  final bool blur;
+
   @override
   Widget build(BuildContext context) {
     final radius = radiusGeometry ?? BorderRadius.circular(borderRadius);
@@ -49,25 +63,51 @@ class GlassContainer extends StatelessWidget {
         ? geometry
         : BorderRadius.circular(borderRadius);
 
-    Widget panel = ClipRRect(
-      borderRadius: radius,
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: kGlassBlur, sigmaY: kGlassBlur),
-        child: Container(
-          width: width,
-          height: height,
-          alignment: alignment,
-          padding: padding,
-          decoration: BoxDecoration(
-            color: fill ?? AppColors.glassFill,
-            borderRadius: radius,
-            border:
-                Border.all(color: border ?? AppColors.glassBorder, width: 1),
+    Widget panel = Container(
+      width: width,
+      height: height,
+      alignment: alignment,
+      padding: padding,
+      decoration: BoxDecoration(
+        // Simulated frosted charcoal-bronze glass: subtle vertical gradient
+        // with a brighter top edge (specular highlight).
+        gradient: fill != null
+            ? null
+            : const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0x12FFFFFF), // rgba(255,255,255,0.07) top
+                  Color(0x0AFFFFFF), // rgba(255,255,255,0.04)
+                  Color(0x05FFFFFF), // fading bottom
+                ],
+                stops: [0.0, 0.35, 1.0],
+              ),
+        color: fill,
+        borderRadius: radius,
+        border:
+            Border.all(color: border ?? AppColors.glassBorder, width: 1),
+        boxShadow: [
+          // Soft warm ambient shadow — cheap, painted once per card.
+          BoxShadow(
+            color: Colors.black.withOpacity(0.35),
+            blurRadius: 18,
+            offset: const Offset(0, 10),
           ),
-          child: child,
-        ),
+        ],
       ),
+      child: child,
     );
+
+    if (blur) {
+      panel = ClipRRect(
+        borderRadius: radius,
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: kGlassBlur, sigmaY: kGlassBlur),
+          child: panel,
+        ),
+      );
+    }
 
     if (glowColor != null) {
       panel = DecoratedBox(
@@ -84,6 +124,10 @@ class GlassContainer extends StatelessWidget {
         child: panel,
       );
     }
+
+    // Repaint each card into its own layer — scrolling never re-paints
+    // neighbouring cards, keeping the list at 60/120fps.
+    panel = RepaintBoundary(child: panel);
 
     if (onTap != null) {
       panel = Material(
@@ -104,7 +148,7 @@ class GlassContainer extends StatelessWidget {
   }
 }
 
-/// Small frosted circular icon button (used for headers, nav, close buttons).
+/// Small champagne-gold glass circular icon button (headers, nav, close).
 class GlassIconButton extends StatelessWidget {
   const GlassIconButton({
     super.key,
@@ -134,7 +178,8 @@ class GlassIconButton extends StatelessWidget {
       glowColor: glowColor,
       glowOpacity: 0.35,
       onTap: onTap,
-      child: Icon(icon, size: iconSize, color: iconColor ?? AppColors.textSecondary),
+      child: Icon(icon,
+          size: iconSize, color: iconColor ?? AppColors.textSecondary),
     );
     if (tooltip == null) return button;
     return Tooltip(message: tooltip!, child: button);

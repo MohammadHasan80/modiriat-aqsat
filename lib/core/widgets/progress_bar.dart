@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Glowing progress bar: luminous cyan (paid) over frosted track.
-/// Turns warm orange when the loan has an urgent/overdue next installment.
+/// Glowing progress bar: luminous champagne-gold ramp over a frosted track.
+/// Turns warm copper when the loan has an urgent/overdue next installment.
 class GlassProgressBar extends StatelessWidget {
   const GlassProgressBar({
     super.key,
     required this.value,
     this.height = 10,
-    this.accent = AppColors.cyan,
+    this.accent = AppColors.gold,
   });
 
   final double value; // 0..1
@@ -38,9 +38,11 @@ class GlassProgressBar extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(height),
                     gradient: LinearGradient(
+                      // Soft warm gold ramp: #FDE047 → accent → #CA8A04.
                       colors: [
-                        Color.lerp(accent, Colors.white, 0.25)!,
+                        Color.lerp(accent, AppColors.goldSoft, 0.55)!,
                         accent,
+                        Color.lerp(accent, AppColors.goldDim, 0.55)!,
                       ],
                     ),
                     boxShadow: [

@@ -102,7 +102,7 @@ class _Header extends StatelessWidget {
         // Calendar toggle → monthly installments calendar (Feature: نمای
         // تقویم ماهانه اقساط).
         GlassIconButton(
-          icon: Icons.calendar_month_rounded,
+          icon: Icons.calendar_month_outlined,
           onTap: () => Navigator.of(context).push(
             glassRoute(const CalendarScreen()),
           ),
@@ -114,7 +114,7 @@ class _Header extends StatelessWidget {
           clipBehavior: Clip.none,
           children: [
             GlassIconButton(
-              icon: Icons.notifications_rounded,
+              icon: Icons.notifications_outlined,
               onTap: () => Navigator.of(context).push(
                 glassRoute(const NotificationsScreen()),
               ),
@@ -128,7 +128,7 @@ class _Header extends StatelessWidget {
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.orange,
+                    color: AppColors.copper,
                     border: Border.all(
                       color: AppColors.bgTop,
                       width: 1.5,
@@ -173,7 +173,7 @@ class _SectionHeader extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4),
             gradient: const LinearGradient(
-              colors: [AppColors.cyan, AppColors.cyanDim],
+              colors: [AppColors.gold, AppColors.goldDim],
             ),
           ),
         ),
@@ -196,13 +196,13 @@ class _SectionHeader extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.cyan,
+                  color: AppColors.gold,
                 ),
               ),
               const Icon(
-                Icons.chevron_left_rounded,
+                Icons.chevron_left_outlined,
                 size: 18,
-                color: AppColors.cyan,
+                color: AppColors.gold,
               ),
             ],
           ),

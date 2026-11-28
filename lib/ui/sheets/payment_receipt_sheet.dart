@@ -101,18 +101,18 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
                   gradient: const LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [AppColors.cyan, AppColors.cyanDim],
+                    colors: [AppColors.gold, AppColors.goldDim],
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.cyan.withOpacity(0.35),
+                      color: AppColors.gold.withOpacity(0.35),
                       blurRadius: 14,
                       offset: const Offset(0, 4),
                     ),
                   ],
                 ),
                 child: const Icon(
-                  Icons.check_rounded,
+                  Icons.check_outlined,
                   size: 20,
                   color: Colors.white,
                 ),
@@ -136,7 +136,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.cyan,
+                        color: AppColors.gold,
                         fontFeatures: [FontFeature.tabularFigures()],
                       ),
                     ),
@@ -144,7 +144,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
                 ),
               ),
               GlassIconButton(
-                icon: Icons.close_rounded,
+                icon: Icons.close_outlined,
                 onTap: () => Navigator.of(context).pop(false),
               ),
             ],
@@ -167,7 +167,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
             textInputAction: TextInputAction.next,
             decoration: const InputDecoration(
               hintText: 'مثلاً: ۱۲۳۴۵۶۷۸۹',
-              prefixIcon: Icon(Icons.tag_rounded, size: 18),
+              prefixIcon: Icon(Icons.tag_outlined, size: 18),
             ),
             style: const TextStyle(
               fontSize: 14,
@@ -183,7 +183,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
             textInputAction: TextInputAction.done,
             decoration: const InputDecoration(
               hintText: 'مثلاً: بانک ملت، کارت عضو شروع',
-              prefixIcon: Icon(Icons.account_balance_rounded, size: 18),
+              prefixIcon: Icon(Icons.account_balance_outlined, size: 18),
             ),
             style: const TextStyle(
               fontSize: 14,
@@ -201,7 +201,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
                     : 'تغییر تاریخ',
                 selected: false,
                 dense: true,
-                accent: AppColors.orange,
+                accent: AppColors.copper,
                 onTap: () => setState(() {
                   if (dateChanged) {
                     _paidDate = Jalali.now();
@@ -218,15 +218,15 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(14),
-              color: AppColors.cyan.withOpacity(0.08),
-              border: Border.all(color: AppColors.cyan.withOpacity(0.35)),
+              color: AppColors.gold.withOpacity(0.08),
+              border: Border.all(color: AppColors.gold.withOpacity(0.35)),
             ),
             child: Row(
               children: [
                 const Icon(
-                  Icons.event_available_rounded,
+                  Icons.event_available_outlined,
                   size: 18,
-                  color: AppColors.cyan,
+                  color: AppColors.gold,
                 ),
                 const SizedBox(width: 8),
                 Text(
@@ -234,7 +234,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.cyan,
+                    color: AppColors.gold,
                     fontFeatures: [FontFeature.tabularFigures()],
                   ),
                 ),
@@ -266,7 +266,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
               Expanded(
                 child: GlowButton(
                   label: 'ثبت پرداخت',
-                  icon: Icons.check_rounded,
+                  icon: Icons.check_outlined,
                   onTap: _confirm,
                 ),
               ),

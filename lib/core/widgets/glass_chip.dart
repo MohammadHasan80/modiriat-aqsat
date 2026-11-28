@@ -9,7 +9,7 @@ class GlassSelectChip extends StatelessWidget {
     required this.label,
     required this.selected,
     this.onTap,
-    this.accent = AppColors.cyan,
+    this.accent = AppColors.gold,
     this.dense = false,
   });
 
@@ -62,13 +62,13 @@ class GlassSelectChip extends StatelessWidget {
   }
 }
 
-/// Primary action button: luminous cyan gradient + glow.
+/// Primary action button: luminous champagne-gold gradient + glow.
 class GlowButton extends StatelessWidget {
   const GlowButton({
     super.key,
     required this.label,
     this.onTap,
-    this.accent = AppColors.cyan,
+    this.accent = AppColors.gold,
     this.height = 52,
     this.icon,
   });
@@ -102,10 +102,14 @@ class GlowButton extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(18),
+              // Soft warm champagne-gold ramp (#FDE047 → #CA8A04).
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [accent, Color.lerp(accent, Colors.black, 0.22)!],
+                colors: [
+                  Color.lerp(accent, AppColors.goldSoft, 0.45)!,
+                  Color.lerp(accent, AppColors.goldDim, 0.45)!,
+                ],
               ),
               border: Border.all(
                 color: Colors.white.withOpacity(0.20),

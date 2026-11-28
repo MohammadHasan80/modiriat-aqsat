@@ -31,11 +31,11 @@ class LoanCard extends StatelessWidget {
     final next = provider.nextDueOf(loan);
     final todayJdn = Jalali.now().julianDayNumber;
     final urgent = next != null && next.jdn - todayJdn <= 3;
-    final accent = urgent ? AppColors.orange : AppColors.cyan;
+    final accent = urgent ? AppColors.copper : AppColors.gold;
 
     return GlassContainer(
       padding: const EdgeInsets.all(18),
-      glowColor: urgent ? AppColors.orange : AppColors.cyan,
+      glowColor: urgent ? AppColors.copper : AppColors.gold,
       glowOpacity: 0.10,
       onTap: onTap,
       child: Column(
@@ -117,7 +117,7 @@ class LoanCard extends StatelessWidget {
             const Row(
               children: [
                 Icon(
-                  Icons.check_circle_rounded,
+                  Icons.check_circle_outlined,
                   size: 18,
                   color: AppColors.green,
                 ),
@@ -179,19 +179,25 @@ class _NextDueChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final diff = installment.jdn - Jalali.now().julianDayNumber;
-    final color = diff < 0 ? AppColors.red : AppColors.orange;
+    final overdue = diff < 0;
+    final color = overdue ? AppColors.red : AppColors.copper;
     final date = Jalali(installment.jy, installment.jm, installment.jd);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
-        color: color.withOpacity(0.10),
-        border: Border.all(color: color.withOpacity(0.40)),
+        // Dark copper-tinted pill (rgba(234,88,12,0.16)) + thin copper border.
+        color: overdue ? AppColors.red.withOpacity(0.12) : AppColors.copperPill,
+        border: Border.all(
+          color: overdue
+              ? AppColors.red.withOpacity(0.40)
+              : AppColors.copperPillBorder,
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.schedule_rounded, size: 15, color: color),
+          Icon(Icons.schedule_outlined, size: 15, color: color),
           const SizedBox(width: 6),
           Flexible(
             child: Text(
@@ -235,11 +241,11 @@ class _QuickPayButton extends StatelessWidget {
           gradient: const LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [AppColors.cyan, AppColors.cyanDim],
+            colors: [AppColors.gold, AppColors.goldDim],
           ),
           boxShadow: [
             BoxShadow(
-              color: AppColors.cyan.withOpacity(0.35),
+              color: AppColors.gold.withOpacity(0.35),
               blurRadius: 14,
               offset: const Offset(0, 4),
             ),
@@ -248,7 +254,7 @@ class _QuickPayButton extends StatelessWidget {
         child: const Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.check_rounded, size: 16, color: Colors.white),
+            Icon(Icons.check_outlined, size: 16, color: Colors.white),
             SizedBox(width: 6),
             Text(
               'پرداخت شد',
@@ -273,7 +279,7 @@ class _LoanMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PopupMenuButton<String>(
-      icon: const Icon(Icons.more_vert_rounded,
+      icon: const Icon(Icons.more_vert_outlined,
           color: AppColors.textSecondary, size: 20),
       onSelected: (value) async {
         if (value == 'edit') {
@@ -301,7 +307,7 @@ class _LoanMenu extends StatelessWidget {
           value: 'edit',
           child: Row(
             children: [
-              Icon(Icons.edit_rounded, size: 18, color: AppColors.cyan),
+              Icon(Icons.edit_outlined, size: 18, color: AppColors.gold),
               SizedBox(width: 10),
               Text('ویرایش'),
             ],
@@ -312,7 +318,7 @@ class _LoanMenu extends StatelessWidget {
             value: 'settle',
             child: Row(
               children: [
-                Icon(Icons.task_alt_rounded, size: 18, color: AppColors.green),
+                Icon(Icons.task_alt_outlined, size: 18, color: AppColors.green),
                 SizedBox(width: 10),
                 Text('تسویه کامل وام'),
               ],
@@ -322,7 +328,7 @@ class _LoanMenu extends StatelessWidget {
           value: 'delete',
           child: Row(
             children: [
-              Icon(Icons.delete_rounded, size: 18, color: AppColors.red),
+              Icon(Icons.delete_outlined, size: 18, color: AppColors.red),
               SizedBox(width: 10),
               Text('حذف', style: TextStyle(color: AppColors.red)),
             ],
@@ -349,13 +355,13 @@ class LoanEmptyCard extends StatelessWidget {
             height: 64,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.cyan.withOpacity(0.10),
-              border: Border.all(color: AppColors.cyan.withOpacity(0.30)),
+              color: AppColors.gold.withOpacity(0.10),
+              border: Border.all(color: AppColors.gold.withOpacity(0.30)),
             ),
             child: const Icon(
-              Icons.savings_rounded,
+              Icons.savings_outlined,
               size: 30,
-              color: AppColors.cyan,
+              color: AppColors.gold,
             ),
           ),
           const SizedBox(height: 16),
@@ -380,7 +386,7 @@ class LoanEmptyCard extends StatelessWidget {
           const SizedBox(height: 18),
           GlowButton(
             label: 'افزودن وام جدید',
-            icon: Icons.add_rounded,
+            icon: Icons.add_outlined,
             height: 46,
             onTap: onAdd,
           ),

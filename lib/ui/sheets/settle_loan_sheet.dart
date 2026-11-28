@@ -114,7 +114,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
                   ],
                 ),
                 child: const Icon(
-                  Icons.task_alt_rounded,
+                  Icons.task_alt_outlined,
                   size: 20,
                   color: Colors.white,
                 ),
@@ -146,7 +146,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
                 ),
               ),
               GlassIconButton(
-                icon: Icons.close_rounded,
+                icon: Icons.close_outlined,
                 onTap: () => Navigator.of(context).pop(),
               ),
             ],
@@ -165,7 +165,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
                 Row(
                   children: [
                     const Icon(
-                      Icons.format_list_numbered_rounded,
+                      Icons.format_list_numbered_outlined,
                       size: 18,
                       color: AppColors.green,
                     ),
@@ -193,7 +193,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
                 Row(
                   children: [
                     const Icon(
-                      Icons.payments_rounded,
+                      Icons.payments_outlined,
                       size: 18,
                       color: AppColors.green,
                     ),
@@ -222,9 +222,9 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
                   Row(
                     children: [
                       const Icon(
-                        Icons.savings_rounded,
+                        Icons.savings_outlined,
                         size: 18,
-                        color: AppColors.cyan,
+                        color: AppColors.gold,
                       ),
                       const SizedBox(width: 8),
                       const Text(
@@ -240,7 +240,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
                         style: const TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.cyan,
+                          color: AppColors.gold,
                           fontFeatures: [FontFeature.tabularFigures()],
                         ),
                       ),
@@ -280,16 +280,16 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(14),
-              color: AppColors.orange.withOpacity(0.08),
-              border: Border.all(color: AppColors.orange.withOpacity(0.35)),
+              color: AppColors.copper.withOpacity(0.08),
+              border: Border.all(color: AppColors.copper.withOpacity(0.35)),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Icon(
-                  Icons.info_outline_rounded,
+                  Icons.info_outline,
                   size: 17,
-                  color: AppColors.orange,
+                  color: AppColors.copper,
                 ),
                 const SizedBox(width: 8),
                 Expanded(
@@ -311,7 +311,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
               Expanded(
                 child: GlowButton(
                   label: _confirming ? 'در حال تسویه…' : 'تسویه وام',
-                  icon: Icons.task_alt_rounded,
+                  icon: Icons.task_alt_outlined,
                   accent: AppColors.green,
                   onTap: _confirming ? null : _confirm,
                 ),

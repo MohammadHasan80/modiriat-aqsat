@@ -90,11 +90,11 @@ class _JalaliMonthCalendarState extends State<JalaliMonthCalendar> {
           Row(
             children: [
               _NavIcon(
-                icon: Icons.keyboard_double_arrow_right_rounded,
+                icon: Icons.keyboard_double_arrow_right_outlined,
                 onTap: () => _shiftMonths(-12),
               ),
               _NavIcon(
-                icon: Icons.chevron_right_rounded,
+                icon: Icons.chevron_right_outlined,
                 onTap: () => _shiftMonths(-1),
               ),
               Expanded(
@@ -109,11 +109,11 @@ class _JalaliMonthCalendarState extends State<JalaliMonthCalendar> {
                 ),
               ),
               _NavIcon(
-                icon: Icons.chevron_left_rounded,
+                icon: Icons.chevron_left_outlined,
                 onTap: () => _shiftMonths(1),
               ),
               _NavIcon(
-                icon: Icons.keyboard_double_arrow_left_rounded,
+                icon: Icons.keyboard_double_arrow_left_outlined,
                 onTap: () => _shiftMonths(12),
               ),
             ],
@@ -130,7 +130,7 @@ class _JalaliMonthCalendarState extends State<JalaliMonthCalendar> {
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                         color: letter == 'ج'
-                            ? AppColors.orange.withOpacity(0.8)
+                            ? AppColors.copper.withOpacity(0.8)
                             : AppColors.textFaint,
                       ),
                     ),
@@ -147,15 +147,15 @@ class _JalaliMonthCalendarState extends State<JalaliMonthCalendar> {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
-                color: AppColors.cyan.withOpacity(0.10),
-                border: Border.all(color: AppColors.cyan.withOpacity(0.35)),
+                color: AppColors.gold.withOpacity(0.10),
+                border: Border.all(color: AppColors.gold.withOpacity(0.35)),
               ),
               child: Text(
                 'امروز: ${faDateLong(today)}',
                 style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.cyan,
+                  color: AppColors.gold,
                 ),
               ),
             ),
@@ -219,7 +219,7 @@ class _DayCell extends StatelessWidget {
                 ? const LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [AppColors.cyan, AppColors.cyanDim],
+                    colors: [AppColors.gold, AppColors.goldDim],
                   )
                 : null,
             color: isSelected
@@ -227,20 +227,20 @@ class _DayCell extends StatelessWidget {
                 : (disabled
                     ? Colors.transparent
                     : (isToday
-                        ? AppColors.cyan.withOpacity(0.08)
+                        ? AppColors.gold.withOpacity(0.08)
                         : Colors.white.withOpacity(0.03))),
             border: Border.all(
               color: isSelected
                   ? Colors.white.withOpacity(0.35)
                   : (isToday
-                      ? AppColors.cyan.withOpacity(0.60)
+                      ? AppColors.gold.withOpacity(0.60)
                       : Colors.transparent),
               width: isToday && !isSelected ? 1.2 : 1,
             ),
             boxShadow: isSelected
                 ? [
                     BoxShadow(
-                      color: AppColors.cyan.withOpacity(0.45),
+                      color: AppColors.gold.withOpacity(0.45),
                       blurRadius: 12,
                     ),
                   ]
@@ -257,7 +257,7 @@ class _DayCell extends StatelessWidget {
                   : isSelected
                       ? Colors.white
                       : (isFriday && !isToday
-                          ? AppColors.orange.withOpacity(0.75)
+                          ? AppColors.copper.withOpacity(0.75)
                           : AppColors.textPrimary),
             ),
           ),

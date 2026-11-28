@@ -47,7 +47,7 @@ class NotificationsScreen extends StatelessWidget {
               child: Row(
                 children: [
                   GlassIconButton(
-                    icon: Icons.arrow_forward_rounded,
+                    icon: Icons.arrow_forward_outlined,
                     onTap: () => Navigator.of(context).maybePop(),
                     tooltip: 'بازگشت',
                   ),
@@ -70,7 +70,7 @@ class NotificationsScreen extends StatelessWidget {
                   ? SingleChildScrollView(
                       padding: const EdgeInsets.all(20),
                       child: EmptyState(
-                        icon: Icons.notifications_off_rounded,
+                        icon: Icons.notifications_off_outlined,
                         title: 'اعلان جدیدی ندارید',
                         subtitle:
                             'اقساط معوق، یادآورهای ۷ روز آینده و تاریخچه اعلان‌ها\nاینجا نمایش داده می‌شوند.',
@@ -83,7 +83,7 @@ class NotificationsScreen extends StatelessWidget {
                         // ---------------- Overdue ----------------
                         if (overdue.isNotEmpty) ...[
                           _SectionHeader(
-                            icon: Icons.error_outline_rounded,
+                            icon: Icons.error_outline_outlined,
                             title: 'اقساط معوق',
                             count: overdue.length,
                             accent: AppColors.red,
@@ -100,10 +100,10 @@ class NotificationsScreen extends StatelessWidget {
                         // ---------------- Upcoming ----------------
                         if (upcoming.isNotEmpty) ...[
                           _SectionHeader(
-                            icon: Icons.schedule_rounded,
+                            icon: Icons.schedule_outlined,
                             title: 'یادآورهای پیش‌رو',
                             count: upcoming.length,
-                            accent: AppColors.orange,
+                            accent: AppColors.copper,
                           ),
                           const SizedBox(height: 12),
                           for (final item in upcoming)
@@ -117,10 +117,10 @@ class NotificationsScreen extends StatelessWidget {
                         // ---------------- History ----------------
                         if (history.isNotEmpty) ...[
                           _SectionHeader(
-                            icon: Icons.history_rounded,
+                            icon: Icons.history_outlined,
                             title: 'تاریخچه اعلان‌ها',
                             count: history.length,
-                            accent: AppColors.cyan,
+                            accent: AppColors.gold,
                           ),
                           const SizedBox(height: 10),
                           _HistoryActions(unread: unread),
@@ -235,7 +235,7 @@ class _OverdueCard extends StatelessWidget {
                   ),
                 ),
                 child: const Icon(
-                  Icons.warning_amber_rounded,
+                  Icons.warning_amber_outlined,
                   size: 19,
                   color: Colors.white,
                 ),
@@ -288,7 +288,7 @@ class _OverdueCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.orange,
+                    color: AppColors.copper,
                     fontFeatures: [FontFeature.tabularFigures()],
                   ),
                 ),
@@ -302,7 +302,7 @@ class _OverdueCard extends StatelessWidget {
   }
 }
 
-/// Compact cyan «پرداخت» quick-pay button (same look as the loan card one).
+/// Compact gold «پرداخت» quick-pay button (same look as the loan card one).
 class _PayNowButton extends StatelessWidget {
   const _PayNowButton({required this.installment});
 
@@ -325,11 +325,11 @@ class _PayNowButton extends StatelessWidget {
           gradient: const LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [AppColors.cyan, AppColors.cyanDim],
+            colors: [AppColors.gold, AppColors.goldDim],
           ),
           boxShadow: [
             BoxShadow(
-              color: AppColors.cyan.withOpacity(0.35),
+              color: AppColors.gold.withOpacity(0.35),
               blurRadius: 14,
               offset: const Offset(0, 4),
             ),
@@ -338,7 +338,7 @@ class _PayNowButton extends StatelessWidget {
         child: const Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.check_rounded, size: 16, color: Colors.white),
+            Icon(Icons.check_outlined, size: 16, color: Colors.white),
             SizedBox(width: 6),
             Text(
               'پرداخت',
@@ -368,12 +368,12 @@ class _UpcomingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final inst = item.installment;
     final due = Jalali(inst.jy, inst.jm, inst.jd);
-    final accent = item.today ? AppColors.orange : AppColors.cyan;
+    final accent = item.today ? AppColors.copper : AppColors.gold;
     return GlassContainer(
       borderRadius: 20,
       fill: accent.withOpacity(0.08),
       border: accent.withOpacity(0.35),
-      glowColor: item.today ? AppColors.orange : null,
+      glowColor: item.today ? AppColors.copper : null,
       glowOpacity: 0.12,
       padding: const EdgeInsets.all(14),
       onTap: () => openLoanDetails(context, item.loan.id!),
@@ -389,8 +389,8 @@ class _UpcomingCard extends StatelessWidget {
             ),
             child: Icon(
               item.today
-                  ? Icons.notifications_active_rounded
-                  : Icons.alarm_rounded,
+                  ? Icons.notifications_active_outlined
+                  : Icons.alarm_outlined,
               size: 19,
               color: accent,
             ),
@@ -415,7 +415,7 @@ class _UpcomingCard extends StatelessWidget {
                   '${faDateLong(due)} • ${daysLeftLabel(item.daysLeft)}',
                   style: TextStyle(
                     fontSize: 11.5,
-                    color: item.today ? AppColors.orange : AppColors.textSecondary,
+                    color: item.today ? AppColors.copper : AppColors.textSecondary,
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
@@ -434,7 +434,7 @@ class _UpcomingCard extends StatelessWidget {
           ),
           const SizedBox(width: 4),
           const Icon(
-            Icons.chevron_left_rounded,
+            Icons.chevron_left_outlined,
             size: 18,
             color: AppColors.textFaint,
           ),
@@ -462,8 +462,8 @@ class _HistoryActions extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(999),
-              color: AppColors.orange.withOpacity(0.14),
-              border: Border.all(color: AppColors.orange.withOpacity(0.45)),
+              color: AppColors.copper.withOpacity(0.14),
+              border: Border.all(color: AppColors.copper.withOpacity(0.45)),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -473,7 +473,7 @@ class _HistoryActions extends StatelessWidget {
                   height: 6,
                   decoration: const BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.orange,
+                    color: AppColors.copper,
                   ),
                 ),
                 const SizedBox(width: 6),
@@ -482,7 +482,7 @@ class _HistoryActions extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.orange,
+                    color: AppColors.copper,
                   ),
                 ),
               ],
@@ -503,19 +503,19 @@ class _HistoryActions extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
               color: AppColors.glassFill,
-              border: Border.all(color: AppColors.cyan.withOpacity(0.40)),
+              border: Border.all(color: AppColors.gold.withOpacity(0.40)),
             ),
             child: const Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.done_all_rounded, size: 15, color: AppColors.cyan),
+                Icon(Icons.done_all_outlined, size: 15, color: AppColors.gold),
                 SizedBox(width: 6),
                 Text(
                   'خوانده شد',
                   style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.cyan,
+                    color: AppColors.gold,
                   ),
                 ),
               ],
@@ -549,7 +549,7 @@ class _HistoryActions extends StatelessWidget {
             child: const Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.delete_sweep_rounded, size: 15, color: AppColors.red),
+                Icon(Icons.delete_sweep_outlined, size: 15, color: AppColors.red),
                 SizedBox(width: 6),
                 Text(
                   'پاک کردن همه',
@@ -601,10 +601,10 @@ class _HistoryCard extends StatelessWidget {
       borderRadius: 18,
       fill: entry.read
           ? AppColors.glassFill
-          : AppColors.orange.withOpacity(0.07),
+          : AppColors.copper.withOpacity(0.07),
       border: entry.read
           ? AppColors.glassBorder
-          : AppColors.orange.withOpacity(0.30),
+          : AppColors.copper.withOpacity(0.30),
       padding: const EdgeInsets.all(13),
       onTap: () => openLoanDetails(context, entry.loanId),
       child: Row(
@@ -615,19 +615,19 @@ class _HistoryCard extends StatelessWidget {
             height: 34,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
-              color: (entry.read ? AppColors.cyan : AppColors.orange)
+              color: (entry.read ? AppColors.gold : AppColors.copper)
                   .withOpacity(0.14),
               border: Border.all(
-                color: (entry.read ? AppColors.cyan : AppColors.orange)
+                color: (entry.read ? AppColors.gold : AppColors.copper)
                     .withOpacity(0.40),
               ),
             ),
             child: Icon(
               entry.leadDays == 0
-                  ? Icons.notifications_active_rounded
-                  : Icons.notifications_rounded,
+                  ? Icons.notifications_active_outlined
+                  : Icons.notifications_outlined,
               size: 17,
-              color: entry.read ? AppColors.cyan : AppColors.orange,
+              color: entry.read ? AppColors.gold : AppColors.copper,
             ),
           ),
           const SizedBox(width: 11),
@@ -670,10 +670,10 @@ class _HistoryCard extends StatelessWidget {
                     height: 8,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: AppColors.orange,
+                      color: AppColors.copper,
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.orange.withOpacity(0.7),
+                          color: AppColors.copper.withOpacity(0.7),
                           blurRadius: 6,
                         ),
                       ],

@@ -4,10 +4,18 @@ import 'package:flutter/services.dart';
 import '../../core/theme/app_theme.dart';
 import '../../logic/app_lock_service.dart';
 
-/// Full-screen glass lock gate (قفل امنیتی برنامه):
+/// Full-screen champagne-gold lock gate (قفل امنیتی برنامه):
 /// • Android biometric unlock (fingerprint / face) when enrolled & enabled.
 /// • 4-digit custom PIN with iOS-style frosted numeric keypad.
 /// Shown on cold launch and on return from background while the lock is on.
+///
+/// FIX (yellow double-underline bug): the gate is mounted by `AppLockGate`
+/// as a Positioned.fill overlay INSIDE `MaterialApp.builder` — outside any
+/// route Scaffold — so plain Text widgets used to render Flutter's default
+/// yellow debug underlines. The whole tree is now wrapped in a proper
+/// [Scaffold] + [Material(type: MaterialType.transparency)] widget tree and
+/// every TextStyle pins `decoration: TextDecoration.none`, so text always
+/// renders cleanly.
 class LockScreen extends StatefulWidget {
   const LockScreen({super.key, required this.onUnlocked});
 
@@ -78,66 +86,81 @@ class _LockScreenState extends State<LockScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: AppColors.bgTop,
-      width: double.infinity,
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 28),
-          child: Column(
-            children: [
-              const Spacer(flex: 3),
-              _AppLogo(),
-              const SizedBox(height: 18),
-              const Text(
-                'مدیریت اقساط',
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.textPrimary,
-                ),
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: Material(
+        type: MaterialType.transparency,
+        child: Container(
+          width: double.infinity,
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [AppColors.bgTop, AppColors.bgBottom],
+            ),
+          ),
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 28),
+              child: Column(
+                children: [
+                  const Spacer(flex: 3),
+                  const _AppLogo(),
+                  const SizedBox(height: 18),
+                  const Text(
+                    'مدیریت اقساط',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.textPrimary,
+                      decoration: TextDecoration.none,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    _useBiometric
+                        ? 'برای ادامه، اثر انگشت را لمس کنید یا رمز را وارد کنید'
+                        : 'برای ادامه، رمز ۴ رقمی را وارد کنید',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      height: 1.8,
+                      color: AppColors.textSecondary,
+                      decoration: TextDecoration.none,
+                    ),
+                  ),
+                  const SizedBox(height: 26),
+                  _PinDots(pin: _pin),
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    height: 18,
+                    child: _error == null
+                        ? const SizedBox.shrink()
+                        : Text(
+                            _error!,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.red,
+                              decoration: TextDecoration.none,
+                            ),
+                          ),
+                  ),
+                  const Spacer(flex: 2),
+                  _GlassKeypad(
+                    onDigit: _pressDigit,
+                    onBackspace: _backspace,
+                  ),
+                  const SizedBox(height: 18),
+                  if (_useBiometric)
+                    _BiometricButton(
+                      busy: _busyBiometric,
+                      onTap: _runBiometric,
+                    ),
+                  const Spacer(flex: 1),
+                ],
               ),
-              const SizedBox(height: 6),
-              Text(
-                _useBiometric
-                    ? 'برای ادامه، اثر انگشت را لمس کنید یا رمز را وارد کنید'
-                    : 'برای ادامه، رمز ۴ رقمی را وارد کنید',
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 12.5,
-                  height: 1.8,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: 26),
-              _PinDots(pin: _pin),
-              const SizedBox(height: 10),
-              SizedBox(
-                height: 18,
-                child: _error == null
-                    ? const SizedBox.shrink()
-                    : Text(
-                        _error!,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.red,
-                        ),
-                      ),
-              ),
-              const Spacer(flex: 2),
-              _GlassKeypad(
-                onDigit: _pressDigit,
-                onBackspace: _backspace,
-              ),
-              const SizedBox(height: 18),
-              if (_useBiometric)
-                _BiometricButton(
-                  busy: _busyBiometric,
-                  onTap: _runBiometric,
-                ),
-              const Spacer(flex: 1),
-            ],
+            ),
           ),
         ),
       ),
@@ -146,6 +169,8 @@ class _LockScreenState extends State<LockScreen> {
 }
 
 class _AppLogo extends StatelessWidget {
+  const _AppLogo();
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -156,21 +181,21 @@ class _AppLogo extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [AppColors.cyan, AppColors.cyanDim],
+          colors: AppColors.goldGradient,
         ),
-        border: Border.all(color: Colors.white.withOpacity(0.25)),
+        border: Border.all(color: AppColors.gold.withOpacity(0.45)),
         boxShadow: [
           BoxShadow(
-            color: AppColors.cyan.withOpacity(0.45),
+            color: AppColors.gold.withOpacity(0.35),
             blurRadius: 28,
             offset: const Offset(0, 10),
           ),
         ],
       ),
       child: const Icon(
-        Icons.account_balance_wallet_rounded,
+        Icons.account_balance_wallet_outlined,
         size: 36,
-        color: Colors.white,
+        color: Color(0xFF1C1503),
       ),
     );
   }
@@ -196,18 +221,18 @@ class _PinDots extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: i < pin.length
-                  ? AppColors.cyan
+                  ? AppColors.gold
                   : AppColors.glassFill,
               border: Border.all(
                 color: i < pin.length
-                    ? AppColors.cyan
+                    ? AppColors.gold
                     : AppColors.glassBorder,
                 width: 1.4,
               ),
               boxShadow: i < pin.length
                   ? [
                       BoxShadow(
-                        color: AppColors.cyan.withOpacity(0.45),
+                        color: AppColors.gold.withOpacity(0.45),
                         blurRadius: 10,
                       ),
                     ]
@@ -288,6 +313,7 @@ class _Key extends StatelessWidget {
             fontWeight: FontWeight.w700,
             color: AppColors.textPrimary,
             fontFeatures: [FontFeature.tabularFigures()],
+            decoration: TextDecoration.none,
           ),
         ),
       ),
@@ -311,13 +337,13 @@ class _BackspaceKey extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(18),
-          color: AppColors.cyan.withOpacity(0.08),
-          border: Border.all(color: AppColors.cyan.withOpacity(0.30)),
+          color: AppColors.gold.withOpacity(0.08),
+          border: Border.all(color: AppColors.gold.withOpacity(0.30)),
         ),
         child: const Icon(
           Icons.backspace_outlined,
           size: 22,
-          color: AppColors.cyan,
+          color: AppColors.gold,
         ),
       ),
     );
@@ -339,11 +365,11 @@ class _BiometricButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(18),
-          color: AppColors.cyan.withOpacity(0.10),
-          border: Border.all(color: AppColors.cyan.withOpacity(0.40)),
+          color: AppColors.gold.withOpacity(0.10),
+          border: Border.all(color: AppColors.gold.withOpacity(0.40)),
           boxShadow: [
             BoxShadow(
-              color: AppColors.cyan.withOpacity(0.25),
+              color: AppColors.gold.withOpacity(0.25),
               blurRadius: 18,
               offset: const Offset(0, 6),
             ),
@@ -353,9 +379,9 @@ class _BiometricButton extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              busy ? Icons.sync_rounded : Icons.fingerprint_rounded,
+              busy ? Icons.sync_outlined : Icons.fingerprint_outlined,
               size: 24,
-              color: AppColors.cyan,
+              color: AppColors.gold,
             ),
             const SizedBox(width: 10),
             Text(
@@ -363,7 +389,8 @@ class _BiometricButton extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: AppColors.cyan,
+                color: AppColors.gold,
+                decoration: TextDecoration.none,
               ),
             ),
           ],

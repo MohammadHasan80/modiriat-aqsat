@@ -64,18 +64,18 @@ class _HomeShellState extends State<HomeShell> {
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [AppColors.cyan, AppColors.cyanDim],
+              colors: AppColors.goldGradient, // #FDE047 → #CA8A04
             ),
             border: Border.all(color: Colors.white.withOpacity(0.25)),
             boxShadow: [
               BoxShadow(
-                color: AppColors.cyan.withOpacity(0.45),
+                color: AppColors.gold.withOpacity(0.45),
                 blurRadius: 24,
                 offset: const Offset(0, 8),
               ),
             ],
           ),
-          child: const Icon(Icons.add_rounded, color: Colors.white, size: 28),
+          child: const Icon(Icons.add_outlined, color: Colors.white, size: 28),
         ),
       ),
       bottomNavigationBar: _GlassNavBar(
@@ -93,9 +93,9 @@ class _GlassNavBar extends StatelessWidget {
   final ValueChanged<int> onChanged;
 
   static const _items = [
-    (Icons.dashboard_rounded, 'داشبورد'),
-    (Icons.account_balance_wallet_rounded, 'وام‌ها'),
-    (Icons.settings_rounded, 'تنظیمات'),
+    (Icons.dashboard_outlined, 'داشبورد'),
+    (Icons.account_balance_wallet_outlined, 'وام‌ها'),
+    (Icons.settings_outlined, 'تنظیمات'),
   ];
 
   @override
@@ -140,7 +140,7 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color =
-        selected ? AppColors.cyan : AppColors.textSecondary;
+        selected ? AppColors.gold : AppColors.textSecondary;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
@@ -149,11 +149,11 @@ class _NavItem extends StatelessWidget {
         curve: Curves.easeOut,
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: selected ? AppColors.cyan.withOpacity(0.14) : Colors.transparent,
+          color: selected ? AppColors.gold.withOpacity(0.14) : Colors.transparent,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: selected
-                ? AppColors.cyan.withOpacity(0.35)
+                ? AppColors.gold.withOpacity(0.35)
                 : Colors.transparent,
           ),
         ),
