@@ -58,7 +58,7 @@ class GlassKeypad extends StatelessWidget {
           if (i > 0) const SizedBox(width: 14),
           _Key(
             label: keys[i].$1,
-            accent: accent,
+            accent: accent ?? AppColors.gold,
             onTap: onDigit == null ? null : () => onDigit!(keys[i].$2),
           ),
         ],
