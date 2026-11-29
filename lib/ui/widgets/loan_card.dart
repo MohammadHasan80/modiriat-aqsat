@@ -49,20 +49,65 @@ class LoanCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      loan.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
-                      ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            loan.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style:  TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                        ),
+                        // «اقساط دیگران» — person badge (v1.7.0).
+                        if (loan.owner != null) ...[
+                          const SizedBox(width: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(20),
+                              color: AppColors.othersAccent.withOpacity(0.14),
+                              border: Border.all(
+                                color:
+                                    AppColors.othersAccent.withOpacity(0.45),
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.person_outline,
+                                  size: 11,
+                                  color: AppColors.othersAccent,
+                                ),
+                                const SizedBox(width: 3),
+                                Text(
+                                  loan.owner!,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.othersAccent,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                     const SizedBox(height: 4),
                     Text(
                       '${loan.cycle.label} • ${moneyFa(loan.amount)}',
-                      style: const TextStyle(
+                      style:  TextStyle(
                         fontSize: 12,
                         color: AppColors.textSecondary,
                         fontFeatures: [FontFeature.tabularFigures()],
@@ -74,50 +119,12 @@ class LoanCard extends StatelessWidget {
               _LoanMenu(loan: loan),
             ],
           ),
-          // «اقساط دیگران» — owner pill shown when the installment belongs
-          // to another person (Feature: افزودن اقساط دیگران).
-          if (loan.isForOthers) ...[
-            const SizedBox(height: 10),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                color: AppColors.textSecondary.withOpacity(0.10),
-                border: Border.all(
-                  color: AppColors.textSecondary.withOpacity(0.30),
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    Icons.person_outline,
-                    size: 14,
-                    color: AppColors.textSecondary,
-                  ),
-                  const SizedBox(width: 5),
-                  Flexible(
-                    child: Text(
-                      'به نام: ${loan.ownerName}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
           const SizedBox(height: 14),
           Row(
             children: [
               Text(
                 'قسط ${toFaNum(paid)} از ${toFaNum(loan.total)} پرداخت شده',
-                style: const TextStyle(
+                style:  TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: AppColors.textSecondary,
@@ -152,7 +159,7 @@ class LoanCard extends StatelessWidget {
               ],
             )
           else if (loan.isCompleted)
-            const Row(
+             Row(
               children: [
                 Icon(
                   Icons.check_circle_outlined,
@@ -217,20 +224,14 @@ class _NextDueChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final diff = installment.jdn - Jalali.now().julianDayNumber;
-    final overdue = diff < 0;
-    final color = overdue ? AppColors.red : AppColors.copperDeep;
+    final color = diff < 0 ? AppColors.red : AppColors.copper;
     final date = Jalali(installment.jy, installment.jm, installment.jd);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
-        // Amber coin pill (rgba(245,158,11,0.12)) + thin amber border.
-        color: overdue ? AppColors.red.withOpacity(0.12) : AppColors.copperPill,
-        border: Border.all(
-          color: overdue
-              ? AppColors.red.withOpacity(0.40)
-              : AppColors.copperPillBorder,
-        ),
+        color: color.withOpacity(0.10),
+        border: Border.all(color: color.withOpacity(0.40)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -276,7 +277,7 @@ class _QuickPayButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          gradient: const LinearGradient(
+          gradient:  LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [AppColors.gold, AppColors.goldDim],
@@ -317,7 +318,7 @@ class _LoanMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PopupMenuButton<String>(
-      icon: const Icon(Icons.more_vert_outlined,
+      icon:  Icon(Icons.more_vert_outlined,
           color: AppColors.textSecondary, size: 20),
       onSelected: (value) async {
         if (value == 'edit') {
@@ -341,7 +342,7 @@ class _LoanMenu extends StatelessWidget {
         }
       },
       itemBuilder: (_) => [
-        const PopupMenuItem(
+         PopupMenuItem(
           value: 'edit',
           child: Row(
             children: [
@@ -352,7 +353,7 @@ class _LoanMenu extends StatelessWidget {
           ),
         ),
         if (!loan.isCompleted)
-          const PopupMenuItem(
+           PopupMenuItem(
             value: 'settle',
             child: Row(
               children: [
@@ -362,7 +363,7 @@ class _LoanMenu extends StatelessWidget {
               ],
             ),
           ),
-        const PopupMenuItem(
+         PopupMenuItem(
           value: 'delete',
           child: Row(
             children: [
@@ -396,14 +397,14 @@ class LoanEmptyCard extends StatelessWidget {
               color: AppColors.gold.withOpacity(0.10),
               border: Border.all(color: AppColors.gold.withOpacity(0.30)),
             ),
-            child: const Icon(
+            child:  Icon(
               Icons.savings_outlined,
               size: 30,
               color: AppColors.gold,
             ),
           ),
           const SizedBox(height: 16),
-          const Text(
+           Text(
             'هنوز وامی ثبت نشده',
             style: TextStyle(
               fontSize: 15,
@@ -412,7 +413,7 @@ class LoanEmptyCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          const Text(
+           Text(
             'اولین وام یا قسط خود را اضافه کنید تا\nموعد‌های شمسی و یادآوری‌ها خودکار ساخته شوند.',
             textAlign: TextAlign.center,
             style: TextStyle(

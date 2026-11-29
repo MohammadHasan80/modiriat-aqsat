@@ -38,6 +38,20 @@ class MainActivity : FlutterFragmentActivity() {
                             result.error("update_failed", e.message, null)
                         }
                     }
+                    "setDark" -> {
+                        // Widget theme follows the in-app dark / light theme
+                        // switch (v1.7.0). Persisted so reboots keep the look.
+                        try {
+                            val args = call.arguments as? Map<*, *>
+                            val dark = args?.get("dark") as? Boolean ?: true
+                            val prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                            prefs.edit().putBoolean(KEY_DARK, dark).apply()
+                            AghsatWidgetProvider.refreshAll(this)
+                            result.success(true)
+                        } catch (e: Exception) {
+                            result.error("set_dark_failed", e.message, null)
+                        }
+                    }
                     "clear" -> {
                         savePayload(this, emptyMap<String, Any?>())
                         AghsatWidgetProvider.refreshAll(this)
@@ -51,6 +65,7 @@ class MainActivity : FlutterFragmentActivity() {
     companion object {
         const val PREFS = "aghsat_widget"
         const val KEY_PAYLOAD = "payload"
+        const val KEY_DARK = "dark"
 
         /** Persists the widget snapshot as a flat JSON string. */
         fun savePayload(context: Context, payload: Map<*, *>) {

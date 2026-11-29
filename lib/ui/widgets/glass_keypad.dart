@@ -10,47 +10,43 @@ class GlassKeypad extends StatelessWidget {
     super.key,
     this.onDigit,
     this.onBackspace,
-    this.accent = AppColors.gold,
+    this.accent,
   });
 
   final ValueChanged<String>? onDigit;
   final VoidCallback? onBackspace;
-  final Color accent;
+  final Color? accent;
 
   @override
   Widget build(BuildContext context) {
-    // LTR keypad: ۱ ۲ ۳ starts at the LEFT (standard phone layout) even
-    // though the app shell is RTL; backspace lands bottom-right.
-    return Directionality(
-      textDirection: TextDirection.ltr,
-      child: Column(
-        children: [
-          _row(const [('۱', '1'), ('۲', '2'), ('۳', '3')]),
-          const SizedBox(height: 10),
-          _row(const [('۴', '4'), ('۵', '5'), ('۶', '6')]),
-          const SizedBox(height: 10),
-          _row(const [('۷', '7'), ('۸', '8'), ('۹', '9')]),
-          const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const SizedBox(width: 66, height: 56),
-              const SizedBox(width: 14),
-              _Key(
-                label: '۰',
-                accent: accent,
-                onTap: onDigit == null ? null : () => onDigit!('0'),
-              ),
-              const SizedBox(width: 14),
-              _Key(
-                icon: Icons.backspace_outlined,
-                accent: accent,
-                onTap: onBackspace,
-              ),
-            ],
-          ),
-        ],
-      ),
+    final accent = this.accent ?? AppColors.gold;
+    return Column(
+      children: [
+        _row(const [('۱', '1'), ('۲', '2'), ('۳', '3')]),
+        const SizedBox(height: 10),
+        _row(const [('۴', '4'), ('۵', '5'), ('۶', '6')]),
+        const SizedBox(height: 10),
+        _row(const [('۷', '7'), ('۸', '8'), ('۹', '9')]),
+        const SizedBox(height: 10),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const SizedBox(width: 66, height: 56),
+            const SizedBox(width: 14),
+            _Key(
+              label: '۰',
+              accent: accent,
+              onTap: onDigit == null ? null : () => onDigit!('0'),
+            ),
+            const SizedBox(width: 14),
+            _Key(
+              icon: Icons.backspace_outlined,
+              accent: accent,
+              onTap: onBackspace,
+            ),
+          ],
+        ),
+      ],
     );
   }
 
@@ -105,7 +101,7 @@ class _Key extends StatelessWidget {
             ? Icon(icon, size: 22, color: accent)
             : Text(
                 label!,
-                style: const TextStyle(
+                style:  TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
                   color: AppColors.textPrimary,

@@ -14,9 +14,9 @@ void showGlassSnackBar(
       content: Row(
         children: [
           Icon(
-            error ? Icons.error_outline_outlined : Icons.check_circle_outline,
+            error ? Icons.error_outline : Icons.check_circle_outline,
             size: 20,
-            color: error ? const Color(0xFFFF8A80) : const Color(0xFFA5D6A7),
+            color: error ? const Color(0xFFEA580C) : const Color(0xFFEAB308),
           ),
           const SizedBox(width: 10),
           Expanded(child: Text(message)),

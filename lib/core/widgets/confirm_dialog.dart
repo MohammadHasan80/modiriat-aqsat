@@ -7,9 +7,10 @@ Future<bool> showConfirmDialog(
   required String title,
   required String message,
   String confirmLabel = 'حذف',
-  Color confirmColor = AppColors.copper,
+  Color? confirmColor,
   bool danger = false,
 }) async {
+  final actionColor = danger ? AppColors.red : (confirmColor ?? AppColors.copper);
   final result = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
@@ -19,7 +20,7 @@ Future<bool> showConfirmDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(false),
-          child: const Text(
+          child:  Text(
             'انصراف',
             style: TextStyle(
               color: AppColors.textSecondary,
@@ -30,15 +31,13 @@ Future<bool> showConfirmDialog(
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(true),
           style: TextButton.styleFrom(
-            backgroundColor: (danger ? AppColors.red : confirmColor)
-                .withOpacity(0.14),
-            foregroundColor: danger ? AppColors.red : confirmColor,
+            backgroundColor: actionColor.withOpacity(0.14),
+            foregroundColor: actionColor,
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
               side: BorderSide(
-                color: (danger ? AppColors.red : confirmColor)
-                    .withOpacity(0.45),
+                color: actionColor.withOpacity(0.45),
               ),
             ),
           ),

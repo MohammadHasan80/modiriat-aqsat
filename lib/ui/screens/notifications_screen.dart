@@ -52,7 +52,7 @@ class NotificationsScreen extends StatelessWidget {
                     tooltip: 'بازگشت',
                   ),
                   const Spacer(),
-                  const Text(
+                   Text(
                     'اعلان‌ها و یادآورها',
                     style: TextStyle(
                       fontSize: 16,
@@ -83,7 +83,7 @@ class NotificationsScreen extends StatelessWidget {
                         // ---------------- Overdue ----------------
                         if (overdue.isNotEmpty) ...[
                           _SectionHeader(
-                            icon: Icons.error_outline_outlined,
+                            icon: Icons.error_outline,
                             title: 'اقساط معوق',
                             count: overdue.length,
                             accent: AppColors.red,
@@ -249,7 +249,7 @@ class _OverdueCard extends StatelessWidget {
                       item.loan.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style:  TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
@@ -258,7 +258,7 @@ class _OverdueCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       'قسط ${toFaNum(inst.seq)} • سررسید ${faDateLong(due)}',
-                      style: const TextStyle(
+                      style:  TextStyle(
                         fontSize: 11.5,
                         color: AppColors.textSecondary,
                         fontFeatures: [FontFeature.tabularFigures()],
@@ -270,7 +270,7 @@ class _OverdueCard extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 daysLeftLabel(item.daysLeft),
-                style: const TextStyle(
+                style:  TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
                   color: AppColors.red,
@@ -285,7 +285,7 @@ class _OverdueCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   moneyFa(inst.amount),
-                  style: const TextStyle(
+                  style:  TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
                     color: AppColors.copper,
@@ -322,7 +322,7 @@ class _PayNowButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          gradient: const LinearGradient(
+          gradient:  LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [AppColors.gold, AppColors.goldDim],
@@ -368,7 +368,7 @@ class _UpcomingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final inst = item.installment;
     final due = Jalali(inst.jy, inst.jm, inst.jd);
-    final accent = item.today ? AppColors.copperDeep : AppColors.gold;
+    final accent = item.today ? AppColors.copper : AppColors.gold;
     return GlassContainer(
       borderRadius: 20,
       fill: accent.withOpacity(0.08),
@@ -404,7 +404,7 @@ class _UpcomingCard extends StatelessWidget {
                   '${item.loan.title} • قسط ${toFaNum(inst.seq)}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style:  TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
@@ -425,7 +425,7 @@ class _UpcomingCard extends StatelessWidget {
           const SizedBox(width: 8),
           Text(
             moneyFa(inst.amount),
-            style: const TextStyle(
+            style:  TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w700,
               color: AppColors.textSecondary,
@@ -433,7 +433,7 @@ class _UpcomingCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 4),
-          const Icon(
+           Icon(
             Icons.chevron_left_outlined,
             size: 18,
             color: AppColors.textFaint,
@@ -471,7 +471,7 @@ class _HistoryActions extends StatelessWidget {
                 Container(
                   width: 6,
                   height: 6,
-                  decoration: const BoxDecoration(
+                  decoration:  BoxDecoration(
                     shape: BoxShape.circle,
                     color: AppColors.copper,
                   ),
@@ -479,7 +479,7 @@ class _HistoryActions extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   '${toFaNum(unread)} اعلان جدید',
-                  style: const TextStyle(
+                  style:  TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                     color: AppColors.copper,
@@ -505,7 +505,7 @@ class _HistoryActions extends StatelessWidget {
               color: AppColors.glassFill,
               border: Border.all(color: AppColors.gold.withOpacity(0.40)),
             ),
-            child: const Row(
+            child:  Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.done_all_outlined, size: 15, color: AppColors.gold),
@@ -546,7 +546,7 @@ class _HistoryActions extends StatelessWidget {
               color: AppColors.glassFill,
               border: Border.all(color: AppColors.red.withOpacity(0.40)),
             ),
-            child: const Row(
+            child:  Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.delete_sweep_outlined, size: 15, color: AppColors.red),
@@ -651,7 +651,7 @@ class _HistoryCard extends StatelessWidget {
                 const SizedBox(height: 5),
                 Text(
                   '${faWeekDay(fireJ)} ${faDateLong(fireJ)} • $time',
-                  style: const TextStyle(
+                  style:  TextStyle(
                     fontSize: 10.5,
                     color: AppColors.textFaint,
                     fontFeatures: [FontFeature.tabularFigures()],

@@ -42,19 +42,14 @@ app.*.symbols
 app.*.map.json
 
 # ----------------------------------------------------------------------
-# PERMANENT SIGNING — the signing keystore and its credentials are NOT
-# stored in this (public) repository. They live in the private backup
-# repository «modiriat-aqsat-private» and are recreated during CI from
-# the repo secrets KEYSTORE_BASE64 / KEYSTORE_PASSWORD / KEY_ALIAS /
-# KEY_PASSWORD. For a local build, restore them from the private repo:
-#   android/app/keystore/release-key.jks
-#   android/key.properties
+# PERMANENT SIGNING — these two are INTENTIONALLY tracked by git and must
+# never be ignored, deleted or regenerated:
+#   android/app/keystore/release-key.jks   (the permanent signing key)
+#   android/key.properties                 (its credentials)
+# Without them no update of com.aghsat.manager can ever be signed.
+# Explicit negation rules guarantee they stay tracked even if a future
+# pattern above ever starts matching them.
 # ----------------------------------------------------------------------
-android/app/keystore/
-android/key.properties
-*.jks
-*.keystore
-
-# Gradle build artifacts
-android/build/
-android/app/build/
+!**/android/app/keystore/
+!**/android/app/keystore/**
+!**/android/key.properties

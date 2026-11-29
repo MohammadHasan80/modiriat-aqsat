@@ -19,16 +19,10 @@ Future<void> main() async {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
-  // Light theme: transparent status bar with dark icons.
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.dark,
-      statusBarBrightness: Brightness.light,
-      systemNavigationBarIconBrightness: Brightness.dark,
-    ),
-  );
   await NotificationService.init();
+  // Restore the persisted theme (dark by default) BEFORE the first frame so
+  // there is never a light flash on dark-mode launches.
+  await ThemeController.instance.load();
   runApp(const AghsatApp());
 }
 
@@ -39,35 +33,40 @@ class AghsatApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) => LoanProvider()..load(),
-      child: MaterialApp(
-        title: 'مدیریت اقساط',
-        debugShowCheckedModeBanner: false,
-        theme: buildAppTheme(),
-        navigatorKey: AppNavigator.navigatorKey,
-        locale: const Locale('fa', 'IR'),
-        supportedLocales: const [Locale('fa', 'IR'), Locale('fa')],
-        localizationsDelegates: const [
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        onGenerateRoute: (settings) {
-          if (settings.name == AppRoutes.loan) {
-            final loanId = settings.arguments as int?;
-            if (loanId != null) {
-              return glassRoute(LoanDetailsScreen(loanId: loanId));
+      child: ListenableBuilder(
+        listenable: ThemeController.instance,
+        builder: (context, _) => MaterialApp(
+          title: 'مدیریت اقساط',
+          debugShowCheckedModeBanner: false,
+          theme: buildAppTheme(const LightPalette()),
+          darkTheme: buildAppTheme(const DarkPalette()),
+          themeMode: ThemeController.instance.mode,
+          navigatorKey: AppNavigator.navigatorKey,
+          locale: const Locale('fa', 'IR'),
+          supportedLocales: const [Locale('fa', 'IR'), Locale('fa')],
+          localizationsDelegates: const [
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          onGenerateRoute: (settings) {
+            if (settings.name == AppRoutes.loan) {
+              final loanId = settings.arguments as int?;
+              if (loanId != null) {
+                return glassRoute(LoanDetailsScreen(loanId: loanId));
+              }
             }
-          }
-          return null;
-        },
-        builder: (context, child) {
-          // Full-bleed gradient background behind every screen, with the
-          // app-lock gate floating above everything (cold launch + resume).
-          return AppBackground(
-            child: AppLockGate(child: child ?? const SizedBox.shrink()),
-          );
-        },
-        home: const HomeShell(),
+            return null;
+          },
+          builder: (context, child) {
+            // Full-bleed gradient background behind every screen, with the
+            // app-lock gate floating above everything (cold launch + resume).
+            return AppBackground(
+              child: AppLockGate(child: child ?? const SizedBox.shrink()),
+            );
+          },
+          home: const HomeShell(),
+        ),
       ),
     );
   }

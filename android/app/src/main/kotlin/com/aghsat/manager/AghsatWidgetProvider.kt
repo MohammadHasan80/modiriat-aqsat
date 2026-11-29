@@ -112,10 +112,26 @@ class AghsatWidgetProvider : AppWidgetProvider() {
             val layout = if (minWidth in 1..249) R.layout.widget_4x1 else R.layout.widget_4x2
             val views = RemoteViews(context.packageName, layout)
 
-            // Badge: red = overdue, orange = today/very soon, green = normal.
+            // Widget follows the in-app dark (default) / light theme switch
+            // (v1.7.0). Flag is persisted by MainActivity's «setDark» channel
+            // call; missing value → dark (the app default).
+            val dark = context
+                .getSharedPreferences(MainActivity.PREFS, Context.MODE_PRIVATE)
+                .getBoolean(MainActivity.KEY_DARK, true)
+            if (!dark) {
+                views.setInt(R.id.widget_root, "setBackgroundResource", R.drawable.widget_bg_light)
+                // Light «Zarrin» palette: charcoal ink, orange amount, warm grays.
+                views.setTextColor(R.id.widget_title, 0xFF292524.toInt())
+                views.setTextColor(R.id.widget_amount, 0xFFEA580C.toInt())
+                views.setTextColor(R.id.widget_date, 0xFF78716C.toInt())
+                views.setTextColor(R.id.widget_remaining, 0xFFA8A29E.toInt())
+                views.setTextColor(R.id.widget_app_name, 0xFF78716C.toInt())
+            }
+
+            // Badge: red = overdue, orange = today/very soon, cyan = normal.
             val badgeRes = when {
                 overdue -> R.drawable.widget_badge_red
-                today || urgent -> R.drawable.widget_badge_orange
+                today || urgent -> R.drawable.widget_badge_copper
                 else -> R.drawable.widget_badge_gold
             }
             val badgeText = stringOr(json, "badge", "مدیریت اقساط")

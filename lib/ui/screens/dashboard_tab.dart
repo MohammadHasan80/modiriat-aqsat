@@ -76,22 +76,12 @@ class _Header extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        // Calendar toggle → monthly installments calendar (Feature: نمای
-        // تقویم ماهانه اقساط). Sits at the START (right side in RTL) and the
-        // bell at the END — exactly like the reference design photo.
-        GlassIconButton(
-          icon: Icons.calendar_month_outlined,
-          onTap: () => Navigator.of(context).push(
-            glassRoute(const CalendarScreen()),
-          ),
-          tooltip: 'تقویم ماهانه اقساط',
-        ),
         Expanded(
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+               Text(
                 'مدیریت اقساط',
-                textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
@@ -101,8 +91,7 @@ class _Header extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 '${faWeekDay(today)}، ${faDateLong(today)}',
-                textAlign: TextAlign.center,
-                style: const TextStyle(
+                style:  TextStyle(
                   fontSize: 13,
                   color: AppColors.textSecondary,
                 ),
@@ -110,6 +99,16 @@ class _Header extends StatelessWidget {
             ],
           ),
         ),
+        // Calendar toggle → monthly installments calendar (Feature: نمای
+        // تقویم ماهانه اقساط).
+        GlassIconButton(
+          icon: Icons.calendar_month_outlined,
+          onTap: () => Navigator.of(context).push(
+            glassRoute(const CalendarScreen()),
+          ),
+          tooltip: 'تقویم ماهانه اقساط',
+        ),
+        const SizedBox(width: 8),
         // Bell icon → dedicated notifications screen (NOT the settings tab).
         Stack(
           clipBehavior: Clip.none,
@@ -173,7 +172,7 @@ class _SectionHeader extends StatelessWidget {
           height: 16,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4),
-            gradient: const LinearGradient(
+            gradient:  LinearGradient(
               colors: [AppColors.gold, AppColors.goldDim],
             ),
           ),
@@ -181,7 +180,7 @@ class _SectionHeader extends StatelessWidget {
         const SizedBox(width: 8),
         Text(
           title,
-          style: const TextStyle(
+          style:  TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w700,
             color: AppColors.textPrimary,
@@ -194,13 +193,13 @@ class _SectionHeader extends StatelessWidget {
             children: [
               Text(
                 action,
-                style: const TextStyle(
+                style:  TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: AppColors.gold,
                 ),
               ),
-              const Icon(
+               Icon(
                 Icons.chevron_left_outlined,
                 size: 18,
                 color: AppColors.gold,

@@ -18,7 +18,7 @@ class UpcomingBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final first = items.first;
     final overdueCount = items.where((e) => e.overdue).length;
-    final accent = overdueCount > 0 ? AppColors.red : AppColors.copperDeep;
+    final accent = overdueCount > 0 ? AppColors.red : AppColors.copper;
     final title = overdueCount > 0
         ? '${toFaNum(overdueCount)} قسط معوق'
         : '${toFaNum(items.length)} قسط در ۷ روز آینده';
@@ -72,7 +72,7 @@ class UpcomingBanner extends StatelessWidget {
                     subtitle,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style:  TextStyle(
                       fontSize: 12,
                       color: AppColors.textSecondary,
                     ),
@@ -80,7 +80,7 @@ class UpcomingBanner extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(
+             Icon(
               Icons.chevron_left_outlined,
               color: AppColors.textSecondary,
             ),

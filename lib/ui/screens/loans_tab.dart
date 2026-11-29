@@ -10,8 +10,7 @@ import '../../state/loan_provider.dart';
 import '../sheets/add_loan_sheet.dart';
 import '../widgets/loan_card.dart';
 
-/// همه وام‌ها: filter chips (همه / فعال / تکمیل‌شده + اقساط من / اقساط دیگران)
-/// + full list of white cards.
+/// همه وام‌ها: filter chips (همه / فعال / تکمیل‌شده) + full glass list.
 class LoansTab extends StatefulWidget {
   const LoansTab({super.key});
 
@@ -20,16 +19,19 @@ class LoansTab extends StatefulWidget {
 }
 
 class _LoansTabState extends State<LoansTab> {
+  LoanFilter _filter = LoanFilter.all;
+  OwnerScope _ownerScope = OwnerScope.all;
+
   static const _filters = [
     (LoanFilter.all, 'همه'),
     (LoanFilter.active, 'فعال'),
     (LoanFilter.completed, 'تکمیل شده'),
   ];
 
-  static const _ownerFilters = [
-    (OwnershipFilter.all, 'همه'),
-    (OwnershipFilter.mine, 'اقساط من'),
-    (OwnershipFilter.others, 'اقساط دیگران'),
+  static const _ownerScopes = [
+    (OwnerScope.all, 'همه افراد', Icons.groups_outlined),
+    (OwnerScope.mine, 'خودم', Icons.person_outline),
+    (OwnerScope.others, 'دیگران', Icons.group_outlined),
   ];
 
   @override
@@ -46,7 +48,7 @@ class _LoansTabState extends State<LoansTab> {
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
             child: Row(
               children: [
-                const Expanded(
+                 Expanded(
                   child: Text(
                     'وام‌ها و اقساط',
                     style: TextStyle(
@@ -74,8 +76,8 @@ class _LoansTabState extends State<LoansTab> {
                 for (final (value, label) in _filters) ...[
                   GlassSelectChip(
                     label: label,
-                    selected: provider.filter == value,
-                    onTap: () => setState(() => provider.filter = value),
+                    selected: _filter == value,
+                    onTap: () => setState(() => _filter = value),
                     dense: true,
                   ),
                   const SizedBox(width: 8),
@@ -83,7 +85,7 @@ class _LoansTabState extends State<LoansTab> {
                 const Spacer(),
                 Text(
                   '${toFaNum(loans.length)} مورد',
-                  style: const TextStyle(
+                  style:  TextStyle(
                     fontSize: 12,
                     color: AppColors.textSecondary,
                   ),
@@ -92,38 +94,44 @@ class _LoansTabState extends State<LoansTab> {
             ),
           ),
           const SizedBox(height: 8),
-          // «اقساط من / اقساط دیگران» ownership filter
-          // (Feature: افزودن اقساط دیگران).
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Row(
               children: [
-                const Icon(
-                  Icons.people_outline,
-                  size: 16,
-                  color: AppColors.textSecondary,
+                Text(
+                  'صاحب اقساط:',
+                  style:  TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 const SizedBox(width: 8),
-                for (final (value, label) in _ownerFilters) ...[
-                  GlassSelectChip(
-                    label: label,
-                    selected: provider.ownerFilter == value,
-                    onTap: () =>
-                        setState(() => provider.ownerFilter = value),
-                    accent: value == OwnershipFilter.others
-                        ? AppColors.copperDeep
-                        : AppColors.gold,
-                    dense: true,
+                Expanded(
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final (value, label, _) in _ownerScopes)
+                        GlassSelectChip(
+                          label: label,
+                          selected: _ownerScope == value,
+                          accent: value == OwnerScope.others
+                              ? AppColors.othersAccent
+                              : AppColors.gold,
+                          dense: true,
+                          onTap: () => setState(() => _ownerScope = value),
+                        ),
+                    ],
                   ),
-                  const SizedBox(width: 8),
-                ],
+                ),
               ],
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
           Expanded(
             child: provider.loading
-                ? const Center(
+                ?  Center(
                     child: CircularProgressIndicator(
                       color: AppColors.gold,
                       strokeWidth: 2.5,
@@ -133,20 +141,12 @@ class _LoansTabState extends State<LoansTab> {
                     ? SingleChildScrollView(
                         padding: const EdgeInsets.all(20),
                         child: EmptyState(
-                          icon: provider.ownerFilter ==
-                                  OwnershipFilter.others
-                              ? Icons.people_outline
-                              : Icons.wallet_outlined,
-                          title: provider.ownerFilter ==
-                                  OwnershipFilter.others
-                              ? 'اقساط دیگرانی ثبت نشده'
-                              : provider.filter == LoanFilter.completed
-                                  ? 'وام تکمیل‌شده‌ای ندارید'
-                                  : 'وامی در این فهرست نیست',
-                          subtitle: provider.ownerFilter ==
-                                  OwnershipFilter.others
-                              ? 'هنگام افزودن قسط، گزینه «متعلق به فرد دیگری است» را فعال کنید.'
-                              : 'با دکمه + وام جدید اضافه کنید یا فیلتر را تغییر دهید.',
+                          icon: Icons.wallet_outlined,
+                          title: _filter == LoanFilter.completed
+                              ? 'وام تکمیل‌شده‌ای ندارید'
+                              : 'وامی در این فهرست نیست',
+                          subtitle:
+                              'با دکمه + وام جدید اضافه کنید یا فیلتر را تغییر دهید.',
                         ),
                       )
                     : ListView.separated(

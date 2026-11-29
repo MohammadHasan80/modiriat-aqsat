@@ -22,7 +22,7 @@ Future<void> openSettleLoanSheet(BuildContext context, Loan loan) {
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    barrierColor: Colors.black.withOpacity(0.40),
+    barrierColor: Colors.black.withOpacity(0.55),
     builder: (_) => SettleLoanSheet(loan: loan),
   );
 }
@@ -88,7 +88,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
               height: 4,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
-                color: AppColors.charcoal.withOpacity(0.25),
+                color: Colors.white.withOpacity(0.25),
               ),
             ),
           ),
@@ -100,10 +100,10 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
                 height: 38,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(13),
-                  gradient: const LinearGradient(
+                  gradient:  LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [AppColors.green, AppColors.greenDeep],
+                    colors: [AppColors.green, Color(0xFF15803D)],
                   ),
                   boxShadow: [
                     BoxShadow(
@@ -124,7 +124,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                     Text(
                       'تسویه کامل وام',
                       style: TextStyle(
                         fontSize: 16,
@@ -137,7 +137,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
                       loan.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style:  TextStyle(
                         fontSize: 12,
                         color: AppColors.textSecondary,
                       ),
@@ -164,13 +164,13 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
               children: [
                 Row(
                   children: [
-                    const Icon(
+                     Icon(
                       Icons.format_list_numbered_outlined,
                       size: 18,
                       color: AppColors.green,
                     ),
                     const SizedBox(width: 8),
-                    const Text(
+                     Text(
                       'اقساط باقی‌مانده',
                       style: TextStyle(
                         fontSize: 12.5,
@@ -180,7 +180,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
                     const Spacer(),
                     Text(
                       '${toFaNum(remainingCount)} قسط',
-                      style: const TextStyle(
+                      style:  TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w800,
                         color: AppColors.textPrimary,
@@ -192,13 +192,13 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
                 const SizedBox(height: 10),
                 Row(
                   children: [
-                    const Icon(
+                     Icon(
                       Icons.payments_outlined,
                       size: 18,
                       color: AppColors.green,
                     ),
                     const SizedBox(width: 8),
-                    const Text(
+                     Text(
                       'مجموع بدهی باقی‌مانده',
                       style: TextStyle(
                         fontSize: 12.5,
@@ -208,7 +208,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
                     const Spacer(),
                     Text(
                       '${formatToman(remainingAmount)} تومان',
-                      style: const TextStyle(
+                      style:  TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w800,
                         color: AppColors.textPrimary,
@@ -221,13 +221,13 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
                   const SizedBox(height: 10),
                   Row(
                     children: [
-                      const Icon(
+                       Icon(
                         Icons.savings_outlined,
                         size: 18,
                         color: AppColors.gold,
                       ),
                       const SizedBox(width: 8),
-                      const Text(
+                       Text(
                         'پس از تخفیف',
                         style: TextStyle(
                           fontSize: 12.5,
@@ -237,7 +237,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
                       const Spacer(),
                       Text(
                         '${formatToman(finalAmount)} تومان',
-                        style: const TextStyle(
+                        style:  TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w800,
                           color: AppColors.gold,
@@ -251,7 +251,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
             ),
           ),
           const SizedBox(height: 16),
-          const Text(
+           Text(
             'تخفیف خوش‌حسابی (اختیاری)',
             style: TextStyle(
               fontSize: 13,
@@ -268,7 +268,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
               hintText: 'مثلاً: 500,000 — فقط برای یادداشت',
               suffixText: 'تومان',
             ),
-            style: const TextStyle(
+            style:  TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
@@ -286,7 +286,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(
+                 Icon(
                   Icons.info_outline,
                   size: 17,
                   color: AppColors.copper,
@@ -295,7 +295,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
                 Expanded(
                   child: Text(
                     'با تأیید، همه ${toFaNum(remainingCount)} قسط باقی‌مانده پرداخت‌شده علامت می‌خورند، همه یادآوری‌های آینده این وام لغو می‌شوند و وام به بخش «تسویه شده» منتقل می‌گردد. (تاریخ تسویه: ${faDateLong(today)})',
-                    style: const TextStyle(
+                    style:  TextStyle(
                       fontSize: 11,
                       height: 1.8,
                       color: AppColors.textSecondary,

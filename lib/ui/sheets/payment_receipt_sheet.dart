@@ -24,7 +24,7 @@ Future<bool> openPaymentReceiptSheet(
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    barrierColor: Colors.black.withOpacity(0.40),
+    barrierColor: Colors.black.withOpacity(0.55),
     builder: (_) => PaymentReceiptSheet(installment: installment),
   );
   return result ?? false;
@@ -86,7 +86,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
               height: 4,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
-                color: AppColors.charcoal.withOpacity(0.25),
+                color: Colors.white.withOpacity(0.25),
               ),
             ),
           ),
@@ -98,7 +98,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
                 height: 38,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(13),
-                  gradient: const LinearGradient(
+                  gradient:  LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [AppColors.gold, AppColors.goldDim],
@@ -124,7 +124,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
                   children: [
                     Text(
                       'قسط ${toFaNum(inst.seq)} پرداخت شد',
-                      style: const TextStyle(
+                      style:  TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
                         color: AppColors.textPrimary,
@@ -133,7 +133,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
                     const SizedBox(height: 3),
                     Text(
                       'مبلغ: ${formatToman(inst.amount)} تومان',
-                      style: const TextStyle(
+                      style:  TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: AppColors.gold,
@@ -150,7 +150,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
             ],
           ),
           const SizedBox(height: 6),
-          const Text(
+           Text(
             'همه فیلدهای رسید اختیاری هستند — می‌توانید فقط «پرداخت شد» را بزنید.',
             style: TextStyle(
               fontSize: 11,
@@ -169,7 +169,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
               hintText: 'مثلاً: ۱۲۳۴۵۶۷۸۹',
               prefixIcon: Icon(Icons.tag_outlined, size: 18),
             ),
-            style: const TextStyle(
+            style:  TextStyle(
               fontSize: 14,
               color: AppColors.textPrimary,
               fontFeatures: [FontFeature.tabularFigures()],
@@ -185,7 +185,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
               hintText: 'مثلاً: بانک ملت، کارت عضو شروع',
               prefixIcon: Icon(Icons.account_balance_outlined, size: 18),
             ),
-            style: const TextStyle(
+            style:  TextStyle(
               fontSize: 14,
               color: AppColors.textPrimary,
             ),
@@ -223,7 +223,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
             ),
             child: Row(
               children: [
-                const Icon(
+                 Icon(
                   Icons.event_available_outlined,
                   size: 18,
                   color: AppColors.gold,
@@ -231,7 +231,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
                 const SizedBox(width: 8),
                 Text(
                   faDateLong(_paidDate),
-                  style: const TextStyle(
+                  style:  TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: AppColors.gold,
@@ -242,7 +242,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
                 if (dateChanged)
                   Text(
                     '(${faWeekDay(_paidDate)})',
-                    style: const TextStyle(
+                    style:  TextStyle(
                       fontSize: 11,
                       color: AppColors.textSecondary,
                     ),
@@ -294,7 +294,7 @@ class _FieldLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: const TextStyle(
+      style:  TextStyle(
         fontSize: 13,
         fontWeight: FontWeight.w600,
         color: AppColors.textSecondary,

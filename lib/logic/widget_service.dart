@@ -38,6 +38,18 @@ class WidgetService {
     }
   }
 
+  /// Pushes the widget theme after the user switches between the dark /
+  /// light app themes in settings (v1.7.0). The flag is persisted next to
+  /// the payload in SharedPreferences so reboots keep the right look.
+  /// Safe to call from any platform (fails silently off-Android).
+  static Future<void> setDark(bool dark) async {
+    try {
+      await _channel.invokeMethod('setDark', <String, dynamic>{'dark': dark});
+    } catch (_) {
+      // Widget bridge unavailable — widget keeps its current look.
+    }
+  }
+
   /// Human-readable payload for the native widget. All numbers are already
   /// formatted in Persian digits — Kotlin only renders strings.
   static Map<String, dynamic> buildPayload(
@@ -97,10 +109,11 @@ class WidgetService {
       'overdue': diff < 0,
       'today': diff == 0,
       'urgent': diff >= 0 && diff <= 3,
-      // «اقساط دیگران» — append the person name so the widget stays clear.
-      'title': bestLoan.isForOthers
-          ? '${bestLoan.title} (${bestLoan.ownerName})'
-          : bestLoan.title,
+      // «اقساط دیگران»: prefix the person name so the widget shows whose
+      // installment it is (e.g. «وام گوشی (علی)»).
+      'title': bestLoan.owner == null
+          ? bestLoan.title
+          : '${bestLoan.title} (${bestLoan.owner})',
       'seq': bestInst.seq,
       'amount': bestInst.amount,
       'amountText': formatToman(bestInst.amount),

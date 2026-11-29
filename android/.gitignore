@@ -11,9 +11,7 @@ lib/generatedPluginRegistrant.java
 # Local lint config
 lint.xml
 
-# KEYS: intentionally NOT ignored (see ../.gitignore) —
-#   keystore/release-key.jks and ../key.properties are permanent identity
-#   files and must always stay tracked.
-!keystore/
-!keystore/**
-!key.properties
+# Signing material (release-key.jks / key.properties) lives ONLY in the
+# private repo «modiriat-aqsat-private» — never tracked here.
+
+build/

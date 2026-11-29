@@ -11,8 +11,9 @@ import '../logic/widget_service.dart';
 
 enum LoanFilter { all, active, completed }
 
-/// Ownership filter for «اقساط من / اقساط دیگران».
-enum OwnershipFilter { all, mine, others }
+/// «اقساط دیگران» scope (v1.7.0): shows every loan, only the user's own
+/// («خودم») or only installments managed for other people («دیگران»).
+enum OwnerScope { all, mine, others }
 
 /// One upcoming installment together with its loan (dashboard & banner).
 class UpcomingInfo {
@@ -37,10 +38,7 @@ class LoanProvider extends ChangeNotifier {
   final Map<int, List<Installment>> _installments = {};
 
   LoanFilter filter = LoanFilter.all;
-
-  /// «اقساط من / اقساط دیگران» — filters the loan list by owner.
-  OwnershipFilter ownerFilter = OwnershipFilter.all;
-
+  OwnerScope ownerScope = OwnerScope.all;
   bool loading = true;
   int scheduledNotifications = 0;
 
@@ -48,33 +46,23 @@ class LoanProvider extends ChangeNotifier {
   /// notifications screen, newest first.
   List<NotificationLogEntry> notificationLog = const <NotificationLogEntry>[];
 
-  /// Unread entries — drives the orange badge dot on the dashboard bell.
+  /// Unread entries — drives the copper badge dot on the dashboard bell.
   int unreadNotifications = 0;
 
   List<Loan> get allLoans => List.unmodifiable(_loans);
 
-  bool _matchesOwner(Loan loan) {
-    switch (ownerFilter) {
-      case OwnershipFilter.all:
-        return true;
-      case OwnershipFilter.mine:
-        return !loan.isForOthers;
-      case OwnershipFilter.others:
-        return loan.isForOthers;
-    }
-  }
-
-  /// Loans visible under the current status + ownership filters.
+  /// Loans visible under the current status filter + owner scope.
   List<Loan> get loans {
-    var result = switch (filter) {
+    final byStatus = switch (filter) {
       LoanFilter.all => _loans,
       LoanFilter.active => _loans.where((l) => !l.isCompleted).toList(),
       LoanFilter.completed => _loans.where((l) => l.isCompleted).toList(),
     };
-    if (ownerFilter != OwnershipFilter.all) {
-      result = result.where(_matchesOwner).toList();
-    }
-    return result;
+    return switch (ownerScope) {
+      OwnerScope.all => byStatus,
+      OwnerScope.mine => byStatus.where((l) => l.owner == null).toList(),
+      OwnerScope.others => byStatus.where((l) => l.owner != null).toList(),
+    };
   }
 
   List<Installment> installmentsOf(int loanId) =>
@@ -151,35 +139,6 @@ class LoanProvider extends ChangeNotifier {
     }
     return sum;
   }
-
-  /// «مانده اقساط دیگران» — unpaid sum of installments belonging to
-  /// other persons (owner_name set).
-  int get othersRemaining {
-    var sum = 0;
-    for (final loan in _loans) {
-      if (!loan.isForOthers) continue;
-      for (final inst in _installments[loan.id] ?? const <Installment>[]) {
-        if (!inst.paid) sum += inst.amount;
-      }
-    }
-    return sum;
-  }
-
-  /// «مانده اقساط من» — unpaid sum of the user's own installments.
-  int get mineRemaining {
-    var sum = 0;
-    for (final loan in _loans) {
-      if (loan.isForOthers) continue;
-      for (final inst in _installments[loan.id] ?? const <Installment>[]) {
-        if (!inst.paid) sum += inst.amount;
-      }
-    }
-    return sum;
-  }
-
-  /// Number of active «اقساط دیگران» records (for dashboard visibility).
-  int get othersLoanCount =>
-      _loans.where((l) => l.isForOthers && !l.isCompleted).length;
 
   /// نزدیک‌ترین قسط among all loans
   UpcomingInfo? get nextDue {
@@ -403,7 +362,7 @@ class LoanProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// «خوانده شد» — clears the orange badge dot on the bell.
+  /// «خوانده شد» — clears the copper badge dot on the bell.
   Future<void> markAllNotificationsRead() async {
     await _db.markAllNotificationsRead();
     await refreshNotificationLog();

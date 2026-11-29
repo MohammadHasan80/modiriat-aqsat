@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
-        <!-- Light airy splash while the Flutter engine warms up -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <!-- Dark midnight splash while the Flutter engine warms up -->
         <item name="android:windowBackground">@drawable/launch_background</item>
-        <item name="android:windowLightStatusBar">true</item>
     </style>
-    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
         <item name="android:windowBackground">@color/normal_bg</item>
-        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

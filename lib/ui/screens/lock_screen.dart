@@ -4,18 +4,19 @@ import 'package:flutter/services.dart';
 import '../../core/theme/app_theme.dart';
 import '../../logic/app_lock_service.dart';
 
-/// Full-screen light «Zarrin» lock gate (قفل امنیتی برنامه):
+/// Full-screen luxury lock gate (قفل امنیتی برنامه):
 /// • Android biometric unlock (fingerprint / face) when enrolled & enabled.
-/// • 4-digit custom PIN with frosted numeric keypad.
+/// • 4-digit custom PIN with champagne-gold numeric keypad.
 /// Shown on cold launch and on return from background while the lock is on.
 ///
-/// FIX (yellow double-underline bug): the gate is mounted by `AppLockGate`
-/// as a Positioned.fill overlay INSIDE `MaterialApp.builder` — outside any
-/// route Scaffold — so plain Text widgets used to render Flutter's default
-/// yellow debug underlines. The whole tree is now wrapped in a proper
-/// [Scaffold] + [Material(type: MaterialType.transparency)] widget tree and
-/// every TextStyle pins `decoration: TextDecoration.none`, so text always
-/// renders cleanly.
+/// BUG FIX (yellow underline): this gate is mounted by [AppLockGate] inside
+/// `MaterialApp.builder` — ABOVE the Navigator — so it has NO Material
+/// ancestor. Without one, every [Text] inherits the debug
+/// `TextStyle(decoration: underline)` fallback and renders with the famous
+/// yellow double underline. Wrapping the whole screen in
+/// `Material(type: MaterialType.transparency)` provides that ancestor, and
+/// every TextStyle below also sets `decoration: TextDecoration.none`
+/// explicitly so the underline can never appear in debug or release.
 class LockScreen extends StatefulWidget {
   const LockScreen({super.key, required this.onUnlocked});
 
@@ -86,80 +87,79 @@ class _LockScreenState extends State<LockScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      body: Material(
-        type: MaterialType.transparency,
-        child: Container(
-          width: double.infinity,
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [AppColors.bgTop, AppColors.bgBottom],
-            ),
+    // Material ancestor — REQUIRED so Text widgets don't fall back to the
+    // debug underline style (yellow underline bug on the lock screen).
+    return Material(
+      type: MaterialType.transparency,
+      child: Container(
+        width: double.infinity,
+        decoration:  BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [AppColors.bgTop, AppColors.bgBottom],
           ),
-          child: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 28),
-              child: Column(
-                children: [
-                  const Spacer(flex: 3),
-                  const _AppLogo(),
-                  const SizedBox(height: 18),
-                  const Text(
-                    'مدیریت اقساط',
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.textPrimary,
-                      decoration: TextDecoration.none,
-                    ),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 28),
+            child: Column(
+              children: [
+                const Spacer(flex: 3),
+                const _AppLogo(),
+                const SizedBox(height: 18),
+                 Text(
+                  'مدیریت اقساط',
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.textPrimary,
+                    decoration: TextDecoration.none,
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    _useBiometric
-                        ? 'برای ادامه، اثر انگشت را لمس کنید یا رمز را وارد کنید'
-                        : 'برای ادامه، رمز ۴ رقمی را وارد کنید',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 12.5,
-                      height: 1.8,
-                      color: AppColors.textSecondary,
-                      decoration: TextDecoration.none,
-                    ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  _useBiometric
+                      ? 'برای ادامه، اثر انگشت را لمس کنید یا رمز را وارد کنید'
+                      : 'برای ادامه، رمز ۴ رقمی را وارد کنید',
+                  textAlign: TextAlign.center,
+                  style:  TextStyle(
+                    fontSize: 12.5,
+                    height: 1.8,
+                    color: AppColors.textSecondary,
+                    decoration: TextDecoration.none,
                   ),
-                  const SizedBox(height: 26),
-                  _PinDots(pin: _pin),
-                  const SizedBox(height: 10),
-                  SizedBox(
-                    height: 18,
-                    child: _error == null
-                        ? const SizedBox.shrink()
-                        : Text(
-                            _error!,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.red,
-                              decoration: TextDecoration.none,
-                            ),
+                ),
+                const SizedBox(height: 26),
+                _PinDots(pin: _pin),
+                const SizedBox(height: 10),
+                SizedBox(
+                  height: 18,
+                  child: _error == null
+                      ? const SizedBox.shrink()
+                      : Text(
+                          _error!,
+                          style:  TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.red,
+                            decoration: TextDecoration.none,
                           ),
+                        ),
+                ),
+                const Spacer(flex: 2),
+                _GlassKeypad(
+                  onDigit: _pressDigit,
+                  onBackspace: _backspace,
+                ),
+                const SizedBox(height: 18),
+                if (_useBiometric)
+                  _BiometricButton(
+                    busy: _busyBiometric,
+                    onTap: _runBiometric,
                   ),
-                  const Spacer(flex: 2),
-                  _GlassKeypad(
-                    onDigit: _pressDigit,
-                    onBackspace: _backspace,
-                  ),
-                  const SizedBox(height: 18),
-                  if (_useBiometric)
-                    _BiometricButton(
-                      busy: _busyBiometric,
-                      onTap: _runBiometric,
-                    ),
-                  const Spacer(flex: 1),
-                ],
-              ),
+                const Spacer(flex: 1),
+              ],
             ),
           ),
         ),
@@ -174,28 +174,28 @@ class _AppLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 84,
-      height: 84,
+      width: 74,
+      height: 74,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        color: AppColors.glassFill,
-        border: Border.all(color: AppColors.glassBorder),
+        gradient:  LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: AppColors.goldGradient,
+        ),
+        border: Border.all(color: Colors.white.withOpacity(0.25)),
         boxShadow: [
           BoxShadow(
-            color: AppColors.gold.withOpacity(0.22),
+            color: AppColors.gold.withOpacity(0.45),
             blurRadius: 28,
             offset: const Offset(0, 10),
           ),
         ],
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(23),
-        child: Image.asset(
-          'assets/icon/icon.png',
-          width: 84,
-          height: 84,
-          fit: BoxFit.cover,
-        ),
+      child: const Icon(
+        Icons.account_balance_wallet_outlined,
+        size: 36,
+        color: Color(0xFF241A02),
       ),
     );
   }
@@ -208,43 +208,38 @@ class _PinDots extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // LTR: the first entered digit always fills the LEFTMOST dot, like a
-    // standard numeric PIN field (the app shell itself is RTL).
-    return Directionality(
-      textDirection: TextDirection.ltr,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          for (var i = 0; i < 4; i++)
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 160),
-              curve: Curves.easeOut,
-              width: 16,
-              height: 16,
-              margin: const EdgeInsets.symmetric(horizontal: 10),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = 0; i < 4; i++)
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 160),
+            curve: Curves.easeOut,
+            width: 16,
+            height: 16,
+            margin: const EdgeInsets.symmetric(horizontal: 10),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: i < pin.length
+                  ? AppColors.gold
+                  : AppColors.glassFill,
+              border: Border.all(
                 color: i < pin.length
-                    ? AppColors.gold
-                    : AppColors.glassFill,
-                border: Border.all(
-                  color: i < pin.length
-                      ? AppColors.gold
-                      : AppColors.glassBorder,
-                  width: 1.4,
-                ),
-                boxShadow: i < pin.length
-                    ? [
-                        BoxShadow(
-                          color: AppColors.gold.withOpacity(0.45),
-                          blurRadius: 10,
-                        ),
-                      ]
-                    : null,
+                    ? AppColors.goldBright
+                    : AppColors.goldGlassBorder,
+                width: 1.4,
               ),
+              boxShadow: i < pin.length
+                  ? [
+                      BoxShadow(
+                        color: AppColors.gold.withOpacity(0.45),
+                        blurRadius: 10,
+                      ),
+                    ]
+                  : null,
             ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }
@@ -257,29 +252,24 @@ class _GlassKeypad extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // LTR keypad: ۱ ۲ ۳ starts at the LEFT (standard phone layout) even
-    // though the app shell is RTL; backspace lands bottom-right.
-    return Directionality(
-      textDirection: TextDirection.ltr,
-      child: Column(
-        children: [
-          _keyRow(['۱', '۲', '۳'], ['1', '2', '3']),
-          const SizedBox(height: 10),
-          _keyRow(['۴', '۵', '۶'], ['4', '5', '6']),
-          const SizedBox(height: 10),
-          _keyRow(['۷', '۸', '۹'], ['7', '8', '9']),
-          const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const SizedBox(width: 66, height: 56),
-              _Key(label: '۰', onTap: () => onDigit('0')),
-              const SizedBox(width: 14),
-              _BackspaceKey(onTap: onBackspace),
-            ],
-          ),
-        ],
-      ),
+    return Column(
+      children: [
+        _keyRow(['۱', '۲', '۳'], ['1', '2', '3']),
+        const SizedBox(height: 10),
+        _keyRow(['۴', '۵', '۶'], ['4', '5', '6']),
+        const SizedBox(height: 10),
+        _keyRow(['۷', '۸', '۹'], ['7', '8', '9']),
+        const SizedBox(height: 10),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const SizedBox(width: 66, height: 56),
+            _Key(label: '۰', onTap: () => onDigit('0')),
+            const SizedBox(width: 14),
+            _BackspaceKey(onTap: onBackspace),
+          ],
+        ),
+      ],
     );
   }
 
@@ -314,11 +304,11 @@ class _Key extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(18),
           color: AppColors.glassFill,
-          border: Border.all(color: AppColors.glassBorder),
+          border: Border.all(color: AppColors.goldGlassBorder),
         ),
         child: Text(
           label,
-          style: const TextStyle(
+          style:  TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w700,
             color: AppColors.textPrimary,
@@ -347,13 +337,13 @@ class _BackspaceKey extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(18),
-          color: AppColors.gold.withOpacity(0.08),
-          border: Border.all(color: AppColors.gold.withOpacity(0.30)),
+          color: AppColors.copperPill,
+          border: Border.all(color: AppColors.copper.withOpacity(0.40)),
         ),
-        child: const Icon(
+        child:  Icon(
           Icons.backspace_outlined,
           size: 22,
-          color: AppColors.gold,
+          color: AppColors.copper,
         ),
       ),
     );
@@ -396,7 +386,7 @@ class _BiometricButton extends StatelessWidget {
             const SizedBox(width: 10),
             Text(
               busy ? 'در حال احراز هویت…' : 'ورود با اثر انگشت',
-              style: const TextStyle(
+              style:  TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: AppColors.gold,

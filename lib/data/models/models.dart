@@ -49,10 +49,10 @@ class Loan {
     required this.reminderLeads,
     this.reminderHour = 9,
     this.reminderMinute = 0,
+    this.owner,
     required this.createdAt,
     this.completedAt,
     this.paidCount = 0,
-    this.ownerName,
   })  : assert(amount > 0),
         assert(total > 0),
         assert(reminderLeads.isNotEmpty);
@@ -60,10 +60,10 @@ class Loan {
   final int? id;
   final String title;
 
-  /// نام صاحب قسط برای «اقساط دیگران» — null/empty means the user's own
-  /// installment (اقساط شخصی). Filled when the user records an installment
-  /// belonging to someone else (برادر، همکار، مشتری…).
-  final String? ownerName;
+  /// Whose installment this is — null = the user's own («خودم»); a name
+  /// (e.g. «علی», «خواهر») = an installment managed for another person
+  /// («افزودن اقساط دیگران», v1.5.0).
+  final String? owner;
 
   /// Single installment amount, Toman.
   final int amount;
@@ -102,13 +102,10 @@ class Loan {
 
   bool get isCompleted => completedAt != null;
 
-  /// «اقساط دیگران» — the installment belongs to another person.
-  bool get isForOthers => ownerName != null && ownerName!.trim().isNotEmpty;
-
   Map<String, Object?> toMap() => <String, Object?>{
         'id': id,
         'title': title,
-        'owner_name': ownerName,
+        'owner': owner,
         'amount': amount,
         'total': total,
         'cycle': cycle.name,
@@ -126,11 +123,9 @@ class Loan {
   factory Loan.fromMap(Map<String, Object?> map) => Loan(
         id: map['id'] as int,
         title: map['title'] as String,
-        ownerName: () {
-          final raw = map['owner_name'] as String?;
-          if (raw == null || raw.trim().isEmpty) return null;
-          return raw.trim();
-        }(),
+        owner: (map['owner'] as String?)?.trim().isEmpty ?? true
+            ? null
+            : (map['owner'] as String).trim(),
         amount: map['amount'] as int,
         total: map['total'] as int,
         cycle: CycleType.values.byName(map['cycle'] as String),
@@ -154,6 +149,8 @@ class Loan {
   Loan copyWith({
     int? id,
     String? title,
+    String? owner,
+    bool clearOwner = false,
     int? amount,
     int? total,
     CycleType? cycle,
@@ -168,12 +165,11 @@ class Loan {
     DateTime? completedAt,
     bool clearCompleted = false,
     int? paidCount,
-    String? ownerName,
-    bool clearOwner = false,
   }) =>
       Loan(
         id: id ?? this.id,
         title: title ?? this.title,
+        owner: clearOwner ? null : (owner ?? this.owner),
         amount: amount ?? this.amount,
         total: total ?? this.total,
         cycle: cycle ?? this.cycle,
@@ -187,8 +183,6 @@ class Loan {
         createdAt: createdAt ?? this.createdAt,
         completedAt: clearCompleted ? null : (completedAt ?? this.completedAt),
         paidCount: paidCount ?? this.paidCount,
-        ownerName:
-            clearOwner ? null : (ownerName ?? this.ownerName),
       );
 }
 

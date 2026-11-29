@@ -9,18 +9,19 @@ class GlassSelectChip extends StatelessWidget {
     required this.label,
     required this.selected,
     this.onTap,
-    this.accent = AppColors.gold,
+    this.accent,
     this.dense = false,
   });
 
   final String label;
   final bool selected;
   final VoidCallback? onTap;
-  final Color accent;
+  final Color? accent;
   final bool dense;
 
   @override
   Widget build(BuildContext context) {
+    final accent = this.accent ?? AppColors.gold;
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
@@ -62,25 +63,26 @@ class GlassSelectChip extends StatelessWidget {
   }
 }
 
-/// Primary action button: luminous champagne-gold gradient + glow.
+/// Primary action button: champagne-gold gradient + glow.
 class GlowButton extends StatelessWidget {
   const GlowButton({
     super.key,
     required this.label,
     this.onTap,
-    this.accent = AppColors.gold,
+    this.accent,
     this.height = 52,
     this.icon,
   });
 
   final String label;
   final VoidCallback? onTap;
-  final Color accent;
+  final Color? accent;
   final double height;
   final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
+    final accent = this.accent ?? AppColors.gold;
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
@@ -102,17 +104,13 @@ class GlowButton extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(18),
-              // Soft deep-orange ramp.
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [
-                  Color.lerp(accent, AppColors.goldSoft, 0.45)!,
-                  Color.lerp(accent, AppColors.goldDim, 0.45)!,
-                ],
+                colors: [accent, Color.lerp(accent, Colors.black, 0.22)!],
               ),
               border: Border.all(
-                color: Colors.white.withOpacity(0.25),
+                color: Colors.white.withOpacity(0.20),
                 width: 1,
               ),
             ),
@@ -147,19 +145,20 @@ class GhostButton extends StatelessWidget {
     super.key,
     required this.label,
     this.onTap,
-    this.accent = AppColors.textSecondary,
+    this.accent,
     this.height = 52,
     this.icon,
   });
 
   final String label;
   final VoidCallback? onTap;
-  final Color accent;
+  final Color? accent;
   final double height;
   final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
+    final accent = this.accent ?? AppColors.textSecondary;
     return Material(
       color: Colors.transparent,
       child: InkWell(

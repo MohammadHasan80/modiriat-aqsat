@@ -5,12 +5,11 @@ import '../../core/navigation.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/glass_container.dart';
-import '../../core/widgets/gold_ring.dart';
 import '../../core/widgets/progress_bar.dart';
 import '../../state/loan_provider.dart';
 
-/// Glass summary cards:
-/// • کل بدهی باقی‌مانده (hero card with overall progress)
+/// Luxury summary cards:
+/// • کل بدهی باقی‌مانده (hero card with gold gradient progress ring)
 /// • پرداختی این ماه + نزدیک‌ترین قسط
 class SummaryCards extends StatelessWidget {
   const SummaryCards({super.key, required this.provider});
@@ -39,24 +38,22 @@ class SummaryCards extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Container(
-                    width: 38,
-                    height: 38,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      color: AppColors.gold.withOpacity(0.14),
-                      border: Border.all(
-                        color: AppColors.gold.withOpacity(0.35),
+                  // Gold gradient progress ring (CustomPainter) — the hero
+                  // accent; wrapped in RepaintBoundary so the arc is cached.
+                  RepaintBoundary(
+                    child: GoldProgressRing(
+                      value: overall,
+                      size: 44,
+                      stroke: 4.5,
+                      child:  Icon(
+                        Icons.account_balance_wallet_outlined,
+                        size: 18,
+                        color: AppColors.goldBright,
                       ),
-                    ),
-                    child: const Icon(
-                      Icons.account_balance_wallet_outlined,
-                      size: 20,
-                      color: AppColors.gold,
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Text(
+                   Text(
                     'کل بدهی باقی‌مانده',
                     style: TextStyle(
                       fontSize: 13,
@@ -67,28 +64,14 @@ class SummaryCards extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 16),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Expanded(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerRight,
-                      child: Text(
-                        '${formatToman(provider.totalRemaining)} تومان',
-                        style: const TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.textPrimary,
-                          fontFeatures: [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 14),
-                  // Luminous champagne-gold progress ring beside the debt.
-                  GoldProgressRing(value: overall, size: 66),
-                ],
+              Text(
+                '${formatToman(provider.totalRemaining)} تومان',
+                style:  TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.textPrimary,
+                  fontFeatures: [FontFeature.tabularFigures()],
+                ),
               ),
               const SizedBox(height: 16),
               GlassProgressBar(value: overall),
@@ -97,7 +80,7 @@ class SummaryCards extends StatelessWidget {
                 children: [
                   Text(
                     'پیشرفت کل: ${toFaNum((overall * 100).round())}٪',
-                    style: const TextStyle(
+                    style:  TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: AppColors.gold,
@@ -106,7 +89,7 @@ class SummaryCards extends StatelessWidget {
                   const Spacer(),
                   Text(
                     'مجموع پرداختی: ${formatToman(totalPaidAll - provider.totalRemaining)} تومان',
-                    style: const TextStyle(
+                    style:  TextStyle(
                       fontSize: 12,
                       color: AppColors.textSecondary,
                     ),
@@ -134,86 +117,86 @@ class SummaryCards extends StatelessWidget {
             ),
           ],
         ),
-        // «مانده اقساط دیگران» — only when the user records installments
-        // for other persons (Feature: افزودن اقساط دیگران).
-        if (provider.othersLoanCount > 0) ...[
-          const SizedBox(height: 14),
-          _OthersRemainingCard(
-            remaining: provider.othersRemaining,
-            count: provider.othersLoanCount,
-          ),
-        ],
       ],
     );
   }
 }
 
-/// Full-width strip card showing the remaining sum of «اقساط دیگران».
-class _OthersRemainingCard extends StatelessWidget {
-  const _OthersRemainingCard({
-    required this.remaining,
-    required this.count,
+/// Circular progress ring painted with a champagne-gold sweep gradient.
+/// No blur, no saveLayer-heavy effects — cheap enough for 60–120fps.
+class GoldProgressRing extends StatelessWidget {
+  const GoldProgressRing({
+    super.key,
+    required this.value,
+    this.size = 44,
+    this.stroke = 4.5,
+    this.child,
   });
 
-  final int remaining;
-  final int count;
+  final double value; // 0..1
+  final double size;
+  final double stroke;
+  final Widget? child;
 
   @override
   Widget build(BuildContext context) {
-    return GlassContainer(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      child: Row(
-        children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              color: AppColors.copper.withOpacity(0.14),
-              border: Border.all(color: AppColors.copper.withOpacity(0.40)),
-            ),
-            child: const Icon(
-              Icons.groups_outlined,
-              size: 19,
-              color: AppColors.copperDeep,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'مانده اقساط دیگران (${toFaNum(count)} مورد فعال)',
-                  style: const TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textSecondary,
-                    fontFeatures: [FontFeature.tabularFigures()],
-                  ),
+    return SizedBox(
+      width: size,
+      height: size,
+      child: CustomPaint(
+        painter: _GoldRingPainter(value: value.clamp(0.0, 1.0), stroke: stroke),
+        child: Center(
+          child: child == null
+              ? null
+              : SizedBox(
+                  width: size - stroke * 2 - 4,
+                  height: size - stroke * 2 - 4,
+                  child: Center(child: child),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  '${formatToman(remaining)} تومان',
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.copperDeep,
-                    fontFeatures: [FontFeature.tabularFigures()],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const Icon(
-            Icons.chevron_left_outlined,
-            size: 18,
-            color: AppColors.textFaint,
-          ),
-        ],
+        ),
       ),
     );
   }
+}
+
+class _GoldRingPainter extends CustomPainter {
+  _GoldRingPainter({required this.value, required this.stroke});
+
+  final double value;
+  final double stroke;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = (size.shortestSide - stroke) / 2;
+    final rect = Rect.fromCircle(center: center, radius: radius);
+
+    // Frosted track: faint champagne ring.
+    final track = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke
+      ..color = AppColors.gold.withOpacity(0.16);
+    canvas.drawCircle(center, radius, track);
+
+    // Progress arc: champagne → antique gold sweep, rounded caps.
+    final sweep = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke
+      ..strokeCap = StrokeCap.round
+      ..shader =  SweepGradient(
+        startAngle: -1.5708, // -π/2 → start at 12 o'clock
+        endAngle: 4.7124, // 3π/2 → full circle
+        colors: [AppColors.goldBright, AppColors.gold, AppColors.goldDim],
+        tileMode: TileMode.repeated,
+      ).createShader(rect);
+
+    // RTL feels natural drawn clockwise from the top.
+    canvas.drawArc(rect, -1.5708, 6.28318 * value, false, sweep);
+  }
+
+  @override
+  bool shouldRepaint(_GoldRingPainter oldDelegate) =>
+      oldDelegate.value != value || oldDelegate.stroke != stroke;
 }
 
 class _SmallCard extends StatelessWidget {
@@ -251,7 +234,7 @@ class _SmallCard extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             label,
-            style: const TextStyle(
+            style:  TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               color: AppColors.textSecondary,
@@ -266,7 +249,7 @@ class _SmallCard extends StatelessWidget {
               children: [
                 Text(
                   value,
-                  style: const TextStyle(
+                  style:  TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
                     color: AppColors.textPrimary,
@@ -276,7 +259,7 @@ class _SmallCard extends StatelessWidget {
                 const SizedBox(width: 4),
                 Text(
                   unit,
-                  style: const TextStyle(
+                  style:  TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
                     color: AppColors.textSecondary,
@@ -322,7 +305,7 @@ class _NextDueCard extends StatelessWidget {
             child: Icon(Icons.event_outlined, size: 17, color: accent),
           ),
           const SizedBox(height: 12),
-          const Text(
+           Text(
             'نزدیک‌ترین قسط',
             style: TextStyle(
               fontSize: 11,
@@ -332,7 +315,7 @@ class _NextDueCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           if (info == null)
-            const Text(
+             Text(
               'قسطی باقی نمانده',
               style: TextStyle(
                 fontSize: 14,
@@ -345,7 +328,7 @@ class _NextDueCard extends StatelessWidget {
               info!.loan.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style:  TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: AppColors.textPrimary,

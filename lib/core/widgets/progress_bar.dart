@@ -2,27 +2,28 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Glowing progress bar: luminous deep-orange ramp over a faint gray track.
-/// Turns warm amber when the loan has an urgent/overdue next installment.
+/// Glowing progress bar: champagne gold (paid) over frosted track.
+/// Turns warm copper when the loan has an urgent/overdue next installment.
 class GlassProgressBar extends StatelessWidget {
   const GlassProgressBar({
     super.key,
     required this.value,
     this.height = 10,
-    this.accent = AppColors.gold,
+    this.accent,
   });
 
   final double value; // 0..1
   final double height;
-  final Color accent;
+  final Color? accent;
 
   @override
   Widget build(BuildContext context) {
+    final accent = this.accent ?? AppColors.gold;
     final clamped = value.clamp(0.0, 1.0);
     return Container(
       height: height,
       decoration: BoxDecoration(
-        color: AppColors.textFaint.withOpacity(0.14),
+        color: Colors.white.withOpacity(0.07),
         borderRadius: BorderRadius.circular(height),
         border: Border.all(color: AppColors.glassBorder, width: 1),
       ),
@@ -38,17 +39,15 @@ class GlassProgressBar extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(height),
                     gradient: LinearGradient(
-                      // Soft orange ramp: #FFD180 → accent → #E64A19.
                       colors: [
-                        Color.lerp(accent, AppColors.goldSoft, 0.55)!,
+                        Color.lerp(accent, Colors.white, 0.25)!,
                         accent,
-                        Color.lerp(accent, AppColors.goldDim, 0.55)!,
                       ],
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: accent.withOpacity(0.35),
-                        blurRadius: 10,
+                        color: accent.withOpacity(0.55),
+                        blurRadius: 12,
                         offset: const Offset(0, 0),
                       ),
                     ],

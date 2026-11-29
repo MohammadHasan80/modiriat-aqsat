@@ -36,7 +36,7 @@ class LoanDetailsScreen extends StatelessWidget {
           foregroundColor: AppColors.textPrimary,
           elevation: 0,
         ),
-        body: const Center(
+        body:  Center(
           child: Text('این وام یافت نشد.', style: TextStyle(color: AppColors.textSecondary)),
         ),
       );
@@ -69,7 +69,7 @@ class LoanDetailsScreen extends StatelessWidget {
                       tooltip: 'بازگشت',
                     ),
                     const Spacer(),
-                    const Text(
+                     Text(
                       'جزئیات وام',
                       style: TextStyle(
                         fontSize: 16,
@@ -105,7 +105,7 @@ class LoanDetailsScreen extends StatelessWidget {
                       height: 16,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4),
-                        gradient: const LinearGradient(
+                        gradient:  LinearGradient(
                           colors: [AppColors.gold, AppColors.goldDim],
                         ),
                       ),
@@ -113,7 +113,7 @@ class LoanDetailsScreen extends StatelessWidget {
                     const SizedBox(width: 8),
                     Text(
                       'اقساط (${toFaNum(loan.total)})',
-                      style: const TextStyle(
+                      style:  TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
@@ -187,7 +187,7 @@ class _LoanHeader extends StatelessWidget {
                   children: [
                     Text(
                       loan.title,
-                      style: const TextStyle(
+                      style:  TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
                         color: AppColors.textPrimary,
@@ -197,56 +197,16 @@ class _LoanHeader extends StatelessWidget {
                     Text(
                       '${loan.cycle.label}'
                       '${loan.cycle == CycleType.customDays ? ' — هر ${toFaNum(loan.cycleDays)} روز' : ''}',
-                      style: const TextStyle(
+                      style:  TextStyle(
                         fontSize: 12.5,
                         color: AppColors.textSecondary,
                       ),
                     ),
-                    // «اقساط دیگران» — owner chip in the details header.
-                    if (loan.isForOthers) ...[
-                      const SizedBox(height: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 5,
-                        ),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: AppColors.textSecondary.withOpacity(0.10),
-                          border: Border.all(
-                            color: AppColors.textSecondary.withOpacity(0.30),
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(
-                              Icons.person_outline,
-                              size: 14,
-                              color: AppColors.textSecondary,
-                            ),
-                            const SizedBox(width: 5),
-                            Flexible(
-                              child: Text(
-                                'به نام: ${loan.ownerName}',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  fontSize: 10.5,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.textSecondary,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
                   ],
                 ),
               ),
               PopupMenuButton<String>(
-                icon: const Icon(Icons.more_vert_outlined,
+                icon:  Icon(Icons.more_vert_outlined,
                     color: AppColors.textSecondary, size: 22),
                 onSelected: (value) async {
                   if (value == 'edit') {
@@ -267,7 +227,7 @@ class _LoanHeader extends StatelessWidget {
                   }
                 },
                 itemBuilder: (_) => [
-                  const PopupMenuItem(
+                   PopupMenuItem(
                     value: 'edit',
                     child: Row(
                       children: [
@@ -278,7 +238,7 @@ class _LoanHeader extends StatelessWidget {
                     ),
                   ),
                   if (!loan.isCompleted)
-                    const PopupMenuItem(
+                     PopupMenuItem(
                       value: 'settle',
                       child: Row(
                         children: [
@@ -289,7 +249,7 @@ class _LoanHeader extends StatelessWidget {
                         ],
                       ),
                     ),
-                  const PopupMenuItem(
+                   PopupMenuItem(
                     value: 'delete',
                     child: Row(
                       children: [
@@ -306,7 +266,7 @@ class _LoanHeader extends StatelessWidget {
           const SizedBox(height: 18),
           Text(
             '${formatToman(remaining)} تومان',
-            style: const TextStyle(
+            style:  TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w800,
               color: AppColors.textPrimary,
@@ -316,7 +276,7 @@ class _LoanHeader extends StatelessWidget {
           Text(
             // Real contract total (stays correct with variable amounts).
             'باقی‌مانده از ${formatToman(contractTotal)} تومان',
-            style: const TextStyle(
+            style:  TextStyle(
               fontSize: 12,
               color: AppColors.textSecondary,
             ),
@@ -331,7 +291,7 @@ class _LoanHeader extends StatelessWidget {
             children: [
               Text(
                 '${toFaNum(paid)} از ${toFaNum(loan.total)} قسط',
-                style: const TextStyle(
+                style:  TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
                   color: AppColors.gold,
@@ -340,7 +300,7 @@ class _LoanHeader extends StatelessWidget {
               const Spacer(),
               Text(
                 '${toFaNum((progress * 100).round())}٪',
-                style: const TextStyle(
+                style:  TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
                   color: AppColors.gold,
@@ -358,23 +318,23 @@ class _LoanHeader extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.calendar_month_outlined,
-                    size: 16, color: AppColors.copperDeep),
+                 Icon(Icons.calendar_month_outlined,
+                    size: 16, color: AppColors.copper),
                 const SizedBox(width: 8),
                 Text(
                   'اولین قسط: ${faDateLong(start)}',
-                  style: const TextStyle(
+                  style:  TextStyle(
                     fontSize: 11.5,
                     color: AppColors.textSecondary,
                   ),
                 ),
                 const Spacer(),
-                const Icon(Icons.flag_outlined,
+                 Icon(Icons.flag_outlined,
                     size: 16, color: AppColors.gold),
                 const SizedBox(width: 8),
                 Text(
                   'آخرین قسط: ${faDateLong(last)}',
-                  style: const TextStyle(
+                  style:  TextStyle(
                     fontSize: 11.5,
                     color: AppColors.textSecondary,
                   ),
@@ -411,13 +371,13 @@ class _InstallmentRow extends StatelessWidget {
     final Color statusColor;
     final IconData statusIcon;
     if (installment.paid) {
-      statusColor = AppColors.green;
+      statusColor = AppColors.gold;
       statusIcon = Icons.check_outlined;
     } else if (diff < 0) {
       statusColor = AppColors.red;
       statusIcon = Icons.priority_high_outlined;
     } else if (diff <= 3) {
-      statusColor = AppColors.copperDeep;
+      statusColor = AppColors.copper;
       statusIcon = Icons.alarm_outlined;
     } else {
       statusColor = AppColors.textFaint;
@@ -427,9 +387,9 @@ class _InstallmentRow extends StatelessWidget {
     final Widget row = GlassContainer(
       borderRadius: 18,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      // Tap ANY installment to edit it: unpaid rows edit amount + due date;
-      // PAID rows (Feature: ویرایش و بازگرداندن قسط پرداخت‌شده) also correct
-      // payment date, tracking code and note while staying paid.
+      // Tap ANY installment to edit it (v1.7.0): unpaid rows edit amount +
+      // due date; paid rows also edit the receipt + payment date and can
+      // revert to unpaid («ویرایش و بازگرداندن قسط پرداخت‌شده»).
       onTap: () => openInstallmentEditSheet(context, installment),
       child: Column(
         children: [
@@ -471,7 +431,7 @@ class _InstallmentRow extends StatelessWidget {
                   children: [
                     Text(
                       'قسط ${toFaNum(installment.seq)} — ${formatToman(installment.amount)} تومان',
-                      style: const TextStyle(
+                      style:  TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
@@ -497,9 +457,11 @@ class _InstallmentRow extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Padding(
-                padding: const EdgeInsets.only(left: 6),
+                padding: EdgeInsets.only(left: 6),
                 child: Icon(
-                  Icons.tune_outlined,
+                  installment.paid
+                      ? Icons.edit_outlined
+                      : Icons.tune_outlined,
                   size: 16,
                   color: AppColors.textFaint,
                 ),
@@ -509,23 +471,16 @@ class _InstallmentRow extends StatelessWidget {
                 overdue: diff < 0 && !installment.paid,
                 onToggle: () async {
                   if (installment.paid) {
-                    // «بازگرداندن قسط پرداخت‌شده» — back to unpaid; the
-                    // confirm dialog re-arms the reminders through load().
+                    // Undo — direct, no sheet needed.
                     final ok = await showConfirmDialog(
                       context,
-                      title: 'بازگرداندن قسط',
+                      title: 'لغو پرداخت',
                       message:
                           'قسط ${toFaNum(installment.seq)} به حالت پرداخت‌نشده برگردد و یادآوری‌هایش دوباره زمان‌بندی شود؟',
-                      confirmLabel: 'بازگرداندن',
+                      confirmLabel: 'لغو پرداخت',
                     );
                     if (!ok || !context.mounted) return;
                     await context.read<LoanProvider>().setPaid(installment, false);
-                    if (context.mounted) {
-                      showGlassSnackBar(
-                        context,
-                        'قسط به حالت پرداخت‌نشده برگردانده شد و یادآوری‌هایش دوباره زمان‌بندی شد.',
-                      );
-                    }
                     return;
                   }
                   await _markPaid(context);
@@ -615,7 +570,7 @@ class _ReceiptBlock extends StatelessWidget {
             text,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style:  TextStyle(
               fontSize: 10.5,
               fontWeight: FontWeight.w500,
               color: AppColors.textSecondary,
@@ -651,13 +606,13 @@ class _RowActionButton extends StatelessWidget {
             color: AppColors.glassFill,
             border: Border.all(color: AppColors.glassBorder),
           ),
-          child: const Row(
+          child:  Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(Icons.undo_outlined, size: 15, color: AppColors.textSecondary),
               SizedBox(width: 6),
               Text(
-                'بازگرداندن',
+                'لغو',
                 style: TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w600,
@@ -679,8 +634,8 @@ class _RowActionButton extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: overdue
-                ? [AppColors.copper, AppColors.copperDeep]
-                : const [AppColors.gold, AppColors.goldDim],
+                ? [AppColors.copper, AppColors.copperDim]
+                :  [AppColors.gold, AppColors.goldDim],
           ),
           boxShadow: [
             BoxShadow(

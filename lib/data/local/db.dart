@@ -38,7 +38,7 @@ class AppDatabase {
       CREATE TABLE loans (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
-        owner_name TEXT,
+        owner TEXT,
         amount INTEGER NOT NULL,
         total INTEGER NOT NULL,
         cycle TEXT NOT NULL,
@@ -90,8 +90,8 @@ class AppDatabase {
       await _createSettingsTable(db);
     }
     if (oldVersion < 4) {
-      // «اقساط دیگران» (v1.6.0) — optional person name on each loan.
-      await db.execute('ALTER TABLE loans ADD COLUMN owner_name TEXT');
+      // «افزودن اقساط دیگران» (v1.7.0): optional person name on a loan.
+      await db.execute('ALTER TABLE loans ADD COLUMN owner TEXT');
     }
   }
 

@@ -63,7 +63,7 @@ class AmountField extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style:  TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w600,
             color: AppColors.textSecondary,
@@ -80,7 +80,7 @@ class AmountField extends StatelessWidget {
             suffixText: suffix ?? 'تومان',
             suffixIconColor: AppColors.gold,
           ),
-          style: const TextStyle(
+          style:  TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w600,
             color: AppColors.textPrimary,

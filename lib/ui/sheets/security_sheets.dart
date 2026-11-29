@@ -18,7 +18,7 @@ Future<String?> showPinEntrySheet(
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    barrierColor: Colors.black.withOpacity(0.40),
+    barrierColor: Colors.black.withOpacity(0.55),
     builder: (_) => _PinEntrySheet(mode: mode),
   );
 }
@@ -132,7 +132,7 @@ class _PinEntrySheetState extends State<_PinEntrySheet> {
             height: 4,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4),
-              color: AppColors.charcoal.withOpacity(0.25),
+              color: Colors.white.withOpacity(0.25),
             ),
           ),
           const SizedBox(height: 16),
@@ -146,7 +146,7 @@ class _PinEntrySheetState extends State<_PinEntrySheet> {
                   color: AppColors.gold.withOpacity(0.14),
                   border: Border.all(color: AppColors.gold.withOpacity(0.40)),
                 ),
-                child: const Icon(
+                child:  Icon(
                   Icons.pin_outlined,
                   size: 19,
                   color: AppColors.gold,
@@ -156,7 +156,7 @@ class _PinEntrySheetState extends State<_PinEntrySheet> {
               Expanded(
                 child: Text(
                   _title,
-                  style: const TextStyle(
+                  style:  TextStyle(
                     fontSize: 14.5,
                     fontWeight: FontWeight.w800,
                     color: AppColors.textPrimary,
@@ -165,7 +165,7 @@ class _PinEntrySheetState extends State<_PinEntrySheet> {
               ),
               GestureDetector(
                 onTap: () => Navigator.of(context).pop(null),
-                child: const Icon(
+                child:  Icon(
                   Icons.close_outlined,
                   size: 20,
                   color: AppColors.textSecondary,
@@ -174,32 +174,27 @@ class _PinEntrySheetState extends State<_PinEntrySheet> {
             ],
           ),
           const SizedBox(height: 18),
-          // LTR: the first entered digit always fills the LEFTMOST dot,
-          // like a standard numeric PIN field (the app shell itself is RTL).
-          Directionality(
-            textDirection: TextDirection.ltr,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                for (var i = 0; i < 4; i++)
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 150),
-                    width: 15,
-                    height: 15,
-                    margin: const EdgeInsets.symmetric(horizontal: 9),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: i < _pin.length ? AppColors.gold : AppColors.glassFill,
-                      border: Border.all(
-                        color: i < _pin.length
-                            ? AppColors.gold
-                            : AppColors.glassBorder,
-                        width: 1.4,
-                      ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (var i = 0; i < 4; i++)
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 150),
+                  width: 15,
+                  height: 15,
+                  margin: const EdgeInsets.symmetric(horizontal: 9),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: i < _pin.length ? AppColors.gold : AppColors.glassFill,
+                    border: Border.all(
+                      color: i < _pin.length
+                          ? AppColors.gold
+                          : AppColors.glassBorder,
+                      width: 1.4,
                     ),
                   ),
-              ],
-            ),
+                ),
+            ],
           ),
           const SizedBox(height: 8),
           SizedBox(
@@ -208,7 +203,7 @@ class _PinEntrySheetState extends State<_PinEntrySheet> {
                 ? const SizedBox.shrink()
                 : Text(
                     _error!,
-                    style: const TextStyle(
+                    style:  TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: AppColors.red,
@@ -225,7 +220,7 @@ class _PinEntrySheetState extends State<_PinEntrySheet> {
             _isSetup && _confirmPhase
                 ? 'برای تأیید، همان رمز را دوباره وارد کنید.'
                 : 'قفل برنامه با این رمز فعال/غیرفعال می‌شود.',
-            style: const TextStyle(
+            style:  TextStyle(
               fontSize: 10.5,
               color: AppColors.textFaint,
             ),

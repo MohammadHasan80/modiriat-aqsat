@@ -61,15 +61,15 @@ class _HomeShellState extends State<HomeShell> {
           height: 56,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            gradient: const LinearGradient(
+            gradient:  LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: AppColors.goldGradient, // #FF8A50 → #E64A19
+              colors: [AppColors.gold, AppColors.goldDim],
             ),
             border: Border.all(color: Colors.white.withOpacity(0.25)),
             boxShadow: [
               BoxShadow(
-                color: AppColors.gold.withOpacity(0.30),
+                color: AppColors.gold.withOpacity(0.45),
                 blurRadius: 24,
                 offset: const Offset(0, 8),
               ),

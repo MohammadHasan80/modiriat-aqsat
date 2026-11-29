@@ -101,7 +101,7 @@ class _JalaliMonthCalendarState extends State<JalaliMonthCalendar> {
                 child: Text(
                   '${kJalaliMonths[_anchor.month - 1]} ${toFaNum(_anchor.year)}',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style:  TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
@@ -130,7 +130,7 @@ class _JalaliMonthCalendarState extends State<JalaliMonthCalendar> {
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                         color: letter == 'ج'
-                            ? AppColors.copperDeep.withOpacity(0.9)
+                            ? AppColors.copper.withOpacity(0.8)
                             : AppColors.textFaint,
                       ),
                     ),
@@ -152,7 +152,7 @@ class _JalaliMonthCalendarState extends State<JalaliMonthCalendar> {
               ),
               child: Text(
                 'امروز: ${faDateLong(today)}',
-                style: const TextStyle(
+                style:  TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                   color: AppColors.gold,
@@ -216,7 +216,7 @@ class _DayCell extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             gradient: isSelected
-                ? const LinearGradient(
+                ?  LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [AppColors.gold, AppColors.goldDim],
@@ -228,7 +228,7 @@ class _DayCell extends StatelessWidget {
                     ? Colors.transparent
                     : (isToday
                         ? AppColors.gold.withOpacity(0.08)
-                        : AppColors.textFaint.withOpacity(0.08))),
+                        : Colors.white.withOpacity(0.03))),
             border: Border.all(
               color: isSelected
                   ? Colors.white.withOpacity(0.35)
@@ -257,7 +257,7 @@ class _DayCell extends StatelessWidget {
                   : isSelected
                       ? Colors.white
                       : (isFriday && !isToday
-                          ? AppColors.copperDeep.withOpacity(0.85)
+                          ? AppColors.copper.withOpacity(0.75)
                           : AppColors.textPrimary),
             ),
           ),
