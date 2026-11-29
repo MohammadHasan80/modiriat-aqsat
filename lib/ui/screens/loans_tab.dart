@@ -10,7 +10,8 @@ import '../../state/loan_provider.dart';
 import '../sheets/add_loan_sheet.dart';
 import '../widgets/loan_card.dart';
 
-/// همه وام‌ها: filter chips (همه / فعال / تکمیل‌شده) + full glass list.
+/// همه وام‌ها: filter chips (همه / فعال / تکمیل‌شده + اقساط من / اقساط دیگران)
+/// + full list of white cards.
 class LoansTab extends StatefulWidget {
   const LoansTab({super.key});
 
@@ -19,12 +20,16 @@ class LoansTab extends StatefulWidget {
 }
 
 class _LoansTabState extends State<LoansTab> {
-  LoanFilter _filter = LoanFilter.all;
-
   static const _filters = [
     (LoanFilter.all, 'همه'),
     (LoanFilter.active, 'فعال'),
     (LoanFilter.completed, 'تکمیل شده'),
+  ];
+
+  static const _ownerFilters = [
+    (OwnershipFilter.all, 'همه'),
+    (OwnershipFilter.mine, 'اقساط من'),
+    (OwnershipFilter.others, 'اقساط دیگران'),
   ];
 
   @override
@@ -69,8 +74,8 @@ class _LoansTabState extends State<LoansTab> {
                 for (final (value, label) in _filters) ...[
                   GlassSelectChip(
                     label: label,
-                    selected: _filter == value,
-                    onTap: () => setState(() => _filter = value),
+                    selected: provider.filter == value,
+                    onTap: () => setState(() => provider.filter = value),
                     dense: true,
                   ),
                   const SizedBox(width: 8),
@@ -86,7 +91,36 @@ class _LoansTabState extends State<LoansTab> {
               ],
             ),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 8),
+          // «اقساط من / اقساط دیگران» ownership filter
+          // (Feature: افزودن اقساط دیگران).
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.people_outline,
+                  size: 16,
+                  color: AppColors.textSecondary,
+                ),
+                const SizedBox(width: 8),
+                for (final (value, label) in _ownerFilters) ...[
+                  GlassSelectChip(
+                    label: label,
+                    selected: provider.ownerFilter == value,
+                    onTap: () =>
+                        setState(() => provider.ownerFilter = value),
+                    accent: value == OwnershipFilter.others
+                        ? AppColors.copperDeep
+                        : AppColors.gold,
+                    dense: true,
+                  ),
+                  const SizedBox(width: 8),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
           Expanded(
             child: provider.loading
                 ? const Center(
@@ -99,12 +133,20 @@ class _LoansTabState extends State<LoansTab> {
                     ? SingleChildScrollView(
                         padding: const EdgeInsets.all(20),
                         child: EmptyState(
-                          icon: Icons.wallet_outlined,
-                          title: _filter == LoanFilter.completed
-                              ? 'وام تکمیل‌شده‌ای ندارید'
-                              : 'وامی در این فهرست نیست',
-                          subtitle:
-                              'با دکمه + وام جدید اضافه کنید یا فیلتر را تغییر دهید.',
+                          icon: provider.ownerFilter ==
+                                  OwnershipFilter.others
+                              ? Icons.people_outline
+                              : Icons.wallet_outlined,
+                          title: provider.ownerFilter ==
+                                  OwnershipFilter.others
+                              ? 'اقساط دیگرانی ثبت نشده'
+                              : provider.filter == LoanFilter.completed
+                                  ? 'وام تکمیل‌شده‌ای ندارید'
+                                  : 'وامی در این فهرست نیست',
+                          subtitle: provider.ownerFilter ==
+                                  OwnershipFilter.others
+                              ? 'هنگام افزودن قسط، گزینه «متعلق به فرد دیگری است» را فعال کنید.'
+                              : 'با دکمه + وام جدید اضافه کنید یا فیلتر را تغییر دهید.',
                         ),
                       )
                     : ListView.separated(

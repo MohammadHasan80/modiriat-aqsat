@@ -368,7 +368,7 @@ class _UpcomingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final inst = item.installment;
     final due = Jalali(inst.jy, inst.jm, inst.jd);
-    final accent = item.today ? AppColors.copper : AppColors.gold;
+    final accent = item.today ? AppColors.copperDeep : AppColors.gold;
     return GlassContainer(
       borderRadius: 20,
       fill: accent.withOpacity(0.08),

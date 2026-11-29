@@ -630,7 +630,7 @@ class _AboutSection extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           const _AboutRow(label: 'نام', value: 'مدیریت اقساط'),
-          const _AboutRow(label: 'نسخه', value: '1.3.0'),
+          const _AboutRow(label: 'نسخه', value: '1.6.0'),
           const _AboutRow(
             label: 'ذخیره‌سازی',
             value: 'SQLite کاملاً آفلاین روی همین دستگاه',

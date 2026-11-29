@@ -202,6 +202,46 @@ class _LoanHeader extends StatelessWidget {
                         color: AppColors.textSecondary,
                       ),
                     ),
+                    // «اقساط دیگران» — owner chip in the details header.
+                    if (loan.isForOthers) ...[
+                      const SizedBox(height: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          color: AppColors.textSecondary.withOpacity(0.10),
+                          border: Border.all(
+                            color: AppColors.textSecondary.withOpacity(0.30),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.person_outline,
+                              size: 14,
+                              color: AppColors.textSecondary,
+                            ),
+                            const SizedBox(width: 5),
+                            Flexible(
+                              child: Text(
+                                'به نام: ${loan.ownerName}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -319,7 +359,7 @@ class _LoanHeader extends StatelessWidget {
             child: Row(
               children: [
                 const Icon(Icons.calendar_month_outlined,
-                    size: 16, color: AppColors.copper),
+                    size: 16, color: AppColors.copperDeep),
                 const SizedBox(width: 8),
                 Text(
                   'اولین قسط: ${faDateLong(start)}',
@@ -371,13 +411,13 @@ class _InstallmentRow extends StatelessWidget {
     final Color statusColor;
     final IconData statusIcon;
     if (installment.paid) {
-      statusColor = AppColors.gold;
+      statusColor = AppColors.green;
       statusIcon = Icons.check_outlined;
     } else if (diff < 0) {
       statusColor = AppColors.red;
       statusIcon = Icons.priority_high_outlined;
     } else if (diff <= 3) {
-      statusColor = AppColors.copper;
+      statusColor = AppColors.copperDeep;
       statusIcon = Icons.alarm_outlined;
     } else {
       statusColor = AppColors.textFaint;
@@ -387,9 +427,10 @@ class _InstallmentRow extends StatelessWidget {
     final Widget row = GlassContainer(
       borderRadius: 18,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      // Tap an UNPAID installment to edit its own amount + due date
-      // (اقساط با مبلغ متغیر / پلکانی) — other installments stay untouched.
-      onTap: installment.paid ? null : () => openInstallmentEditSheet(context, installment),
+      // Tap ANY installment to edit it: unpaid rows edit amount + due date;
+      // PAID rows (Feature: ویرایش و بازگرداندن قسط پرداخت‌شده) also correct
+      // payment date, tracking code and note while staying paid.
+      onTap: () => openInstallmentEditSheet(context, installment),
       child: Column(
         children: [
           Row(
@@ -455,30 +496,36 @@ class _InstallmentRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              if (!installment.paid)
-                const Padding(
-                  padding: EdgeInsets.only(left: 6),
-                  child: Icon(
-                    Icons.tune_outlined,
-                    size: 16,
-                    color: AppColors.textFaint,
-                  ),
+              Padding(
+                padding: const EdgeInsets.only(left: 6),
+                child: Icon(
+                  Icons.tune_outlined,
+                  size: 16,
+                  color: AppColors.textFaint,
                 ),
+              ),
               _RowActionButton(
                 paid: installment.paid,
                 overdue: diff < 0 && !installment.paid,
                 onToggle: () async {
                   if (installment.paid) {
-                    // Undo — direct, no sheet needed.
+                    // «بازگرداندن قسط پرداخت‌شده» — back to unpaid; the
+                    // confirm dialog re-arms the reminders through load().
                     final ok = await showConfirmDialog(
                       context,
-                      title: 'لغو پرداخت',
+                      title: 'بازگرداندن قسط',
                       message:
                           'قسط ${toFaNum(installment.seq)} به حالت پرداخت‌نشده برگردد و یادآوری‌هایش دوباره زمان‌بندی شود؟',
-                      confirmLabel: 'لغو پرداخت',
+                      confirmLabel: 'بازگرداندن',
                     );
                     if (!ok || !context.mounted) return;
                     await context.read<LoanProvider>().setPaid(installment, false);
+                    if (context.mounted) {
+                      showGlassSnackBar(
+                        context,
+                        'قسط به حالت پرداخت‌نشده برگردانده شد و یادآوری‌هایش دوباره زمان‌بندی شد.',
+                      );
+                    }
                     return;
                   }
                   await _markPaid(context);
@@ -610,7 +657,7 @@ class _RowActionButton extends StatelessWidget {
               Icon(Icons.undo_outlined, size: 15, color: AppColors.textSecondary),
               SizedBox(width: 6),
               Text(
-                'لغو',
+                'بازگرداندن',
                 style: TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w600,

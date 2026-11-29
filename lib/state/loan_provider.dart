@@ -11,6 +11,9 @@ import '../logic/widget_service.dart';
 
 enum LoanFilter { all, active, completed }
 
+/// Ownership filter for «اقساط من / اقساط دیگران».
+enum OwnershipFilter { all, mine, others }
+
 /// One upcoming installment together with its loan (dashboard & banner).
 class UpcomingInfo {
   UpcomingInfo({required this.loan, required this.installment});
@@ -34,6 +37,10 @@ class LoanProvider extends ChangeNotifier {
   final Map<int, List<Installment>> _installments = {};
 
   LoanFilter filter = LoanFilter.all;
+
+  /// «اقساط من / اقساط دیگران» — filters the loan list by owner.
+  OwnershipFilter ownerFilter = OwnershipFilter.all;
+
   bool loading = true;
   int scheduledNotifications = 0;
 
@@ -46,16 +53,28 @@ class LoanProvider extends ChangeNotifier {
 
   List<Loan> get allLoans => List.unmodifiable(_loans);
 
-  /// Loans visible under the current filter.
-  List<Loan> get loans {
-    switch (filter) {
-      case LoanFilter.all:
-        return _loans;
-      case LoanFilter.active:
-        return _loans.where((l) => !l.isCompleted).toList();
-      case LoanFilter.completed:
-        return _loans.where((l) => l.isCompleted).toList();
+  bool _matchesOwner(Loan loan) {
+    switch (ownerFilter) {
+      case OwnershipFilter.all:
+        return true;
+      case OwnershipFilter.mine:
+        return !loan.isForOthers;
+      case OwnershipFilter.others:
+        return loan.isForOthers;
     }
+  }
+
+  /// Loans visible under the current status + ownership filters.
+  List<Loan> get loans {
+    var result = switch (filter) {
+      LoanFilter.all => _loans,
+      LoanFilter.active => _loans.where((l) => !l.isCompleted).toList(),
+      LoanFilter.completed => _loans.where((l) => l.isCompleted).toList(),
+    };
+    if (ownerFilter != OwnershipFilter.all) {
+      result = result.where(_matchesOwner).toList();
+    }
+    return result;
   }
 
   List<Installment> installmentsOf(int loanId) =>
@@ -132,6 +151,35 @@ class LoanProvider extends ChangeNotifier {
     }
     return sum;
   }
+
+  /// «مانده اقساط دیگران» — unpaid sum of installments belonging to
+  /// other persons (owner_name set).
+  int get othersRemaining {
+    var sum = 0;
+    for (final loan in _loans) {
+      if (!loan.isForOthers) continue;
+      for (final inst in _installments[loan.id] ?? const <Installment>[]) {
+        if (!inst.paid) sum += inst.amount;
+      }
+    }
+    return sum;
+  }
+
+  /// «مانده اقساط من» — unpaid sum of the user's own installments.
+  int get mineRemaining {
+    var sum = 0;
+    for (final loan in _loans) {
+      if (loan.isForOthers) continue;
+      for (final inst in _installments[loan.id] ?? const <Installment>[]) {
+        if (!inst.paid) sum += inst.amount;
+      }
+    }
+    return sum;
+  }
+
+  /// Number of active «اقساط دیگران» records (for dashboard visibility).
+  int get othersLoanCount =>
+      _loans.where((l) => l.isForOthers && !l.isCompleted).length;
 
   /// نزدیک‌ترین قسط among all loans
   UpcomingInfo? get nextDue {

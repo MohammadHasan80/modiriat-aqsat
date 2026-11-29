@@ -1,67 +1,68 @@
 import 'package:flutter/material.dart';
 
-/// Palette: Luxury Emerald Green & Copper Dark UI (Design #3, green edition).
-/// Deep matte obsidian black with a soft emerald ambient glow, charcoal-green
-/// glass cards framed by 1px emerald metallic borders, emerald-green
-/// primary accent and warm-copper due-date accent.
+/// Palette: «Zarrin» light UI — bright white surfaces, deep-orange primary
+/// accent, coin-amber due-date accent and blue-gray ink, matching the
+/// reference file (light calendar illustration: white body, orange highlight
+/// square, charcoal header, golden coins).
 class AppColors {
   AppColors._();
 
-  // Background gradient — deep matte obsidian black
-  static const Color bgTop = Color(0xFF0A0A0C);
-  static const Color bgBottom = Color(0xFF0F130F); // green-tinted obsidian
+  // Background gradient — airy off-white (the illustration's white canvas)
+  static const Color bgTop = Color(0xFFF6F7F9);
+  static const Color bgBottom = Color(0xFFFDFDFE);
 
-  // Primary accent — Emerald Green (#4ADE80, the app's toggle green).
+  // Primary accent — Deep Orange (#FF5722, the reference orange).
   // NOTE: the legacy `gold*` names are intentionally kept to minimize churn;
-  // every value below is green now.
-  static const Color gold = Color(0xFF4ADE80);
-  static const Color goldBright = Color(0xFF86EFAC);
-  static const Color goldDim = Color(0xFF15803D);
-  static const Color goldSoft = Color(0xFFBBF7D0);
+  // every value below is the new light-theme palette.
+  static const Color gold = Color(0xFFFF5722);
+  static const Color goldBright = Color(0xFFFF7043);
+  static const Color goldDim = Color(0xFFE64A19);
+  static const Color goldSoft = Color(0xFFFFD180);
 
-  /// Soft emerald gradient for primary buttons, progress bars and rings.
-  static const List<Color> goldGradient = [goldSoft, goldDim];
+  /// Soft orange gradient for primary buttons, progress bars and rings.
+  static const List<Color> goldGradient = [Color(0xFFFF8A50), Color(0xFFE64A19)];
 
-  // Secondary accent — Warm Copper (due dates, badges)
-  static const Color copper = Color(0xFFF97316);
-  static const Color copperDeep = Color(0xFFEA580C);
+  // Secondary accent — coin amber (due dates, badges, calendar highlights)
+  static const Color copper = Color(0xFFF59E0B);
+  static const Color copperDeep = Color(0xFFD97706);
 
-  /// Dark copper-tinted pill fill for due-date badges (rgba(234,88,12,0.16)).
-  static const Color copperPill = Color(0x29EA580C);
-  static const Color copperPillBorder = Color(0x59EA580C);
+  /// Amber pill fill for due-date badges + thin amber border.
+  static const Color copperPill = Color(0x1FF59E0B);
+  static const Color copperPillBorder = Color(0x52F59E0B);
 
-  // Glass surfaces: rgba(255,255,255,0.04) fill + 1px emerald border
-  // rgba(74,222,128,0.22). GPU-friendly — no backdrop blur.
-  static const Color glassFill = Color(0x0AFFFFFF);
-  static const Color glassFillStrong = Color(0x14FFFFFF);
-  static const Color glassBorder = Color(0x384ADE80);
+  // Card surfaces: solid white fill + 1px light-gray hairline border.
+  // GPU-friendly — no backdrop blur.
+  static const Color glassFill = Color(0xFFFFFFFF);
+  static const Color glassFillStrong = Color(0xFFFFFFFF);
+  static const Color glassBorder = Color(0xFFE8EBF0);
 
-  /// Top-edge specular highlight for cards (subtle luminous lip).
-  static const Color specular = Color(0x1FFFFFFF);
+  /// Top-edge highlight for cards (kept for compatibility).
+  static const Color specular = Color(0x14FFFFFF);
 
-  /// Soft ivory for thin-stroke icons (alternative to the green accent).
-  static const Color ivory = Color(0xFFE5E5E0);
+  /// Charcoal ink accents (the illustration's dark header / check badge).
+  static const Color charcoal = Color(0xFF37474F);
 
-  // Solid surfaces (menus/dialogs — green-tinted charcoal, no blur needed)
-  static const Color solidPanel = Color(0xFF121A13);
+  // Solid surfaces (menus/dialogs — plain white cards)
+  static const Color solidPanel = Color(0xFFFFFFFF);
 
-  // Text — crisp ivory white headings, warm muted gray labels
-  static const Color textPrimary = Color(0xFFF8FAFC);
-  static const Color textSecondary = Color(0xFFA1A1AA);
-  static const Color textFaint = Color(0xFF71717A);
+  // Text — deep blue-gray charcoal headings, ZarrinQest blue-gray labels
+  static const Color textPrimary = Color(0xFF263238);
+  static const Color textSecondary = Color(0xFF607D8B);
+  static const Color textFaint = Color(0xFF90A4AE);
 
   // Status
-  static const Color green = Color(0xFF4ADE80);
-  static const Color red = Color(0xFFEF4444);
+  static const Color green = Color(0xFF43A047);
+  static const Color greenDeep = Color(0xFF2E7D32);
+  static const Color red = Color(0xFFE53935);
 }
 
 /// Blur is reserved strictly for modal bottom sheets; scrollable surfaces use
-/// the lightweight gradient glass above.
+/// lightweight cards above.
 const double kGlassBlur = 20;
 const double kGlassRadius = 22; // 20–24px rounded corners
 
 ThemeData buildAppTheme() {
-  final baseText = ThemeData(brightness: Brightness.dark, useMaterial3: true)
+  final baseText = ThemeData(brightness: Brightness.light, useMaterial3: true)
       .textTheme
       .apply(
         fontFamily: 'Vazirmatn',
@@ -107,13 +108,13 @@ ThemeData buildAppTheme() {
 
   return ThemeData(
     useMaterial3: true,
-    brightness: Brightness.dark,
+    brightness: Brightness.light,
     fontFamily: 'Vazirmatn',
-    colorScheme: const ColorScheme.dark(
+    colorScheme: const ColorScheme.light(
       primary: AppColors.gold,
-      onPrimary: Color(0xFF06180D),
+      onPrimary: Colors.white,
       secondary: AppColors.copper,
-      onSecondary: Color(0xFF2A1203),
+      onSecondary: Colors.white,
       surface: AppColors.bgBottom,
       onSurface: AppColors.textPrimary,
       error: AppColors.red,
@@ -121,8 +122,8 @@ ThemeData buildAppTheme() {
     scaffoldBackgroundColor: Colors.transparent,
     textTheme: textTheme,
     iconTheme: const IconThemeData(color: AppColors.textSecondary),
-    splashColor: Colors.white10,
-    highlightColor: Colors.white.withOpacity(0.05),
+    splashColor: AppColors.gold.withOpacity(0.08),
+    highlightColor: AppColors.gold.withOpacity(0.05),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: AppColors.glassFill,
@@ -167,17 +168,17 @@ ThemeData buildAppTheme() {
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
-      backgroundColor: AppColors.solidPanel.withOpacity(0.97),
+      backgroundColor: AppColors.charcoal.withOpacity(0.97),
       contentTextStyle: const TextStyle(
         fontFamily: 'Vazirmatn',
-        color: AppColors.textPrimary,
+        color: Colors.white,
         fontSize: 14,
         fontWeight: FontWeight.w500,
         decoration: TextDecoration.none,
       ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: AppColors.glassBorder),
+        side: const BorderSide(color: AppColors.charcoal),
       ),
     ),
     popupMenuTheme: PopupMenuThemeData(
@@ -196,7 +197,7 @@ ThemeData buildAppTheme() {
       ),
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: AppColors.solidPanel.withOpacity(0.98),
+      backgroundColor: AppColors.solidPanel.withOpacity(0.99),
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(24),

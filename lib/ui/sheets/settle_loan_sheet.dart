@@ -22,7 +22,7 @@ Future<void> openSettleLoanSheet(BuildContext context, Loan loan) {
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    barrierColor: Colors.black.withOpacity(0.55),
+    barrierColor: Colors.black.withOpacity(0.40),
     builder: (_) => SettleLoanSheet(loan: loan),
   );
 }
@@ -88,7 +88,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
               height: 4,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
-                color: Colors.white.withOpacity(0.25),
+                color: AppColors.charcoal.withOpacity(0.25),
               ),
             ),
           ),
@@ -103,7 +103,7 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
                   gradient: const LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [AppColors.green, Color(0xFF15803D)],
+                    colors: [AppColors.green, AppColors.greenDeep],
                   ),
                   boxShadow: [
                     BoxShadow(

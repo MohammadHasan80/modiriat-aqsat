@@ -272,7 +272,7 @@ class _MonthCard extends StatelessWidget {
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                         color: letter == 'ج'
-                            ? AppColors.copper.withOpacity(0.8)
+                            ? AppColors.copperDeep.withOpacity(0.9)
                             : AppColors.textFaint,
                       ),
                     ),
@@ -379,7 +379,7 @@ class _EventDayCell extends StatelessWidget {
                         ? AppColors.gold.withOpacity(0.08)
                         : hasEvent
                             ? AppColors.copper.withOpacity(0.10)
-                            : Colors.white.withOpacity(0.03)),
+                            : AppColors.textFaint.withOpacity(0.08)),
                 border: Border.all(
                   color: isSelected
                       ? Colors.white.withOpacity(0.35)
@@ -417,7 +417,7 @@ class _EventDayCell extends StatelessWidget {
                   color: isSelected
                       ? Colors.white
                       : (isFriday && !isToday
-                          ? AppColors.copper.withOpacity(0.75)
+                          ? AppColors.copperDeep.withOpacity(0.85)
                           : AppColors.textPrimary),
                 ),
               ),
@@ -438,7 +438,7 @@ class _EventDayCell extends StatelessWidget {
                         color: AppColors.copper,
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.copper.withOpacity(0.8),
+                            color: AppColors.copperDeep.withOpacity(0.9),
                             blurRadius: 5,
                           ),
                         ],
@@ -547,7 +547,7 @@ class _DayDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dayTotal = events.unpaidTotal;
-    final accent = events.unpaid.isEmpty ? AppColors.gold : AppColors.copper;
+    final accent = events.unpaid.isEmpty ? AppColors.gold : AppColors.copperDeep;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -622,7 +622,7 @@ class _DayDetail extends StatelessWidget {
                       const Icon(
                         Icons.payments_outlined,
                         size: 18,
-                        color: AppColors.copper,
+                        color: AppColors.copperDeep,
                       ),
                       const SizedBox(width: 8),
                       const Text(
@@ -639,7 +639,7 @@ class _DayDetail extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.copper,
+                          color: AppColors.copperDeep,
                           fontFeatures: [FontFeature.tabularFigures()],
                         ),
                       ),
@@ -669,7 +669,7 @@ class _DayInstallmentRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final paid = entry.inst.paid;
-    final accent = paid ? AppColors.gold : AppColors.copper;
+    final accent = paid ? AppColors.gold : AppColors.copperDeep;
 
     return GlassContainer(
       borderRadius: 18,

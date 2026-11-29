@@ -4,14 +4,13 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Luxury champagne-gold glass panel — GPU-friendly.
+/// Luxury light card panel — GPU-friendly.
 ///
 /// Performance note: the old implementation wrapped EVERY card in a
 /// BackdropFilter; stacked blurs on scrollable list items caused severe GPU
-/// frame drops on Android. The frosted dark-glass look is now simulated with
-/// lightweight BoxDecoration gradients (semi-transparent charcoal-bronze
-/// fill + subtle top-edge specular highlight) framed by a crisp 1px
-/// champagne-gold metallic border, and each panel is wrapped in a
+/// frame drops on Android. The clean white-card look is rendered with a
+/// lightweight solid white BoxDecoration framed by a crisp 1px light-gray
+/// hairline border and a soft ambient shadow, and each panel is wrapped in a
 /// [RepaintBoundary] so scrolling and animations stay locked at 60/120fps.
 ///
 /// The real [BackdropFilter] is now reserved strictly for modal bottom
@@ -69,30 +68,17 @@ class GlassContainer extends StatelessWidget {
       alignment: alignment,
       padding: padding,
       decoration: BoxDecoration(
-        // Simulated frosted charcoal-bronze glass: subtle vertical gradient
-        // with a brighter top edge (specular highlight).
-        gradient: fill != null
-            ? null
-            : const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color(0x12FFFFFF), // rgba(255,255,255,0.07) top
-                  Color(0x0AFFFFFF), // rgba(255,255,255,0.04)
-                  Color(0x05FFFFFF), // fading bottom
-                ],
-                stops: [0.0, 0.35, 1.0],
-              ),
-        color: fill,
+        // Clean solid white card on the off-white background.
+        color: fill ?? AppColors.glassFill,
         borderRadius: radius,
         border:
             Border.all(color: border ?? AppColors.glassBorder, width: 1),
         boxShadow: [
-          // Soft warm ambient shadow — cheap, painted once per card.
+          // Soft ambient shadow — cheap, painted once per card.
           BoxShadow(
-            color: Colors.black.withOpacity(0.35),
-            blurRadius: 18,
-            offset: const Offset(0, 10),
+            color: Colors.black.withOpacity(0.06),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
           ),
         ],
       ),
@@ -110,13 +96,15 @@ class GlassContainer extends StatelessWidget {
     }
 
     if (glowColor != null) {
+      // Accent glow — capped so it stays subtle on the light background.
+      final capped = glowOpacity.clamp(0.0, 0.20).toDouble();
       panel = DecoratedBox(
         decoration: BoxDecoration(
           borderRadius: radius,
           boxShadow: [
             BoxShadow(
-              color: glowColor!.withOpacity(glowOpacity),
-              blurRadius: 26,
+              color: glowColor!.withOpacity(capped),
+              blurRadius: 24,
               offset: const Offset(0, 8),
             ),
           ],
@@ -148,7 +136,7 @@ class GlassContainer extends StatelessWidget {
   }
 }
 
-/// Small champagne-gold glass circular icon button (headers, nav, close).
+/// Small deep-orange glass circular icon button (headers, nav, close).
 class GlassIconButton extends StatelessWidget {
   const GlassIconButton({
     super.key,

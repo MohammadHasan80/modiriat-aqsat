@@ -160,8 +160,8 @@ class NotificationService {
       importance: Importance.max,
       priority: Priority.max,
       category: AndroidNotificationCategory.reminder,
-      color: const Color(0xFFF97316),
-      ledColor: const Color(0xFF4ADE80),
+      color: const Color(0xFFFF5722),
+      ledColor: const Color(0xFFFFB300),
       ledOnMs: 400,
       ledOffMs: 600,
       enableLights: true,
@@ -179,15 +179,18 @@ class NotificationService {
     );
   }
 
-  static String _body(int lead, String title, int amount) {
+  static String _body(int lead, String title, int amount, {String? owner}) {
     final money = '${formatToman(amount)} تومان';
+    // «اقساط دیگران» — mention the person this installment belongs to.
+    final whose =
+        (owner != null && owner.trim().isNotEmpty) ? ' به نام $owner' : '';
     switch (lead) {
       case 0:
-        return 'یادآوری قسط: امروز موعد پرداخت قسط «$title» به مبلغ $money است.';
+        return 'یادآوری قسط: امروز موعد پرداخت قسط «$title»$whose به مبلغ $money است.';
       case 1:
-        return 'یادآوری قسط: فردا موعد پرداخت قسط «$title» به مبلغ $money است.';
+        return 'یادآوری قسط: فردا موعد پرداخت قسط «$title»$whose به مبلغ $money است.';
       default:
-        return 'یادآوری قسط: ${toFaNum(lead)} روز دیگر موعد پرداخت قسط «$title» به مبلغ $money است.';
+        return 'یادآوری قسط: ${toFaNum(lead)} روز دیگر موعد پرداخت قسط «$title»$whose به مبلغ $money است.';
     }
   }
 
@@ -215,7 +218,7 @@ class NotificationService {
       await _plugin.zonedSchedule(
         _idFor(installment.id!, lead),
         'یادآوری اقساط',
-        _body(lead, loan.title, loan.amount),
+        _body(lead, loan.title, loan.amount, owner: loan.ownerName),
         fire,
         NotificationDetails(android: _details()),
         payload: jsonEncode({

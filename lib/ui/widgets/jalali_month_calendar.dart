@@ -130,7 +130,7 @@ class _JalaliMonthCalendarState extends State<JalaliMonthCalendar> {
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                         color: letter == 'ج'
-                            ? AppColors.copper.withOpacity(0.8)
+                            ? AppColors.copperDeep.withOpacity(0.9)
                             : AppColors.textFaint,
                       ),
                     ),
@@ -228,7 +228,7 @@ class _DayCell extends StatelessWidget {
                     ? Colors.transparent
                     : (isToday
                         ? AppColors.gold.withOpacity(0.08)
-                        : Colors.white.withOpacity(0.03))),
+                        : AppColors.textFaint.withOpacity(0.08))),
             border: Border.all(
               color: isSelected
                   ? Colors.white.withOpacity(0.35)
@@ -257,7 +257,7 @@ class _DayCell extends StatelessWidget {
                   : isSelected
                       ? Colors.white
                       : (isFriday && !isToday
-                          ? AppColors.copper.withOpacity(0.75)
+                          ? AppColors.copperDeep.withOpacity(0.85)
                           : AppColors.textPrimary),
             ),
           ),

@@ -4,9 +4,9 @@ import 'package:flutter/services.dart';
 import '../../core/theme/app_theme.dart';
 import '../../logic/app_lock_service.dart';
 
-/// Full-screen emerald-green lock gate (قفل امنیتی برنامه):
+/// Full-screen light «Zarrin» lock gate (قفل امنیتی برنامه):
 /// • Android biometric unlock (fingerprint / face) when enrolled & enabled.
-/// • 4-digit custom PIN with iOS-style frosted numeric keypad.
+/// • 4-digit custom PIN with frosted numeric keypad.
 /// Shown on cold launch and on return from background while the lock is on.
 ///
 /// FIX (yellow double-underline bug): the gate is mounted by `AppLockGate`
@@ -174,28 +174,28 @@ class _AppLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 74,
-      height: 74,
+      width: 84,
+      height: 84,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: AppColors.goldGradient,
-        ),
-        border: Border.all(color: AppColors.gold.withOpacity(0.45)),
+        color: AppColors.glassFill,
+        border: Border.all(color: AppColors.glassBorder),
         boxShadow: [
           BoxShadow(
-            color: AppColors.gold.withOpacity(0.35),
+            color: AppColors.gold.withOpacity(0.22),
             blurRadius: 28,
             offset: const Offset(0, 10),
           ),
         ],
       ),
-      child: const Icon(
-        Icons.account_balance_wallet_outlined,
-        size: 36,
-        color: Color(0xFF06180D),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(23),
+        child: Image.asset(
+          'assets/icon/icon.png',
+          width: 84,
+          height: 84,
+          fit: BoxFit.cover,
+        ),
       ),
     );
   }

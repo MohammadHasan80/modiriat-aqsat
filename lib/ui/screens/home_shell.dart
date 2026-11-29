@@ -64,12 +64,12 @@ class _HomeShellState extends State<HomeShell> {
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: AppColors.goldGradient, // #BBF7D0 → #15803D
+              colors: AppColors.goldGradient, // #FF8A50 → #E64A19
             ),
             border: Border.all(color: Colors.white.withOpacity(0.25)),
             boxShadow: [
               BoxShadow(
-                color: AppColors.gold.withOpacity(0.45),
+                color: AppColors.gold.withOpacity(0.30),
                 blurRadius: 24,
                 offset: const Offset(0, 8),
               ),

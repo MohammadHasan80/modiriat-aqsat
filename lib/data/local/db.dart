@@ -11,7 +11,7 @@ class AppDatabase {
   static final AppDatabase instance = AppDatabase._();
 
   static const _dbName = 'aghsat.db';
-  static const _dbVersion = 3;
+  static const _dbVersion = 4;
 
   Database? _db;
 
@@ -38,6 +38,7 @@ class AppDatabase {
       CREATE TABLE loans (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
+        owner_name TEXT,
         amount INTEGER NOT NULL,
         total INTEGER NOT NULL,
         cycle TEXT NOT NULL,
@@ -87,6 +88,10 @@ class AppDatabase {
       );
       await db.execute('ALTER TABLE installments ADD COLUMN pay_note TEXT');
       await _createSettingsTable(db);
+    }
+    if (oldVersion < 4) {
+      // «اقساط دیگران» (v1.6.0) — optional person name on each loan.
+      await db.execute('ALTER TABLE loans ADD COLUMN owner_name TEXT');
     }
   }
 

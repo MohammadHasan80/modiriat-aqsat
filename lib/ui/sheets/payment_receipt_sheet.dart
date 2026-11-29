@@ -24,7 +24,7 @@ Future<bool> openPaymentReceiptSheet(
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    barrierColor: Colors.black.withOpacity(0.55),
+    barrierColor: Colors.black.withOpacity(0.40),
     builder: (_) => PaymentReceiptSheet(installment: installment),
   );
   return result ?? false;
@@ -86,7 +86,7 @@ class _PaymentReceiptSheetState extends State<PaymentReceiptSheet> {
               height: 4,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
-                color: Colors.white.withOpacity(0.25),
+                color: AppColors.charcoal.withOpacity(0.25),
               ),
             ),
           ),

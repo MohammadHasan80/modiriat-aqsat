@@ -6,8 +6,8 @@ import '../theme/app_theme.dart';
 import '../utils/format.dart';
 
 /// Luminous circular progress ring for the hero debt-summary card.
-/// Emerald sweep gradient (#BBF7D0 → #4ADE80 → #15803D) with a soft
-/// glow, over a faint frosted track. Wrapped in [RepaintBoundary]; the
+/// Deep-orange sweep gradient (#FFD180 → #FF5722 → #E64A19) with a soft
+/// glow, over a faint gray track. Wrapped in [RepaintBoundary]; the
 /// painter is cheap (two arcs) and repaints only when [value] changes.
 class GoldProgressRing extends StatelessWidget {
   const GoldProgressRing({
@@ -63,7 +63,7 @@ class _RingPainter extends CustomPainter {
     final track = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = stroke
-      ..color = Colors.white.withOpacity(0.08);
+      ..color = AppColors.textFaint.withOpacity(0.18);
     canvas.drawCircle(center, radius, track);
 
     // Soft warm glow behind the arc
@@ -75,13 +75,13 @@ class _RingPainter extends CustomPainter {
         ..shader = const SweepGradient(
           startAngle: -math.pi / 2,
           endAngle: 2 * math.pi,
-          colors: [Color(0x55BBF7D0), Color(0x444ADE80), Color(0x3315803D)],
+          colors: [Color(0x55FFD180), Color(0x44FF5722), Color(0x33E64A19)],
           tileMode: TileMode.repeated,
         ).createShader(rect);
       canvas.drawArc(rect, -math.pi / 2, 2 * math.pi * value, false, glow);
     }
 
-    // Crisp emerald arc with round caps
+    // Crisp orange arc with round caps
     final arc = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = stroke
@@ -90,9 +90,9 @@ class _RingPainter extends CustomPainter {
         startAngle: -math.pi / 2,
         endAngle: 2 * math.pi,
         colors: [
-          AppColors.goldSoft, // #BBF7D0
-          AppColors.gold, // #4ADE80
-          AppColors.goldDim, // #15803D
+          AppColors.goldSoft, // #FFD180
+          AppColors.gold, // #FF5722
+          AppColors.goldDim, // #E64A19
         ],
         tileMode: TileMode.repeated,
       ).createShader(rect);

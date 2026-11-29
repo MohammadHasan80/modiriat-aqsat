@@ -18,7 +18,7 @@ class UpcomingBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final first = items.first;
     final overdueCount = items.where((e) => e.overdue).length;
-    final accent = overdueCount > 0 ? AppColors.red : AppColors.copper;
+    final accent = overdueCount > 0 ? AppColors.red : AppColors.copperDeep;
     final title = overdueCount > 0
         ? '${toFaNum(overdueCount)} قسط معوق'
         : '${toFaNum(items.length)} قسط در ۷ روز آینده';

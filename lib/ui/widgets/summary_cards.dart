@@ -134,7 +134,84 @@ class SummaryCards extends StatelessWidget {
             ),
           ],
         ),
+        // «مانده اقساط دیگران» — only when the user records installments
+        // for other persons (Feature: افزودن اقساط دیگران).
+        if (provider.othersLoanCount > 0) ...[
+          const SizedBox(height: 14),
+          _OthersRemainingCard(
+            remaining: provider.othersRemaining,
+            count: provider.othersLoanCount,
+          ),
+        ],
       ],
+    );
+  }
+}
+
+/// Full-width strip card showing the remaining sum of «اقساط دیگران».
+class _OthersRemainingCard extends StatelessWidget {
+  const _OthersRemainingCard({
+    required this.remaining,
+    required this.count,
+  });
+
+  final int remaining;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return GlassContainer(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      child: Row(
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              color: AppColors.copper.withOpacity(0.14),
+              border: Border.all(color: AppColors.copper.withOpacity(0.40)),
+            ),
+            child: const Icon(
+              Icons.groups_outlined,
+              size: 19,
+              color: AppColors.copperDeep,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'مانده اقساط دیگران (${toFaNum(count)} مورد فعال)',
+                  style: const TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textSecondary,
+                    fontFeatures: [FontFeature.tabularFigures()],
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${formatToman(remaining)} تومان',
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.copperDeep,
+                    fontFeatures: [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Icon(
+            Icons.chevron_left_outlined,
+            size: 18,
+            color: AppColors.textFaint,
+          ),
+        ],
+      ),
     );
   }
 }

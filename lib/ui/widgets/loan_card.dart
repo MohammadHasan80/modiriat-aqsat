@@ -74,6 +74,44 @@ class LoanCard extends StatelessWidget {
               _LoanMenu(loan: loan),
             ],
           ),
+          // «اقساط دیگران» — owner pill shown when the installment belongs
+          // to another person (Feature: افزودن اقساط دیگران).
+          if (loan.isForOthers) ...[
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                color: AppColors.textSecondary.withOpacity(0.10),
+                border: Border.all(
+                  color: AppColors.textSecondary.withOpacity(0.30),
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.person_outline,
+                    size: 14,
+                    color: AppColors.textSecondary,
+                  ),
+                  const SizedBox(width: 5),
+                  Flexible(
+                    child: Text(
+                      'به نام: ${loan.ownerName}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: 14),
           Row(
             children: [
@@ -180,13 +218,13 @@ class _NextDueChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final diff = installment.jdn - Jalali.now().julianDayNumber;
     final overdue = diff < 0;
-    final color = overdue ? AppColors.red : AppColors.copper;
+    final color = overdue ? AppColors.red : AppColors.copperDeep;
     final date = Jalali(installment.jy, installment.jm, installment.jd);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
-        // Dark copper-tinted pill (rgba(234,88,12,0.16)) + thin copper border.
+        // Amber coin pill (rgba(245,158,11,0.12)) + thin amber border.
         color: overdue ? AppColors.red.withOpacity(0.12) : AppColors.copperPill,
         border: Border.all(
           color: overdue

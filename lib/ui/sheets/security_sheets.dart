@@ -18,7 +18,7 @@ Future<String?> showPinEntrySheet(
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    barrierColor: Colors.black.withOpacity(0.55),
+    barrierColor: Colors.black.withOpacity(0.40),
     builder: (_) => _PinEntrySheet(mode: mode),
   );
 }
@@ -132,7 +132,7 @@ class _PinEntrySheetState extends State<_PinEntrySheet> {
             height: 4,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4),
-              color: Colors.white.withOpacity(0.25),
+              color: AppColors.charcoal.withOpacity(0.25),
             ),
           ),
           const SizedBox(height: 16),

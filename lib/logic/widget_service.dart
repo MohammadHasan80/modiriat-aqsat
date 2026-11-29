@@ -97,7 +97,10 @@ class WidgetService {
       'overdue': diff < 0,
       'today': diff == 0,
       'urgent': diff >= 0 && diff <= 3,
-      'title': bestLoan.title,
+      // «اقساط دیگران» — append the person name so the widget stays clear.
+      'title': bestLoan.isForOthers
+          ? '${bestLoan.title} (${bestLoan.ownerName})'
+          : bestLoan.title,
       'seq': bestInst.seq,
       'amount': bestInst.amount,
       'amountText': formatToman(bestInst.amount),

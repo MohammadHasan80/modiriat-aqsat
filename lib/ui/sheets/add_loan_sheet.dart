@@ -23,7 +23,7 @@ Future<void> showAddLoanSheet(BuildContext context, {Loan? existing}) {
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    barrierColor: Colors.black.withOpacity(0.55),
+    barrierColor: Colors.black.withOpacity(0.40),
     builder: (_) => AddLoanSheet(existing: existing),
   );
 }
@@ -62,6 +62,8 @@ class _AddLoanSheetState extends State<AddLoanSheet> {
   late final TextEditingController _amountC;
   late final TextEditingController _totalC;
   late final TextEditingController _paidC;
+  late final TextEditingController _ownerC;
+  late bool _forOthers;
   late CycleType _cycle;
   late int _cycleDays;
   late Jalali _start;
@@ -97,6 +99,8 @@ class _AddLoanSheetState extends State<AddLoanSheet> {
     );
     _totalC = TextEditingController(text: existing?.total.toString() ?? '');
     _paidC = TextEditingController(text: paidCount.toString());
+    _ownerC = TextEditingController(text: existing?.ownerName ?? '');
+    _forOthers = existing?.isForOthers ?? false;
     _cycle = existing?.cycle ?? CycleType.monthly;
     _cycleDays = existing?.cycleDays ?? 30;
     _start = existing == null
@@ -112,6 +116,7 @@ class _AddLoanSheetState extends State<AddLoanSheet> {
     _amountC.dispose();
     _totalC.dispose();
     _paidC.dispose();
+    _ownerC.dispose();
     super.dispose();
   }
 
@@ -123,9 +128,11 @@ class _AddLoanSheetState extends State<AddLoanSheet> {
     final paid = parseIntFlexible(_paidC.text) ?? 0;
     final title = _titleC.text.trim();
     if (title.isEmpty || amount <= 0 || total <= 0) return null;
+    final owner = _forOthers ? _ownerC.text.trim() : '';
     return Loan(
       id: widget.existing?.id,
       title: title,
+      ownerName: owner.isEmpty ? null : owner,
       amount: amount,
       total: total,
       cycle: _cycle,
@@ -269,7 +276,7 @@ class _AddLoanSheetState extends State<AddLoanSheet> {
                     height: 4,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(4),
-                      color: Colors.white.withOpacity(0.25),
+                      color: AppColors.charcoal.withOpacity(0.25),
                     ),
                   ),
                 ),
@@ -320,6 +327,96 @@ class _AddLoanSheetState extends State<AddLoanSheet> {
                         },
                       ),
                   ],
+                ),
+                const SizedBox(height: 18),
+                // «اقساط دیگران» — ownership toggle + person name
+                // (Feature: ثبت اقساط متعلق به افراد دیگر).
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16),
+                    color: _forOthers
+                        ? AppColors.copper.withOpacity(0.08)
+                        : AppColors.glassFill,
+                    border: Border.all(
+                      color: _forOthers
+                          ? AppColors.copper.withOpacity(0.45)
+                          : AppColors.glassBorder,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.person_outline,
+                            size: 20,
+                            color: _forOthers
+                                ? AppColors.copperDeep
+                                : AppColors.textSecondary,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'این قسط متعلق به فرد دیگری است',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w700,
+                                    color: _forOthers
+                                        ? AppColors.copperDeep
+                                        : AppColors.textPrimary,
+                                  ),
+                                ),
+                                const SizedBox(height: 3),
+                                Text(
+                                  'برای ثبت اقساط دیگران فعال کنید — در فهرست «اقساط دیگران» جدا نمایش داده می‌شود.',
+                                  style: const TextStyle(
+                                    fontSize: 10.5,
+                                    height: 1.6,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Switch.adaptive(
+                            value: _forOthers,
+                            activeColor: AppColors.gold,
+                            onChanged: (v) =>
+                                setState(() => _forOthers = v),
+                          ),
+                        ],
+                      ),
+                      if (_forOthers) ...[
+                        const SizedBox(height: 12),
+                        const _FieldLabel('نام شخص'),
+                        const SizedBox(height: 8),
+                        TextFormField(
+                          controller: _ownerC,
+                          textInputAction: TextInputAction.next,
+                          decoration: const InputDecoration(
+                            hintText: 'مثلاً: برادر، همکار، مشتری',
+                            prefixIcon:
+                                Icon(Icons.badge_outlined, size: 18),
+                          ),
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.textPrimary,
+                          ),
+                          validator: (v) => (_forOthers &&
+                                  (v == null || v.trim().isEmpty))
+                              ? 'نام شخص را وارد کنید'
+                              : null,
+                        ),
+                      ],
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 18),
                 AmountField(

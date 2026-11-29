@@ -52,12 +52,18 @@ class Loan {
     required this.createdAt,
     this.completedAt,
     this.paidCount = 0,
+    this.ownerName,
   })  : assert(amount > 0),
         assert(total > 0),
         assert(reminderLeads.isNotEmpty);
 
   final int? id;
   final String title;
+
+  /// نام صاحب قسط برای «اقساط دیگران» — null/empty means the user's own
+  /// installment (اقساط شخصی). Filled when the user records an installment
+  /// belonging to someone else (برادر، همکار، مشتری…).
+  final String? ownerName;
 
   /// Single installment amount, Toman.
   final int amount;
@@ -96,9 +102,13 @@ class Loan {
 
   bool get isCompleted => completedAt != null;
 
+  /// «اقساط دیگران» — the installment belongs to another person.
+  bool get isForOthers => ownerName != null && ownerName!.trim().isNotEmpty;
+
   Map<String, Object?> toMap() => <String, Object?>{
         'id': id,
         'title': title,
+        'owner_name': ownerName,
         'amount': amount,
         'total': total,
         'cycle': cycle.name,
@@ -116,6 +126,11 @@ class Loan {
   factory Loan.fromMap(Map<String, Object?> map) => Loan(
         id: map['id'] as int,
         title: map['title'] as String,
+        ownerName: () {
+          final raw = map['owner_name'] as String?;
+          if (raw == null || raw.trim().isEmpty) return null;
+          return raw.trim();
+        }(),
         amount: map['amount'] as int,
         total: map['total'] as int,
         cycle: CycleType.values.byName(map['cycle'] as String),
@@ -153,6 +168,8 @@ class Loan {
     DateTime? completedAt,
     bool clearCompleted = false,
     int? paidCount,
+    String? ownerName,
+    bool clearOwner = false,
   }) =>
       Loan(
         id: id ?? this.id,
@@ -170,6 +187,8 @@ class Loan {
         createdAt: createdAt ?? this.createdAt,
         completedAt: clearCompleted ? null : (completedAt ?? this.completedAt),
         paidCount: paidCount ?? this.paidCount,
+        ownerName:
+            clearOwner ? null : (ownerName ?? this.ownerName),
       );
 }
 

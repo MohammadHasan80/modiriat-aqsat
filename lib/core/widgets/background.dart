@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Deep matte obsidian black gradient with a subtle warm golden ambient
-/// radial glow behind the top summary cards and a faint copper orb at the
-/// bottom — luxury champagne-gold ambience, painted once (no blur).
+/// Light «Zarrin» background: airy off-white gradient with soft organic
+/// orange / amber blobs behind the top summary cards — the illustration's
+/// playful orange shapes, painted once (no blur).
 class AppBackground extends StatelessWidget {
   const AppBackground({super.key, required this.child});
 
@@ -22,31 +22,31 @@ class AppBackground extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          // Warm golden ambient glow behind the top summary cards.
+          // Warm orange ambient glow behind the top summary cards.
           const _Orb(
             color: AppColors.gold,
             size: 420,
             alignment: Alignment(0.0, -1.05),
-            opacity: 0.13,
+            opacity: 0.10,
           ),
           const _Orb(
-            color: AppColors.goldBright,
+            color: AppColors.copper,
             size: 280,
             alignment: Alignment(-1.2, -0.85),
             opacity: 0.08,
           ),
-          // Faint copper warmth near the bottom action area.
+          // Faint amber warmth near the bottom action area.
           const _Orb(
-            color: AppColors.copper,
+            color: AppColors.goldSoft,
             size: 340,
             alignment: Alignment(1.25, 1.15),
-            opacity: 0.10,
+            opacity: 0.22,
           ),
           const _Orb(
-            color: AppColors.goldDim,
+            color: AppColors.textSecondary,
             size: 260,
             alignment: Alignment(1.3, -0.4),
-            opacity: 0.07,
+            opacity: 0.05,
           ),
           Positioned.fill(child: child),
         ],
