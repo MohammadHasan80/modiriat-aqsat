@@ -379,7 +379,11 @@ class _EventDayCell extends StatelessWidget {
                         ? AppColors.gold.withOpacity(0.08)
                         : hasEvent
                             ? AppColors.copper.withOpacity(0.10)
-                            : Colors.white.withOpacity(0.03)),
+                            : (AppColors.isLight
+                                // Light: faint ink cell on white cards.
+                                ? Colors.black.withOpacity(0.04)
+                                // Dark: faint frost cell on obsidian.
+                                : Colors.white.withOpacity(0.03))),
                 border: Border.all(
                   color: isSelected
                       ? Colors.white.withOpacity(0.35)

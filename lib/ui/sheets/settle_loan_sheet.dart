@@ -88,7 +88,9 @@ class _SettleLoanSheetState extends State<SettleLoanSheet> {
               height: 4,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
-                color: Colors.white.withOpacity(0.25),
+                color: AppColors.isLight
+                    ? Colors.black.withOpacity(0.18)
+                    : Colors.white.withOpacity(0.25),
               ),
             ),
           ),

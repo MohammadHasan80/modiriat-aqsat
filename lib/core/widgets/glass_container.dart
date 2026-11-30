@@ -53,16 +53,30 @@ class GlassContainer extends StatelessWidget {
         ? geometry
         : BorderRadius.circular(borderRadius);
 
+    // -----------------------------------------------------------------
+    // IMPORTANT — alpha preservation (fixes v1.7.0 regression where dark
+    // mode cards rendered cream/light):
+    // `withOpacity()` REPLACES a color's alpha instead of scaling it. The
+    // dark palette's glass tokens are already translucent (glassFillStrong
+    // = 8% white, glassFill = 4% white) and custom `fill:` arguments arrive
+    // pre-scaled (e.g. accent.withOpacity(0.10)). Re-applying withOpacity
+    // therefore blew the intended 4–10% up to 95% — opaque white cards on
+    // the obsidian background. We now use the token's OWN alpha for the
+    // top edge and fade it toward the bottom (55%) with `withAlpha()`,
+    // which keeps every palette — dark and light — pixel-correct.
+    // -----------------------------------------------------------------
+    final Color topFill = fill ?? AppColors.glassFillStrong;
+    final Color bottomFill = fill != null
+        ? fill.withAlpha((fill.alpha * 0.55).round())
+        : AppColors.glassFill;
+
     Widget panel = DecoratedBox(
       decoration: BoxDecoration(
         // Frosted depth simulated by a vertical gradient — no GPU blur.
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            (fill ?? AppColors.glassFill).withOpacity(0.95),
-            (fill ?? AppColors.glassFill).withOpacity(0.55),
-          ],
+          colors: [topFill, bottomFill],
         ),
         borderRadius: radius,
         border: Border.all(color: border ?? AppColors.glassBorder, width: 1),

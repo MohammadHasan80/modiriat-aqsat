@@ -23,7 +23,11 @@ class GlassProgressBar extends StatelessWidget {
     return Container(
       height: height,
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.07),
+        // Track: faint white on dark, faint black on light — keeps the
+        // frosted track visible in both themes.
+        color: AppColors.isLight
+            ? Colors.black.withOpacity(0.06)
+            : Colors.white.withOpacity(0.07),
         borderRadius: BorderRadius.circular(height),
         border: Border.all(color: AppColors.glassBorder, width: 1),
       ),

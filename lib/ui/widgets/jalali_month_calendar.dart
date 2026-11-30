@@ -228,7 +228,11 @@ class _DayCell extends StatelessWidget {
                     ? Colors.transparent
                     : (isToday
                         ? AppColors.gold.withOpacity(0.08)
-                        : Colors.white.withOpacity(0.03))),
+                        : (AppColors.isLight
+                            // Light: faint ink cell on white cards.
+                            ? Colors.black.withOpacity(0.04)
+                            // Dark: faint frost cell on obsidian.
+                            : Colors.white.withOpacity(0.03)))),
             border: Border.all(
               color: isSelected
                   ? Colors.white.withOpacity(0.35)

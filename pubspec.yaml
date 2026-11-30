@@ -1,7 +1,7 @@
 name: aghsat_manager
 description: "مدیریت اقساط — اپلیکیشن مدیریت وام و اقساط شخصی، کاملاً آفلاین با تقویم شمسی، تومان و یادآوری بومی اندروید."
 publish_to: 'none'
-version: 1.7.0+8
+version: 1.7.1+9
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
