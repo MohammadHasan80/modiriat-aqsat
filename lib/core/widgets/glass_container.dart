@@ -67,10 +67,15 @@ class GlassContainer extends StatelessWidget {
     // -----------------------------------------------------------------
     final Color? customFill = fill; // local — enables Dart null promotion
     final Color topFill = customFill ?? AppColors.glassFillStrong;
-    final Color bottomFill = customFill != null
-        // 55% fade toward the bottom edge, preserving the caller's alpha.
-        ? customFill.withAlpha((customFill.alpha * 0.55).round())
-        : AppColors.glassFill;
+    final Color bottomFill = customFill == null
+        ? AppColors.glassFill
+        // Fully-opaque fills (bottom sheets / solid panels) must NOT fade —
+        // a 55% bottom edge would let the page behind bleed through.
+        : (customFill.alpha == 0xFF
+            ? customFill
+            // Translucent tint fills: fade 55% toward the bottom edge,
+            // preserving the caller's alpha.
+            : customFill.withAlpha((customFill.alpha * 0.55).round()));
 
     Widget panel = DecoratedBox(
       decoration: BoxDecoration(

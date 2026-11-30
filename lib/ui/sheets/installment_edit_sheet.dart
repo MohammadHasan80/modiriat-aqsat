@@ -152,6 +152,7 @@ class _InstallmentEditSheetState extends State<InstallmentEditSheet> {
     final changed = dueChanged || amountChanged || paidAtChanged || receiptChanged;
 
     return GlassContainer(
+      fill: AppColors.solidPanel, // opaque — page must not bleed through
       radiusGeometry: const BorderRadius.vertical(top: Radius.circular(28)),
       padding: EdgeInsets.fromLTRB(20, 10, 20, 20 + bottomInset),
       child: SingleChildScrollView(

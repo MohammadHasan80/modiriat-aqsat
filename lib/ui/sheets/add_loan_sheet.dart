@@ -269,6 +269,7 @@ class _AddLoanSheetState extends State<AddLoanSheet> {
       maxChildSize: 0.98,
       builder: (context, scrollController) {
         return GlassContainer(
+      fill: AppColors.solidPanel, // opaque — page must not bleed through
           radiusGeometry:
               const BorderRadius.vertical(top: Radius.circular(28)),
           padding: EdgeInsets.zero,

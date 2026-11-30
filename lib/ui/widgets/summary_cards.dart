@@ -100,22 +100,38 @@ class SummaryCards extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 14),
-        Row(
-          children: [
-            Expanded(
-              child: _SmallCard(
-                icon: Icons.payments_outlined,
-                accent: AppColors.gold,
-                label: 'پرداختی این ماه',
-                value: formatToman(provider.paidThisMonth),
-                unit: 'تومان',
+        // Deterministic two-column geometry: explicit widths computed from
+        // the incoming constraints instead of Expanded/flex. Several devices
+        // showed the flex slots collapsing to half width («نصفه شده»);
+        // LayoutBuilder + SizedBox cannot regress that way, and
+        // IntrinsicHeight + stretch keeps both cards the same height.
+        LayoutBuilder(
+          builder: (context, constraints) {
+            const gap = 14.0;
+            final cardWidth = (constraints.maxWidth - gap) / 2;
+            return IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(
+                    width: cardWidth,
+                    child: _SmallCard(
+                      icon: Icons.payments_outlined,
+                      accent: AppColors.gold,
+                      label: 'پرداختی این ماه',
+                      value: formatToman(provider.paidThisMonth),
+                      unit: 'تومان',
+                    ),
+                  ),
+                  const SizedBox(width: gap),
+                  SizedBox(
+                    width: cardWidth,
+                    child: _NextDueCard(info: next),
+                  ),
+                ],
               ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: _NextDueCard(info: next),
-            ),
-          ],
+            );
+          },
         ),
       ],
     );
