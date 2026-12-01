@@ -11,7 +11,7 @@ class AppDatabase {
   static final AppDatabase instance = AppDatabase._();
 
   static const _dbName = 'aghsat.db';
-  static const _dbVersion = 4;
+  static const _dbVersion = 5;
 
   Database? _db;
 
@@ -30,6 +30,7 @@ class AppDatabase {
       version: _dbVersion,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
+      onOpen: _onOpen,
     );
   }
 
@@ -93,6 +94,43 @@ class AppDatabase {
       // «افزودن اقساط دیگران» (v1.7.0): optional person name on a loan.
       await db.execute('ALTER TABLE loans ADD COLUMN owner TEXT');
     }
+    if (oldVersion < 5) {
+      // v1.7.3 — schema self-heal (see [_migrateOwnerColumn]).
+      await _migrateOwnerColumn(db);
+    }
+  }
+
+  // -----------------------------------------------------------------
+  // v1.7.3 — «ثبت ناموفق قسط جدید» / no column named owner.
+  //
+  // History of the bug: v1.6.0 shipped the person-name column as
+  // `owner_name` and stamped the DB version 4. v1.7.0 renamed the Dart
+  // model field to `owner` and put the ALTER behind `oldVersion < 4` —
+  // which never re-runs on devices already at v4. Their loans table kept
+  // `owner_name` only, so INSERT INTO loans(… owner …) failed with
+  // DatabaseException(table loans has no column named owner).
+  //
+  // The repair is IDEMPOTENT and self-healing: it reads PRAGMA
+  // table_info and adds `owner` only when missing, preserving any
+  // person names stored under the old `owner_name` column. It runs
+  // both from onUpgrade (<5) and from onOpen (every launch), so any
+  // device in ANY inconsistent historical state converges to the
+  // correct schema without losing data.
+  // -----------------------------------------------------------------
+  Future<void> _migrateOwnerColumn(Database db) async {
+    final cols = await db.rawQuery('PRAGMA table_info(loans)');
+    final names = cols.map((c) => c['name'] as String).toSet();
+    if (names.contains('owner')) return;
+    await db.execute('ALTER TABLE loans ADD COLUMN owner TEXT');
+    if (names.contains('owner_name')) {
+      // Carry over person names recorded under the v1.6.0 column name.
+      await db.execute('UPDATE loans SET owner = owner_name');
+    }
+  }
+
+  /// Cheap safety net on EVERY open — converges any legacy schema state.
+  Future<void> _onOpen(Database db) async {
+    await _migrateOwnerColumn(db);
   }
 
   Future<void> _createSettingsTable(Database db) async {

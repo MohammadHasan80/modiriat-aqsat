@@ -100,38 +100,32 @@ class SummaryCards extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 14),
-        // Deterministic two-column geometry: explicit widths computed from
-        // the incoming constraints instead of Expanded/flex. Several devices
-        // showed the flex slots collapsing to half width («نصفه شده»);
-        // LayoutBuilder + SizedBox cannot regress that way, and
-        // IntrinsicHeight + stretch keeps both cards the same height.
-        LayoutBuilder(
-          builder: (context, constraints) {
-            const gap = 14.0;
-            final cardWidth = (constraints.maxWidth - gap) / 2;
-            return IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SizedBox(
-                    width: cardWidth,
-                    child: _SmallCard(
-                      icon: Icons.payments_outlined,
-                      accent: AppColors.gold,
-                      label: 'پرداختی این ماه',
-                      value: formatToman(provider.paidThisMonth),
-                      unit: 'تومان',
-                    ),
-                  ),
-                  const SizedBox(width: gap),
-                  SizedBox(
-                    width: cardWidth,
-                    child: _NextDueCard(info: next),
-                  ),
-                ],
-              ),
-            );
+        // Deterministic two-column geometry via Table. RenderTable hands each
+        // cell TIGHT width constraints (the column width) — a child cannot
+        // shrink-wrap or half-collapse inside a cell, unlike flex/Expanded
+        // slots or LayoutBuilder+SizedBox math, which «نصفه شده» on some
+        // devices bypassed. TableCellVerticalAlignment.fill keeps both cards
+        // at equal height without IntrinsicHeight.
+        Table(
+          columnWidths: const {
+            0: FlexColumnWidth(),
+            1: FixedColumnWidth(14),
+            2: FlexColumnWidth(),
           },
+          defaultVerticalAlignment: TableCellVerticalAlignment.fill,
+          children: [
+            TableRow(children: [
+              _SmallCard(
+                icon: Icons.payments_outlined,
+                accent: AppColors.gold,
+                label: 'پرداختی این ماه',
+                value: formatToman(provider.paidThisMonth),
+                unit: 'تومان',
+              ),
+              const SizedBox(),
+              _NextDueCard(info: next),
+            ]),
+          ],
         ),
       ],
     );
